@@ -1,0 +1,21 @@
+# Embedded official repository (cloned separately from https://github.com/leolee99/InjecGuard.git)
+InjecGuard_official/
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large model checkpoints (>100MB GitHub limit)
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# OS files
+.DS_Store
+Thumbs.db

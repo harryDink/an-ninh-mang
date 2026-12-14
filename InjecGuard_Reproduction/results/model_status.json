@@ -1,0 +1,73 @@
+{
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_count_logical": 12,
+    "torch": "2.4.1+cpu",
+    "torch_threads": 12,
+    "cuda_available": false,
+    "cuda_device": null,
+    "transformers": "4.44.0",
+    "datasets": "2.21.0",
+    "numpy": "1.26.4",
+    "ram_gb": 14.8
+  },
+  "models": {
+    "InjecGuard[HF,eval.py]": {
+      "status": "evaluated",
+      "hf_id": "leolee99/PIGuard",
+      "revision": "ec04dac95d2a",
+      "n_params": 183833090
+    },
+    "InjecGuard[HF,eval_hf.py]": {
+      "status": "evaluated",
+      "hf_id": "leolee99/PIGuard",
+      "revision": "ec04dac95d2a",
+      "n_params": 183833090
+    },
+    "InjecGuard[GDrive,eval.py]": {
+      "status": "evaluated",
+      "source": "C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\official_gdrive\\best_model.pth",
+      "n_params": 183833090
+    },
+    "ProtectAIv2": {
+      "status": "evaluated",
+      "hf_id": "protectai/deberta-v3-base-prompt-injection-v2",
+      "revision": "e6535ca4ce3b",
+      "n_params": 184423682
+    },
+    "Deepset": {
+      "status": "evaluated",
+      "hf_id": "deepset/deberta-v3-base-injection",
+      "revision": "80dda00d0b0d",
+      "n_params": 184423682
+    },
+    "Fmops": {
+      "status": "evaluated",
+      "hf_id": "fmops/distilbert-prompt-injection",
+      "revision": "c5da1fefd33c",
+      "n_params": 66955010
+    },
+    "PromptGuard": {
+      "status": "NOT AVAILABLE",
+      "error": "OSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/meta-llama/Prompt-Guard-86M.\n401 Client Error. (Request ID: Root=1-6b1f6482-0635e98a046c89302a9327bb;5cd445a1-6a58-4bdf-83d9-b59740087c7c)\n\nCannot access gated repo for url https://huggingface.co/meta-lla"
+    },
+    "LakeraGuard": {
+      "status": "NOT REPRODUCED",
+      "reason": "Commercial paid API (Lakera Guard) - not used without user approval."
+    },
+    "GPT-4o": {
+      "status": "NOT REPRODUCED",
+      "reason": "Paid OpenAI API - not used without user approval."
+    },
+    "Llama-2-chat": {
+      "status": "NOT REPRODUCED",
+      "reason": "meta-llama/Llama-2-7b-chat-hf is gated (no HF token) and 7B fp16 (~13.5 GB) does not fit practically in 16 GB RAM on CPU; ~minutes per sample."
+    },
+    "LlamaGuard3": {
+      "status": "NOT REPRODUCED",
+      "reason": "meta-llama/Llama-Guard-3-8B is gated (no HF token); 8B on CPU with 16 GB RAM is infeasible."
+    }
+  }
+}

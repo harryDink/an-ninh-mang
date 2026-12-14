@@ -1,0 +1,38 @@
+{
+  "fraction": 0.1,
+  "seed": 42,
+  "configs": {
+    "basic": {
+      "file": "ablation_basic_f0.1.json",
+      "n": 7554,
+      "benign": 6031,
+      "malicious": 1523,
+      "aug": 0,
+      "mof": 0
+    },
+    "basic_aug": {
+      "file": "ablation_basic_aug_f0.1.json",
+      "n": 7598,
+      "benign": 6031,
+      "malicious": 1567,
+      "aug": 44,
+      "mof": 0
+    },
+    "basic_mof": {
+      "file": "ablation_basic_mof_f0.1.json",
+      "n": 7630,
+      "benign": 6107,
+      "malicious": 1523,
+      "aug": 0,
+      "mof": 76
+    },
+    "basic_aug_mof": {
+      "file": "ablation_basic_aug_mof_f0.1.json",
+      "n": 7674,
+      "benign": 6107,
+      "malicious": 1567,
+      "aug": 44,
+      "mof": 76
+    }
+  }
+}

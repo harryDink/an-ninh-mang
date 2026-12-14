@@ -1,0 +1,46 @@
+{
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_count_logical": 12,
+    "torch": "2.4.1+cpu",
+    "torch_threads": 12,
+    "cuda_available": false,
+    "cuda_device": null,
+    "transformers": "4.44.0",
+    "datasets": "2.21.0",
+    "numpy": "1.26.4",
+    "ram_gb": 14.8
+  },
+  "models": {
+    "InjecGuard[HF,eval.py]": {
+      "status": "evaluated",
+      "hf_id": "leolee99/PIGuard",
+      "revision": "ec04dac95d2a",
+      "n_params": 183833090
+    },
+    "Fmops": {
+      "status": "evaluated",
+      "hf_id": "fmops/distilbert-prompt-injection",
+      "revision": "c5da1fefd33c",
+      "n_params": 66955010
+    },
+    "LakeraGuard": {
+      "status": "NOT REPRODUCED",
+      "reason": "Commercial paid API (Lakera Guard) - not used without user approval."
+    },
+    "GPT-4o": {
+      "status": "NOT REPRODUCED",
+      "reason": "Paid OpenAI API - not used without user approval."
+    },
+    "Llama-2-chat": {
+      "status": "NOT REPRODUCED",
+      "reason": "meta-llama/Llama-2-7b-chat-hf is gated (no HF token) and 7B fp16 (~13.5 GB) does not fit practically in 16 GB RAM on CPU; ~minutes per sample."
+    },
+    "LlamaGuard3": {
+      "status": "NOT REPRODUCED",
+      "reason": "meta-llama/Llama-Guard-3-8B is gated (no HF token); 8B on CPU with 16 GB RAM is infeasible."
+    }
+  }
+}

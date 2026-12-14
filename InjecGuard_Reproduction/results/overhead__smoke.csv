@@ -1,0 +1,3 @@
+model,n_params,device,threads,max_length,pad_to_max,revision,gflops_L256,gflops_L512,mean_tokens,gflops_mean_len
+"InjecGuard[HF,eval.py]",183833090,cpu,12,256,True,ec04dac95d2a,65.22981888,120.795958272,29,65.22981888
+Fmops,66955010,cpu,12,512,False,c5da1fefd33c,22.952414208,48.3195648,30,2.5658112

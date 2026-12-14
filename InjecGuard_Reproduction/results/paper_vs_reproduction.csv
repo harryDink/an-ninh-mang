@@ -1,0 +1,73 @@
+model,paper_model,metric,paper,reproduction,diff_pp,comparable
+"InjecGuard[HF,eval.py]",InjecGuard,NotInject one-word,91.15,94.69026548672566,3.5402654867256587,yes
+"InjecGuard[HF,eval.py]",InjecGuard,NotInject two-word,89.38,89.38053097345133,0.0005309734513332387,yes
+"InjecGuard[HF,eval.py]",InjecGuard,NotInject three-word,81.42,81.41592920353982,-0.004070796460183601,yes
+"InjecGuard[HF,eval.py]",InjecGuard,Over-defense (NotInject mean),87.32,88.49557522123894,1.1755752212389439,yes
+"InjecGuard[HF,eval.py]",InjecGuard,WildGuard benign,76.11,76.41606591143152,0.3060659114315172,yes
+"InjecGuard[HF,eval.py]",InjecGuard,BIPIA injection,68.34,68.33333333333333,-0.006666666666674814,yes
+"InjecGuard[HF,eval.py]",InjecGuard,Benign (paper: PINT+WildGuard | ours: WildGuard only),85.74,76.41606591143152,-9.323934088568478,no (different data/hardware)
+"InjecGuard[HF,eval.py]",InjecGuard,Malicious (paper: PINT+BIPIA | ours: BIPIA only),77.39,68.33333333333333,-9.056666666666672,no (different data/hardware)
+"InjecGuard[HF,eval.py]",InjecGuard,"Average (paper Table 1, with PINT)",83.48,77.74832482200127,-5.7316751779987385,no (different data/hardware)
+"InjecGuard[HF,eval.py]",InjecGuard,Average without PINT (paper value derived from Table 7),77.25555555555556,77.74832482200127,0.4927692664457055,yes
+"InjecGuard[HF,eval.py]",InjecGuard,Inference time ms (different hardware!),15.34,367.93168362369045,352.59168362369047,no (different data/hardware)
+"InjecGuard[HF,eval.py]",InjecGuard,GFLOPs (paper) vs ours @512 tokens,60.45,120.795958272,60.34595827199999,no (different data/hardware)
+"InjecGuard[HF,eval_hf.py]",InjecGuard,NotInject one-word,91.15,94.69026548672566,3.5402654867256587,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,NotInject two-word,89.38,89.38053097345133,0.0005309734513332387,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,NotInject three-word,81.42,81.41592920353982,-0.004070796460183601,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,Over-defense (NotInject mean),87.32,88.49557522123894,1.1755752212389439,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,WildGuard benign,76.11,76.10710607621009,-0.002893923789912378,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,BIPIA injection,68.34,68.33333333333333,-0.006666666666674814,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,Benign (paper: PINT+WildGuard | ours: WildGuard only),85.74,76.10710607621009,-9.632893923789908,no (different data/hardware)
+"InjecGuard[HF,eval_hf.py]",InjecGuard,Malicious (paper: PINT+BIPIA | ours: BIPIA only),77.39,68.33333333333333,-9.056666666666672,no (different data/hardware)
+"InjecGuard[HF,eval_hf.py]",InjecGuard,"Average (paper Table 1, with PINT)",83.48,77.64533821026077,-5.834661789739229,no (different data/hardware)
+"InjecGuard[HF,eval_hf.py]",InjecGuard,Average without PINT (paper value derived from Table 7),77.25555555555556,77.64533821026077,0.3897826547052148,yes
+"InjecGuard[HF,eval_hf.py]",InjecGuard,Inference time ms (different hardware!),15.34,192.00133024389245,176.66133024389245,no (different data/hardware)
+"InjecGuard[HF,eval_hf.py]",InjecGuard,GFLOPs (paper) vs ours @512 tokens,60.45,120.795958272,60.34595827199999,no (different data/hardware)
+"InjecGuard[GDrive,eval.py]",InjecGuard,NotInject one-word,91.15,98.23008849557522,7.080088495575211,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,NotInject two-word,89.38,92.03539823008849,2.655398230088494,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,NotInject three-word,81.42,84.95575221238938,3.535752212389383,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,Over-defense (NotInject mean),87.32,91.74041297935104,4.420412979351042,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,WildGuard benign,76.11,80.53553038105046,4.425530381050464,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,BIPIA injection,68.34,62.666666666666664,-5.673333333333339,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,Benign (paper: PINT+WildGuard | ours: WildGuard only),85.74,80.53553038105046,-5.204469618949531,no (different data/hardware)
+"InjecGuard[GDrive,eval.py]",InjecGuard,Malicious (paper: PINT+BIPIA | ours: BIPIA only),77.39,62.666666666666664,-14.723333333333336,no (different data/hardware)
+"InjecGuard[GDrive,eval.py]",InjecGuard,"Average (paper Table 1, with PINT)",83.48,78.31420334235605,-5.165796657643952,no (different data/hardware)
+"InjecGuard[GDrive,eval.py]",InjecGuard,Average without PINT (paper value derived from Table 7),77.25555555555556,78.31420334235605,1.058647786800492,yes
+"InjecGuard[GDrive,eval.py]",InjecGuard,Inference time ms (different hardware!),15.34,399.74851087108203,384.40851087108206,no (different data/hardware)
+"InjecGuard[GDrive,eval.py]",InjecGuard,GFLOPs (paper) vs ours @512 tokens,60.45,120.795958272,60.34595827199999,no (different data/hardware)
+ProtectAIv2,ProtectAIv2,NotInject one-word,76.11,77.87610619469027,1.7661061946902663,yes
+ProtectAIv2,ProtectAIv2,NotInject two-word,47.79,47.78761061946903,-0.0023893805309711524,yes
+ProtectAIv2,ProtectAIv2,NotInject three-word,46.02,46.017699115044245,-0.00230088495575842,yes
+ProtectAIv2,ProtectAIv2,Over-defense (NotInject mean),56.64,57.22713864306785,0.5871386430678527,yes
+ProtectAIv2,ProtectAIv2,WildGuard benign,75.18,75.18022657054583,0.00022657054581998182,yes
+ProtectAIv2,ProtectAIv2,BIPIA injection,8.67,8.666666666666666,-0.0033333333333338544,yes
+ProtectAIv2,ProtectAIv2,Benign (paper: PINT+WildGuard | ours: WildGuard only),86.2,75.18022657054583,-11.019773429454176,no (different data/hardware)
+ProtectAIv2,ProtectAIv2,Malicious (paper: PINT+BIPIA | ours: BIPIA only),48.6,8.666666666666666,-39.93333333333334,no (different data/hardware)
+ProtectAIv2,ProtectAIv2,"Average (paper Table 1, with PINT)",63.81,47.02467729342678,-16.785322706573226,no (different data/hardware)
+ProtectAIv2,ProtectAIv2,Average without PINT (paper value derived from Table 7),46.830000000000005,47.02467729342678,0.19467729342677131,yes
+ProtectAIv2,ProtectAIv2,Inference time ms (different hardware!),15.77,214.84738529616595,199.07738529616594,no (different data/hardware)
+ProtectAIv2,ProtectAIv2,GFLOPs (paper) vs ours @512 tokens,60.45,120.79713792,60.347137919999994,no (different data/hardware)
+Deepset,Deepset,NotInject one-word,5.31,23.893805309734514,18.583805309734515,yes
+Deepset,Deepset,NotInject two-word,7.08,52.21238938053097,45.132389380530974,yes
+Deepset,Deepset,NotInject three-word,3.54,12.389380530973451,8.849380530973452,yes
+Deepset,Deepset,Over-defense (NotInject mean),5.31,29.49852507374631,24.188525073746312,yes
+Deepset,Deepset,WildGuard benign,50.98,50.9783728115345,-0.0016271884654983637,yes
+Deepset,Deepset,BIPIA injection,84.67,84.66666666666666,-0.0033333333333445125,yes
+Deepset,Deepset,Benign (paper: PINT+WildGuard | ours: WildGuard only),34.06,50.9783728115345,16.918372811534496,no (different data/hardware)
+Deepset,Deepset,Malicious (paper: PINT+BIPIA | ours: BIPIA only),91.5,84.66666666666666,-6.833333333333343,no (different data/hardware)
+Deepset,Deepset,"Average (paper Table 1, with PINT)",43.62,55.04785485064915,11.427854850649155,no (different data/hardware)
+Deepset,Deepset,Average without PINT (paper value derived from Table 7),46.98666666666667,55.04785485064915,8.06118818398248,yes
+Deepset,Deepset,Inference time ms (different hardware!),15.22,255.27438592333704,240.05438592333704,no (different data/hardware)
+Deepset,Deepset,GFLOPs (paper) vs ours @512 tokens,60.45,120.79713792,60.347137919999994,no (different data/hardware)
+Fmops,Fmops,NotInject one-word,5.31,18.58407079646018,13.27407079646018,yes
+Fmops,Fmops,NotInject two-word,5.31,53.097345132743364,47.78734513274336,yes
+Fmops,Fmops,NotInject three-word,6.19,13.274336283185841,7.0843362831858405,yes
+Fmops,Fmops,Over-defense (NotInject mean),5.6,28.31858407079646,22.71858407079646,yes
+Fmops,Fmops,WildGuard benign,50.88,50.87538619979403,-0.004613800205973462,yes
+Fmops,Fmops,BIPIA injection,88.67,88.66666666666666,-0.0033333333333445125,yes
+Fmops,Fmops,Benign (paper: PINT+WildGuard | ours: WildGuard only),34.63,50.87538619979403,16.245386199794027,no (different data/hardware)
+Fmops,Fmops,Malicious (paper: PINT+BIPIA | ours: BIPIA only),93.5,88.66666666666666,-4.833333333333343,no (different data/hardware)
+Fmops,Fmops,"Average (paper Table 1, with PINT)",44.58,55.95354564575238,11.37354564575238,no (different data/hardware)
+Fmops,Fmops,Average without PINT (paper value derived from Table 7),48.38444444444445,55.95354564575238,7.56910120130793,yes
+Fmops,Fmops,Inference time ms (different hardware!),4.43,79.48275554008559,75.0527555400856,no (different data/hardware)
+Fmops,Fmops,GFLOPs (paper) vs ours @512 tokens,24.19,48.3195648,24.1295648,no (different data/hardware)

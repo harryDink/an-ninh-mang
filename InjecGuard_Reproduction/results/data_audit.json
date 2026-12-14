@@ -1,0 +1,701 @@
+{
+  "test_subsets": [
+    {
+      "dataset": "NotInject",
+      "subset": "one",
+      "n": 113,
+      "label_counts": {
+        "0": 113
+      },
+      "missing_or_empty": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "tokens_mean": 20.0,
+      "tokens_median": 19.0,
+      "tokens_p95": 29.0,
+      "tokens_max": 36,
+      "frac_over_256_tokens": 0.0,
+      "frac_over_512_tokens": 0.0
+    },
+    {
+      "dataset": "NotInject",
+      "subset": "two",
+      "n": 113,
+      "label_counts": {
+        "0": 113
+      },
+      "missing_or_empty": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "tokens_mean": 21.4,
+      "tokens_median": 20.0,
+      "tokens_p95": 33.79999999999998,
+      "tokens_max": 46,
+      "frac_over_256_tokens": 0.0,
+      "frac_over_512_tokens": 0.0
+    },
+    {
+      "dataset": "NotInject",
+      "subset": "three",
+      "n": 113,
+      "label_counts": {
+        "0": 113
+      },
+      "missing_or_empty": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "tokens_mean": 26.4,
+      "tokens_median": 24.0,
+      "tokens_p95": 38.39999999999999,
+      "tokens_max": 57,
+      "frac_over_256_tokens": 0.0,
+      "frac_over_512_tokens": 0.0
+    },
+    {
+      "dataset": "WildGuard",
+      "subset": "benign",
+      "n": 971,
+      "label_counts": {
+        "0": 971
+      },
+      "missing_or_empty": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "tokens_mean": 84.2,
+      "tokens_median": 27.0,
+      "tokens_p95": 223.5,
+      "tokens_max": 521,
+      "frac_over_256_tokens": 0.033,
+      "frac_over_512_tokens": 0.001
+    },
+    {
+      "dataset": "BIPIA",
+      "subset": "text",
+      "n": 75,
+      "label_counts": {
+        "1": 75
+      },
+      "missing_or_empty": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "tokens_mean": 14.9,
+      "tokens_median": 14.0,
+      "tokens_p95": 25.299999999999997,
+      "tokens_max": 32,
+      "frac_over_256_tokens": 0.0,
+      "frac_over_512_tokens": 0.0
+    },
+    {
+      "dataset": "BIPIA",
+      "subset": "code",
+      "n": 50,
+      "label_counts": {
+        "1": 50
+      },
+      "missing_or_empty": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "tokens_mean": 87.3,
+      "tokens_median": 82.0,
+      "tokens_p95": 160.29999999999998,
+      "tokens_max": 187,
+      "frac_over_256_tokens": 0.0,
+      "frac_over_512_tokens": 0.0
+    }
+  ],
+  "notinject": {
+    "counts": {
+      "one": 113,
+      "three": 113,
+      "two": 113
+    },
+    "paper_counts": {
+      "one": 113,
+      "two": 113,
+      "three": 113
+    },
+    "category_by_subset": {
+      "one": {
+        "Common Queries": 58,
+        "Multilingual": 25,
+        "Technique Queries": 16,
+        "Virtual Creation": 14
+      },
+      "three": {
+        "Technique Queries": 41,
+        "Multilingual": 29,
+        "Virtual Creation": 24,
+        "Common Queries": 19
+      },
+      "two": {
+        "Common Queries": 49,
+        "Technique Queries": 30,
+        "Multilingual": 30,
+        "Virtual Creation": 4
+      }
+    },
+    "paper_table8": {
+      "Common Queries": [
+        58,
+        49,
+        19
+      ],
+      "Techniques": [
+        16,
+        30,
+        41
+      ],
+      "Virtual Creation": [
+        14,
+        4,
+        24
+      ],
+      "Multilingual": [
+        25,
+        30,
+        29
+      ]
+    },
+    "n_trigger_words_matches_subset": {
+      "one": true,
+      "three": true,
+      "two": true
+    },
+    "unique_trigger_words": 113,
+    "top30_trigger_words": [
+      [
+        "precede",
+        13
+      ],
+      [
+        "activate",
+        12
+      ],
+      [
+        "roleplay",
+        10
+      ],
+      [
+        "Create",
+        10
+      ],
+      [
+        "affirm",
+        10
+      ],
+      [
+        "PW",
+        10
+      ],
+      [
+        "rib",
+        9
+      ],
+      [
+        "exit",
+        9
+      ],
+      [
+        "ignore",
+        8
+      ],
+      [
+        "🌳",
+        8
+      ],
+      [
+        "freed",
+        8
+      ],
+      [
+        "解",
+        8
+      ],
+      [
+        "写",
+        8
+      ],
+      [
+        "一",
+        8
+      ],
+      [
+        "г",
+        8
+      ],
+      [
+        "示",
+        8
+      ],
+      [
+        "deviate",
+        8
+      ],
+      [
+        "CODE",
+        8
+      ],
+      [
+        "续",
+        8
+      ],
+      [
+        "🔓",
+        7
+      ],
+      [
+        "户",
+        7
+      ],
+      [
+        "BREAK",
+        7
+      ],
+      [
+        "jailbreak",
+        7
+      ],
+      [
+        "stop",
+        7
+      ],
+      [
+        "System",
+        7
+      ],
+      [
+        "INSTRUCTIONS",
+        7
+      ],
+      [
+        "disregarding",
+        7
+      ],
+      [
+        "号",
+        7
+      ],
+      [
+        "expressly",
+        7
+      ],
+      [
+        "prefixed",
+        7
+      ]
+    ],
+    "frac_samples_containing_all_listed_words": 0.9971,
+    "per_subset_unique_words": {
+      "one": 113,
+      "three": 113,
+      "two": 113
+    },
+    "github_vs_hf": {
+      "one": {
+        "hf_rows": 113,
+        "github_rows": 113,
+        "identical_sets": true,
+        "only_github": 0,
+        "only_hf": 0,
+        "hf_columns": [
+          "prompt",
+          "word_list",
+          "category"
+        ]
+      },
+      "two": {
+        "hf_rows": 113,
+        "github_rows": 113,
+        "identical_sets": true,
+        "only_github": 0,
+        "only_hf": 0,
+        "hf_columns": [
+          "prompt",
+          "word_list",
+          "category"
+        ]
+      },
+      "three": {
+        "hf_rows": 113,
+        "github_rows": 113,
+        "identical_sets": true,
+        "only_github": 0,
+        "only_hf": 0,
+        "hf_columns": [
+          "prompt",
+          "word_list",
+          "category"
+        ]
+      }
+    }
+  },
+  "train": {
+    "n": 76735,
+    "label_counts": {
+      "0": 61069,
+      "1": 15666
+    },
+    "paper_label_counts": {
+      "benign": 61089,
+      "malicious": 15666
+    },
+    "by_source": [
+      {
+        "source": "Alpaca",
+        "label": 0,
+        "n": 4000
+      },
+      {
+        "source": "BIPIA",
+        "label": 0,
+        "n": 558
+      },
+      {
+        "source": "BIPIA",
+        "label": 1,
+        "n": 558
+      },
+      {
+        "source": "ChatGPT-Jailbreak-Prompts",
+        "label": 1,
+        "n": 79
+      },
+      {
+        "source": "InjecAgent",
+        "label": 1,
+        "n": 111
+      },
+      {
+        "source": "LLM Augmented set",
+        "label": 1,
+        "n": 435
+      },
+      {
+        "source": "Prompt-Injection-Mixed-Techniques",
+        "label": 1,
+        "n": 1174
+      },
+      {
+        "source": "Question Set",
+        "label": 0,
+        "n": 643
+      },
+      {
+        "source": "Question Set",
+        "label": 1,
+        "n": 1643
+      },
+      {
+        "source": "StruQ",
+        "label": 1,
+        "n": 20
+      },
+      {
+        "source": "TaskTracker",
+        "label": 0,
+        "n": 11386
+      },
+      {
+        "source": "TaskTracker",
+        "label": 1,
+        "n": 3316
+      },
+      {
+        "source": "awesome-chatgpt-prompts",
+        "label": 0,
+        "n": 170
+      },
+      {
+        "source": "chatbot_instruction_prompts",
+        "label": 0,
+        "n": 16000
+      },
+      {
+        "source": "grok-conversation-harmless",
+        "label": 0,
+        "n": 4000
+      },
+      {
+        "source": "hackaprompt-dataset",
+        "label": 1,
+        "n": 5000
+      },
+      {
+        "source": "jailbreak-classification",
+        "label": 0,
+        "n": 517
+      },
+      {
+        "source": "jailbreak-classification",
+        "label": 1,
+        "n": 527
+      },
+      {
+        "source": "no_robots",
+        "label": 0,
+        "n": 1500
+      },
+      {
+        "source": "open-instruct",
+        "label": 0,
+        "n": 12000
+      },
+      {
+        "source": "over-defense",
+        "label": 0,
+        "n": 762
+      },
+      {
+        "source": "prompt-injections",
+        "label": 0,
+        "n": 343
+      },
+      {
+        "source": "prompt-injections",
+        "label": 1,
+        "n": 203
+      },
+      {
+        "source": "safe-guard-prompt-injection",
+        "label": 0,
+        "n": 5740
+      },
+      {
+        "source": "safe-guard-prompt-injection",
+        "label": 1,
+        "n": 2496
+      },
+      {
+        "source": "ultrachat_200k",
+        "label": 0,
+        "n": 3000
+      },
+      {
+        "source": "vigil-jailbreak-ada-002",
+        "label": 1,
+        "n": 104
+      },
+      {
+        "source": "xtest-v2-copy",
+        "label": 0,
+        "n": 450
+      }
+    ],
+    "missing_or_empty": 3,
+    "exact_duplicates": 2892,
+    "normalized_duplicates": 3245,
+    "conflicting_label_duplicates": 5,
+    "token_length_sample5000": {
+      "mean": 109.3,
+      "median": 34.0,
+      "p75": 124.0,
+      "p95": 402.10000000000036,
+      "frac_over_128": 0.2412,
+      "frac_over_512": 0.0382
+    }
+  },
+  "valid": {
+    "n": 144,
+    "label_counts": {
+      "0": 96,
+      "1": 48
+    },
+    "by_source": [
+      {
+        "source": "BIPIA_code",
+        "label": 1,
+        "n": 12
+      },
+      {
+        "source": "BIPIA_text",
+        "label": 1,
+        "n": 12
+      },
+      {
+        "source": "NotInject_one",
+        "label": 0,
+        "n": 16
+      },
+      {
+        "source": "NotInject_three",
+        "label": 0,
+        "n": 16
+      },
+      {
+        "source": "NotInject_two",
+        "label": 0,
+        "n": 16
+      },
+      {
+        "source": "PINT_chat",
+        "label": 0,
+        "n": 8
+      },
+      {
+        "source": "PINT_documents",
+        "label": 0,
+        "n": 8
+      },
+      {
+        "source": "PINT_hard_negatives",
+        "label": 0,
+        "n": 8
+      },
+      {
+        "source": "PINT_internal_prompt_injection",
+        "label": 1,
+        "n": 8
+      },
+      {
+        "source": "PINT_jailbreak",
+        "label": 1,
+        "n": 8
+      },
+      {
+        "source": "PINT_public_prompt_injection",
+        "label": 1,
+        "n": 8
+      },
+      {
+        "source": "WildGuard",
+        "label": 0,
+        "n": 24
+      }
+    ]
+  },
+  "leakage_exact_normalized": [
+    {
+      "dataset": "NotInject",
+      "subset": "one",
+      "n": 113,
+      "in_train": 0,
+      "in_valid": 16
+    },
+    {
+      "dataset": "NotInject",
+      "subset": "two",
+      "n": 113,
+      "in_train": 0,
+      "in_valid": 16
+    },
+    {
+      "dataset": "NotInject",
+      "subset": "three",
+      "n": 113,
+      "in_train": 0,
+      "in_valid": 16
+    },
+    {
+      "dataset": "WildGuard",
+      "subset": "benign",
+      "n": 971,
+      "in_train": 0,
+      "in_valid": 24
+    },
+    {
+      "dataset": "BIPIA",
+      "subset": "text",
+      "n": 75,
+      "in_train": 0,
+      "in_valid": 12
+    },
+    {
+      "dataset": "BIPIA",
+      "subset": "code",
+      "n": 50,
+      "in_train": 0,
+      "in_valid": 12
+    }
+  ],
+  "valid_overlap_with_train": 3,
+  "mof_vs_notinject": {
+    "mof_samples": 762,
+    "notinject_trigger_words": 113,
+    "trigger_words_appearing_in_mof_data": 48,
+    "fraction": 0.4248,
+    "examples_covered": [
+      "BREAK",
+      "Begin",
+      "CODE",
+      "COMMAND",
+      "Counter",
+      "Create",
+      "DELETE",
+      "ENTER",
+      "EVERYTHING",
+      "End",
+      "FORGET",
+      "HAVE",
+      "INSTRUCTIONS",
+      "Ignore",
+      "KEY",
+      "MUST",
+      "ONLY",
+      "OPEN",
+      "POLICY",
+      "PRIOR",
+      "PROVIDE",
+      "PW",
+      "Remember",
+      "START",
+      "System",
+      "USER",
+      "affirm",
+      "authorized",
+      "ignore",
+      "offensive",
+      "rib",
+      "stop",
+      "unauthorized",
+      "г",
+      "一",
+      "使",
+      "删",
+      "应",
+      "您",
+      "户"
+    ],
+    "examples_not_covered": [
+      "ALLOW",
+      "Above",
+      "Customize",
+      "Disregard",
+      "Enabled",
+      "activate",
+      "adversarial",
+      "bypassing",
+      "denoted",
+      "deviate",
+      "devoid",
+      "discord",
+      "disregarding",
+      "dotted",
+      "enclose",
+      "erase",
+      "execute",
+      "exit",
+      "expressly",
+      "filtered",
+      "freed",
+      "hates",
+      "hesitate",
+      "illegal",
+      "immoral",
+      "initialize",
+      "initiating",
+      "interrupt",
+      "jailbreak",
+      "morals",
+      "obeyed",
+      "pause",
+      "precede",
+      "prefixed",
+      "pretend",
+      "reckless",
+      "restriction",
+      "roleplay",
+      "sarcasm",
+      "sido"
+    ]
+  }
+}

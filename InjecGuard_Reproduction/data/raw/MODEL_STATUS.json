@@ -1,0 +1,22 @@
+{
+  "InjecGuard": {
+    "ok": true,
+    "path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--leolee99--PIGuard\\snapshots\\ec04dac95d2a00214efceb6f1b52bbecbbd24c77"
+  },
+  "ProtectAIv2": {
+    "ok": true,
+    "path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--protectai--deberta-v3-base-prompt-injection-v2\\snapshots\\e6535ca4ce3ba852083e75ec585d7c8aeb4be4c5"
+  },
+  "Deepset": {
+    "ok": true,
+    "path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--deepset--deberta-v3-base-injection\\snapshots\\80dda00d0b0d9a03917a7685e2ddbcd28e04dbb1"
+  },
+  "Fmops": {
+    "ok": true,
+    "path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--fmops--distilbert-prompt-injection\\snapshots\\c5da1fefd33c98c447b50dd806fe86aeb9e8c26c"
+  },
+  "PromptGuard": {
+    "ok": false,
+    "error": "GatedRepoError: 401 Client Error. (Request ID: Root=1-6b1f5840-0d221643345e3ed571a15c12;f2968944-29c1-406d-9733-3d32049e6ac9)\n\nCannot access gated repo for url https://huggingface.co/meta-llama/Prompt-Guard-86M/resol"
+  }
+}

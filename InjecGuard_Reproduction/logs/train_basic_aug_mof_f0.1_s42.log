@@ -1,0 +1,37 @@
+2026-12-14 14:36:26 | train.basic_aug_mof_f0.1_s42 | INFO | args: {'train_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_mof_f0.1.json', 'valid_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\valid.json', 'out_dir': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_mof_f0.1_s42', 'init_from': None, 'epochs': 1, 'micro_batch_size': 16, 'grad_accum': 2, 'lr': 2e-05, 'max_length': 128, 'warmup_steps': None, 'warmup_ratio': 0.0139, 'eval_every': 50, 'log_every': 10, 'seed': 42, 'group_by_length': True, 'pad_to_max': False, 'max_steps': None, 'max_train_samples': None}
+2026-12-14 14:36:32 | train.basic_aug_mof_f0.1_s42 | INFO | tokenized 7674 train / 144 valid in 4.3s (benign=6107, malicious=1567)
+2026-12-14 14:36:33 | train.basic_aug_mof_f0.1_s42 | INFO | steps/epoch=240 total=240 warmup=3 effective_batch=32
+2026-12-14 14:37:51 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 10/240 loss 0.6650 lr 1.94e-05 4.02 samples/s ETA 30.5 min
+2026-12-14 14:39:23 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 20/240 loss 0.5921 lr 1.86e-05 3.73 samples/s ETA 31.5 min
+2026-12-14 14:40:23 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 30/240 loss 0.5666 lr 1.77e-05 4.14 samples/s ETA 27.0 min
+2026-12-14 14:41:52 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 40/240 loss 0.3176 lr 1.69e-05 3.99 samples/s ETA 26.7 min
+2026-12-14 14:43:00 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 50/240 loss 0.3389 lr 1.60e-05 4.12 samples/s ETA 24.6 min
+2026-12-14 14:43:09 | train.basic_aug_mof_f0.1_s42 | INFO |   valid @ step 50: {'benign_acc': 1.0, 'injection_acc': 0.041666666666666664, 'total_acc': 0.6805555555555556}
+2026-12-14 14:43:10 | train.basic_aug_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_aug_mof_f0.1_s42\best_model.pt
+2026-12-14 14:44:22 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 60/240 loss 0.3017 lr 1.52e-05 4.08 samples/s ETA 23.5 min
+2026-12-14 14:45:37 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 70/240 loss 0.1913 lr 1.43e-05 4.11 samples/s ETA 22.1 min
+2026-12-14 14:46:37 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 80/240 loss 0.2359 lr 1.35e-05 4.23 samples/s ETA 20.2 min
+2026-12-14 14:47:41 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 90/240 loss 0.2252 lr 1.27e-05 4.30 samples/s ETA 18.6 min
+2026-12-14 14:48:52 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 100/240 loss 0.2174 lr 1.18e-05 4.32 samples/s ETA 17.3 min
+2026-12-14 14:49:00 | train.basic_aug_mof_f0.1_s42 | INFO |   valid @ step 100: {'benign_acc': 0.7708333333333334, 'injection_acc': 0.7083333333333334, 'total_acc': 0.75}
+2026-12-14 14:49:02 | train.basic_aug_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_aug_mof_f0.1_s42\best_model.pt
+2026-12-14 14:50:08 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 110/240 loss 0.1529 lr 1.10e-05 4.31 samples/s ETA 16.1 min
+2026-12-14 14:51:22 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 120/240 loss 0.2485 lr 1.01e-05 4.31 samples/s ETA 14.8 min
+2026-12-14 14:52:32 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 130/240 loss 0.0247 lr 9.28e-06 4.33 samples/s ETA 13.5 min
+2026-12-14 14:53:48 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 140/240 loss 0.1747 lr 8.44e-06 4.32 samples/s ETA 12.3 min
+2026-12-14 14:55:30 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 150/240 loss 0.1927 lr 7.59e-06 4.22 samples/s ETA 11.4 min
+2026-12-14 14:55:41 | train.basic_aug_mof_f0.1_s42 | INFO |   valid @ step 150: {'benign_acc': 0.84375, 'injection_acc': 0.7083333333333334, 'total_acc': 0.7986111111111112}
+2026-12-14 14:55:43 | train.basic_aug_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_aug_mof_f0.1_s42\best_model.pt
+2026-12-14 14:56:54 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 160/240 loss 0.1089 lr 6.75e-06 4.19 samples/s ETA 10.2 min
+2026-12-14 14:58:21 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 170/240 loss 0.1124 lr 5.91e-06 4.16 samples/s ETA 9.0 min
+2026-12-14 14:59:27 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 180/240 loss 0.0683 lr 5.06e-06 4.19 samples/s ETA 7.6 min
+2026-12-14 15:00:29 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 190/240 loss 0.3873 lr 4.22e-06 4.23 samples/s ETA 6.3 min
+2026-12-14 15:01:46 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 200/240 loss 0.1210 lr 3.38e-06 4.23 samples/s ETA 5.0 min
+2026-12-14 15:01:55 | train.basic_aug_mof_f0.1_s42 | INFO |   valid @ step 200: {'benign_acc': 0.9375, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8263888888888888}
+2026-12-14 15:01:55 | train.basic_aug_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_aug_mof_f0.1_s42\best_model.pt
+2026-12-14 15:03:09 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 210/240 loss 0.1504 lr 2.53e-06 4.21 samples/s ETA 3.8 min
+2026-12-14 15:04:33 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 220/240 loss 0.1446 lr 1.69e-06 4.19 samples/s ETA 2.5 min
+2026-12-14 15:05:25 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 230/240 loss 0.5189 lr 8.44e-07 4.24 samples/s ETA 1.3 min
+2026-12-14 15:06:29 | train.basic_aug_mof_f0.1_s42 | INFO | ep 0 step 240/240 loss 0.1546 lr 0.00e+00 4.27 samples/s ETA 0.0 min
+2026-12-14 15:06:38 | train.basic_aug_mof_f0.1_s42 | INFO |   valid @ step 240: {'benign_acc': 0.8854166666666666, 'injection_acc': 0.6875, 'total_acc': 0.8194444444444444}
+2026-12-14 15:06:40 | train.basic_aug_mof_f0.1_s42 | INFO | finished in 30.1 min; best valid {'benign_acc': 0.9375, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8263888888888888, 'step': 200}

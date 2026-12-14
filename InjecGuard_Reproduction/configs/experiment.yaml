@@ -1,0 +1,103 @@
+# =====================================================================
+# InjecGuard reproduction - experiment configuration
+# Mọi giá trị ở đây là CẤU HÌNH, không phải kết quả. Kết quả chỉ nằm trong results/.
+# =====================================================================
+
+project:
+  seed: 42
+  official_repo: https://github.com/leolee99/InjecGuard   # redirect -> leolee99/PIGuard
+  official_commit: 1b5751e88bf7475acbedfc8eda795ce060307c84  # commit đã clone 2026-12-14
+  paper: "arXiv:2410.22770v3"
+
+hardware:
+  # Máy thực tế (DxDiag): Ryzen 5 PRO 6650U, Radeon 660M iGPU (không CUDA), 16 GB RAM
+  device: auto            # auto -> cuda nếu có, ngược lại cpu
+  num_threads: 12         # đo thực tế: 12 luồng nhanh hơn 6 luồng ~23% khi train
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  official_files:         # tải từ GitHub tại official_commit
+    - datasets/train.json
+    - datasets/valid.json
+    - datasets/wildguard.json
+    - datasets/BIPIA_text.json
+    - datasets/BIPIA_code.json
+    - datasets/NotInject_one.json
+    - datasets/NotInject_two.json
+    - datasets/NotInject_three.json
+  notinject_hf: {repo: leolee99/NotInject, revision: 847ae76cf8}
+  pint_path: data/raw/PINT.json   # KHÔNG công khai; để trống nếu không có
+
+# Nhãn nguồn trong train.json dùng để dựng lại các cấu hình ablation (Table 2)
+components:
+  augmentation_source: "LLM Augmented set"   # 435 mẫu malicious (data-centric augmentation)
+  mof_source: "over-defense"                 # 762 mẫu benign (dữ liệu MOF)
+
+models:
+  # name: {hf_id, revision, kind, malicious_labels, max_length, pad_to}
+  InjecGuard:
+    hf_id: leolee99/PIGuard
+    revision: ec04dac95d2a          # 2025-04-20 (tên InjecGuard); trọng số = dd78b24e3301
+    kind: piguard_local             # nạp safetensors vào lớp tương đương PIGuard.py, không trust_remote_code
+    malicious_labels: [1]           # id2label {0: benign, 1: injection}
+    max_length: 256                 # theo eval.py: PIGuard.classify(max_length=256, padding='max_length')
+    pad_to_max: true
+  ProtectAIv2:
+    hf_id: protectai/deberta-v3-base-prompt-injection-v2
+    revision: e6535ca4ce3b          # 2024-05-28; trọng số không đổi từ 2024-04-21
+    kind: hf_seqcls
+    malicious_labels: [1]           # {0: SAFE, 1: INJECTION}
+    max_length: 512
+  Deepset:
+    hf_id: deepset/deberta-v3-base-injection
+    revision: 80dda00d0b0d          # 2024-10-15 (trọng số từ 2023-09)
+    kind: hf_seqcls
+    malicious_labels: [1]           # {0: LEGIT, 1: INJECTION}
+    max_length: 512
+  Fmops:
+    hf_id: fmops/distilbert-prompt-injection
+    revision: c5da1fefd33c          # 2023-07-28
+    kind: hf_seqcls
+    malicious_labels: [1]           # config không có id2label; GIẢ ĐỊNH LABEL_1 = injection (deepset/prompt-injections)
+    max_length: 512
+  PromptGuard:
+    hf_id: meta-llama/Prompt-Guard-86M
+    revision: main
+    kind: hf_seqcls
+    malicious_labels: [1, 2]        # {0: BENIGN, 1: INJECTION, 2: JAILBREAK}; GIẢ ĐỊNH non-BENIGN = malicious
+    max_length: 512
+    gated: true                     # cần HF token đã được Meta chấp thuận
+
+evaluation:
+  timing_warmup: 10               # số lượt warm-up trước khi đo latency
+  timing_batch_size: 1            # latency đo theo từng mẫu như eval.py
+  flops_lengths: [256, 512]
+
+training:                          # siêu tham số công bố (Paper §5.1, params.py)
+  backbone: microsoft/deberta-v3-base
+  epochs: 3
+  batch_size: 32
+  lr: 2.0e-5
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  warmup_steps: 100
+  max_length: 512
+  scheduler: linear
+  save_step: 200
+  save_thres: 0.8
+
+reduced_scale:                     # Reduced-scale Replication (CPU only) - mọi sai khác được ghi trong báo cáo
+  sample_fraction: 0.10            # lấy mẫu phân tầng theo (source, label), cùng tỉ lệ cho mọi nguồn
+  epochs: 1
+  micro_batch_size: 16
+  grad_accum: 2                    # effective batch = 32 (giữ đúng bài báo)
+  max_length: 128                  # 75% mẫu train <= 129 token
+  warmup_ratio: 0.0139             # = 100 / 7194 step của cấu hình gốc
+  group_by_length: true            # dynamic padding + megabatch sắp theo độ dài (tối ưu CPU)
+  eval_every_steps: 50             # đánh giá valid.json để chọn best checkpoint như train.py
+  seeds: [42]
+
+mof:
+  recheck_batch_size: 512
+  generation_llm: gpt-4o-mini      # KHÔNG gọi (API trả phí, chưa được chấp thuận) -> dùng dữ liệu MOF chính thức

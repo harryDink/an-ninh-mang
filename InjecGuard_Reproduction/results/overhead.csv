@@ -1,0 +1,7 @@
+model,n_params,device,threads,max_length,pad_to_max,revision,gflops_L256,gflops_L512,mean_tokens,gflops_mean_len,throughput_bs32_per_s
+"InjecGuard[HF,eval.py]",183833090,cpu,12,256,True,ec04dac95d2a,65.22981888,120.795958272,64,65.22981888,2.413789135522269
+"InjecGuard[HF,eval_hf.py]",183833090,cpu,12,2048,False,ec04dac95d2a,65.22981888,120.795958272,66,27.11318016,3.103817679499236
+"InjecGuard[GDrive,eval.py]",183833090,cpu,12,256,True,C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\official_gdrive\best_model.pth,65.22981888,120.795958272,64,65.22981888,3.4446331207849594
+ProtectAIv2,184423682,cpu,12,512,False,e6535ca4ce3b,65.230998528,120.79713792,66,27.114359808,2.8363636507066037
+Deepset,184423682,cpu,12,512,False,80dda00d0b0d,65.230998528,120.79713792,66,27.114359808,2.4174950216506077
+Fmops,66955010,cpu,12,512,False,c5da1fefd33c,22.952414208,48.3195648,69,5.949428736,5.9523264641246145

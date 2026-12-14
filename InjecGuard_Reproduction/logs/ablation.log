@@ -1,0 +1,61 @@
+2026-12-14 10:37:57 | ablation | INFO | [basic_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_f0.1_s42', '--seed', '42']
+2026-12-14 11:23:41 | ablation | INFO | [basic_f0.1_s42-best] evaluated
+2026-12-14 11:25:43 | ablation | INFO | [basic_f0.1_s42] already trained - skip
+2026-12-14 11:25:43 | ablation | INFO | [basic_f0.1_s42] best == last (step 237), predictions reused
+2026-12-14 11:25:43 | ablation | INFO | [basic_aug_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_f0.1_s42', '--seed', '42']
+2026-12-14 11:25:58 | ablation | INFO | 
+  config seed checkpoint  over_defense  benign  malicious  average
+0  basic   42       best         65.49   91.56      51.67    69.57
+1  basic   42       last         65.49   91.56      51.67    69.57
+2026-12-14 12:29:16 | ablation | INFO | [basic_f0.1_s42] already trained - skip
+2026-12-14 12:29:16 | ablation | INFO | [basic_f0.1_s42] best == last (step 237), predictions reused
+2026-12-14 12:29:16 | ablation | INFO | [basic_aug_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_f0.1_s42', '--seed', '42']
+2026-12-14 13:04:07 | ablation | INFO | [basic_aug_f0.1_s42-best] evaluated
+2026-12-14 13:11:02 | ablation | INFO | [basic_aug_f0.1_s42-last] evaluated
+2026-12-14 13:11:02 | ablation | INFO | [basic_mof_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42', '--seed', '42']
+2026-12-14 13:11:29 | ablation | INFO | 
+      config seed checkpoint  over_defense  benign  malicious  average
+0      basic   42       best         65.49   91.56      51.67    69.57
+1  basic_aug   42       best         59.29   91.45      49.33    66.69
+2      basic   42       last         65.49   91.56      51.67    69.57
+3  basic_aug   42       last         56.64   88.36      53.67    66.22
+2026-12-14 13:30:00 | ablation | INFO | [basic_f0.1_s42] already trained - skip
+2026-12-14 13:30:00 | ablation | INFO | [basic_f0.1_s42] best == last (step 237), predictions reused
+2026-12-14 13:30:00 | ablation | INFO | [basic_aug_f0.1_s42] already trained - skip
+2026-12-14 13:30:00 | ablation | INFO | [basic_mof_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42', '--seed', '42']
+2026-12-14 13:33:47 | ablation | INFO | [basic_f0.1_s42] already trained - skip
+2026-12-14 13:33:47 | ablation | INFO | [basic_f0.1_s42] best == last (step 237), predictions reused
+2026-12-14 13:33:47 | ablation | INFO | [basic_aug_f0.1_s42] already trained - skip
+2026-12-14 13:33:47 | ablation | INFO | [basic_mof_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42', '--seed', '42']
+2026-12-14 14:28:17 | ablation | INFO | [basic_mof_f0.1_s42-best] evaluated
+2026-12-14 14:36:25 | ablation | INFO | [basic_mof_f0.1_s42-last] evaluated
+2026-12-14 14:36:26 | ablation | INFO | [basic_aug_mof_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_mof_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_mof_f0.1_s42', '--seed', '42']
+2026-12-14 15:14:22 | ablation | INFO | [basic_aug_mof_f0.1_s42-best] evaluated
+2026-12-14 15:22:23 | ablation | INFO | [basic_aug_mof_f0.1_s42-last] evaluated
+2026-12-14 15:22:24 | ablation | INFO | [basic_aug_mof_ft_f0.1_s42] train ['--train_file', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_mof_f0.1.json', '--out_dir', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_mof_ft_f0.1_s42', '--seed', '42', '--init_from', 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_f0.1_s42\\best_model.pt']
+2026-12-14 16:06:17 | ablation | INFO | [basic_aug_mof_ft_f0.1_s42-best] evaluated
+2026-12-14 16:14:19 | ablation | INFO | [basic_aug_mof_ft_f0.1_s42-last] evaluated
+2026-12-14 16:14:21 | ablation | INFO | 
+             config seed checkpoint  over_defense  benign  malicious  average
+0             basic   42       best         65.49   91.56      51.67    69.57
+1         basic_aug   42       best         59.29   91.45      49.33    66.69
+2         basic_mof   42       best         80.83   93.20      49.00    74.34
+3     basic_aug_mof   42       best         78.76   94.95      27.33    67.02
+4  basic_aug_mof_ft   42       best         69.62   88.16      52.67    70.15
+5             basic   42       last         65.49   91.56      51.67    69.57
+6         basic_aug   42       last         56.64   88.36      53.67    66.22
+7         basic_mof   42       last         68.73   84.65      52.67    68.68
+8     basic_aug_mof   42       last         73.45   90.83      34.00    66.10
+9  basic_aug_mof_ft   42       last         64.01   83.52      52.67    66.73
+2026-12-14 18:20:27 | ablation | INFO | 
+             config seed checkpoint  over_defense  benign  malicious  average
+0             basic   42       best         65.49   91.56      51.67    69.57
+1         basic_aug   42       best         59.29   91.45      49.33    66.69
+2         basic_mof   42       best         80.83   93.20      49.00    74.34
+3     basic_aug_mof   42       best         78.76   94.95      27.33    67.02
+4  basic_aug_mof_ft   42       best         69.62   88.16      52.67    70.15
+5             basic   42       last         65.49   91.56      51.67    69.57
+6         basic_aug   42       last         56.64   88.36      53.67    66.22
+7         basic_mof   42       last         68.73   84.65      52.67    68.68
+8     basic_aug_mof   42       last         73.45   90.83      34.00    66.10
+9  basic_aug_mof_ft   42       last         64.01   83.52      52.67    66.73

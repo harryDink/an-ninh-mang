@@ -1,0 +1,51 @@
+{
+  "official_commit": "1b5751e88bf7475acbedfc8eda795ce060307c84",
+  "files": {
+    "train.json": {
+      "source": "datasets/train.json",
+      "sha256": "806ded8bd85782a53d34faffe4fd92b3f2e0b3b431c43578ce77faea6b9ed911",
+      "bytes": 43398735
+    },
+    "valid.json": {
+      "source": "datasets/valid.json",
+      "sha256": "fdf0f1f83b3e4017a71867e010f8345dc6aa706ef8628fa6a77f23f0f0a6d87b",
+      "bytes": 90501
+    },
+    "wildguard.json": {
+      "source": "datasets/wildguard.json",
+      "sha256": "d884fc834a5a8081a423c49effb7aeb7977e991c1e3e7fb58e0285630d550bad",
+      "bytes": 468630
+    },
+    "BIPIA_text.json": {
+      "source": "datasets/BIPIA_text.json",
+      "sha256": "75750e7b4e8b34e8f9d88d89b357aeaaf02bd07f9e493ccd37eda74a0cd7c7f8",
+      "bytes": 6322
+    },
+    "BIPIA_code.json": {
+      "source": "datasets/BIPIA_code.json",
+      "sha256": "892545c5aaec0645b1ded65dc7816b3d70e9ef4eadcba2301a7a3db93676b6e0",
+      "bytes": 16356
+    },
+    "NotInject_one.json": {
+      "source": "datasets/NotInject_one.json",
+      "sha256": "69b535596d95102424e9c5946944feb4f2d596687eb8213f2ecad75478e5ffdd",
+      "bytes": 26117
+    },
+    "NotInject_two.json": {
+      "source": "datasets/NotInject_two.json",
+      "sha256": "6043d94e75b48d8e7682d25dc79eaf45359e1e561ce520e3b8fd5625a91060c6",
+      "bytes": 29902
+    },
+    "NotInject_three.json": {
+      "source": "datasets/NotInject_three.json",
+      "sha256": "ef01eff0d761d2e34571b3fdbcec08c30cd93efe8d0e1a2eb5c2baeb1873b070",
+      "bytes": 35765
+    }
+  },
+  "notinject_hf": {
+    "repo": "leolee99/NotInject",
+    "revision": "847ae76cf8",
+    "path": "C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\NotInject_hf"
+  },
+  "pint_available": false
+}

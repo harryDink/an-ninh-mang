@@ -1,0 +1,27 @@
+# Python 3.11 (Windows 11, CPU). Pinned to the official repo's versions where possible.
+# Install torch first from the CPU index (see README):
+#   pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+# (official repo: torch 2.4.0; the 2.4.0 Windows wheel fails to load fbgemm.dll without libomp140 -> 2.4.1)
+# For an NVIDIA GPU use: pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.4.1
+transformers==4.44.0
+tokenizers==0.19.1
+datasets==2.21.0
+huggingface-hub==0.24.5
+accelerate==0.33.0
+safetensors==0.4.4
+sentencepiece==0.2.0
+protobuf==4.25.4
+numpy==1.26.4
+pyarrow==17.0.0
+fsspec==2024.2.0
+pandas==2.2.2
+scikit-learn==1.5.1
+matplotlib==3.9.2
+seaborn==0.13.2
+PyYAML==6.0.2
+tabulate
+tqdm
+psutil
+pypdf
+gdown

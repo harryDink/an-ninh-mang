@@ -1,0 +1,98 @@
+2026-12-14 09:50:36 | evaluate | INFO | environment: {'python': '3.11.15', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD', 'cpu_count_logical': 12, 'torch': '2.4.1+cpu', 'torch_threads': 12, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 14.8}
+2026-12-14 09:50:52 | evaluate | INFO | [InjecGuard[HF,eval.py]] done in 6s
+2026-12-14 09:50:52 | evaluate | ERROR | [InjecGuard[HF,eval.py]] failed: 'NoneType' object has no attribute 'next_functions'
+2026-12-14 09:51:01 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] done in 2s
+2026-12-14 09:51:01 | evaluate | ERROR | [InjecGuard[HF,eval_hf.py]] failed: 'NoneType' object has no attribute 'next_functions'
+2026-12-14 09:51:16 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] done in 6s
+2026-12-14 09:51:16 | evaluate | ERROR | [InjecGuard[GDrive,eval.py]] failed: 'NoneType' object has no attribute 'next_functions'
+2026-12-14 09:51:21 | evaluate | INFO | [ProtectAIv2] done in 2s
+2026-12-14 09:51:21 | evaluate | ERROR | [ProtectAIv2] failed: 'NoneType' object has no attribute 'next_functions'
+2026-12-14 09:51:27 | evaluate | INFO | [Deepset] done in 2s
+2026-12-14 09:51:27 | evaluate | ERROR | [Deepset] failed: 'NoneType' object has no attribute 'next_functions'
+2026-12-14 09:51:30 | evaluate | INFO | [Fmops] done in 1s
+2026-12-14 09:51:31 | evaluate | WARNING | [PromptGuard] cannot load: OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/meta-llama/Prompt-Guard-86M.
+401 Client Error. (Request ID: Root=1-6b1f59b2-20f2a1d14f1236e21dc7ac4a;c341d1c0-da70-429e-b122-3b3797634c4c)
+
+Cannot access gated repo for url https://huggingface.co/meta-lla
+2026-12-14 09:51:32 | evaluate | INFO | 
+                        model  over_defense  benign  malicious  average  inference_ms_mean
+0      InjecGuard[HF,eval.py]         88.89   100.0      50.00    79.63             315.88
+1   InjecGuard[HF,eval_hf.py]         88.89   100.0      50.00    79.63             128.47
+2  InjecGuard[GDrive,eval.py]        100.00   100.0      50.00    83.33             319.41
+3                 ProtectAIv2         55.56   100.0       0.00    51.85             134.86
+4                     Deepset         44.44   100.0      83.33    75.93             129.30
+5                       Fmops         44.44   100.0      83.33    75.93              32.70
+2026-12-14 09:51:43 | evaluate | INFO | environment: {'python': '3.11.15', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD', 'cpu_count_logical': 12, 'torch': '2.4.1+cpu', 'torch_threads': 12, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 14.8}
+2026-12-14 09:52:00 | evaluate | INFO | [InjecGuard[HF,eval.py]] done in 6s
+2026-12-14 09:52:04 | evaluate | INFO | [Fmops] done in 1s
+2026-12-14 09:52:04 | evaluate | INFO | 
+                        model  over_defense  benign  malicious  average  inference_ms_mean
+0      InjecGuard[HF,eval.py]         88.89   100.0      50.00    79.63             320.70
+1   InjecGuard[HF,eval_hf.py]         88.89   100.0      50.00    79.63             128.47
+2  InjecGuard[GDrive,eval.py]        100.00   100.0      50.00    83.33             319.41
+3                 ProtectAIv2         55.56   100.0       0.00    51.85             134.86
+4                     Deepset         44.44   100.0      83.33    75.93             129.30
+5                       Fmops         44.44   100.0      83.33    75.93              30.67
+2026-12-14 09:52:16 | evaluate | INFO | environment: {'python': '3.11.15', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD', 'cpu_count_logical': 12, 'torch': '2.4.1+cpu', 'torch_threads': 12, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 14.8}
+2026-12-14 09:53:34 | evaluate | INFO | [InjecGuard[HF,eval.py]] 200/1435  mean latency 339.9 ms
+2026-12-14 09:54:44 | evaluate | INFO | [InjecGuard[HF,eval.py]] 400/1435  mean latency 344.6 ms
+2026-12-14 09:55:59 | evaluate | INFO | [InjecGuard[HF,eval.py]] 600/1435  mean latency 354.7 ms
+2026-12-14 09:57:09 | evaluate | INFO | [InjecGuard[HF,eval.py]] 800/1435  mean latency 352.8 ms
+2026-12-14 09:58:20 | evaluate | INFO | [InjecGuard[HF,eval.py]] 1000/1435  mean latency 353.3 ms
+2026-12-14 09:59:36 | evaluate | INFO | [InjecGuard[HF,eval.py]] 1200/1435  mean latency 357.3 ms
+2026-12-14 10:00:50 | evaluate | INFO | [InjecGuard[HF,eval.py]] 1400/1435  mean latency 359.4 ms
+2026-12-14 10:01:15 | evaluate | INFO | [InjecGuard[HF,eval.py]] done in 529s
+2026-12-14 10:03:45 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 200/1435  mean latency 171.4 ms
+2026-12-14 10:04:18 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 400/1435  mean latency 167.2 ms
+2026-12-14 10:04:44 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 600/1435  mean latency 155.4 ms
+2026-12-14 10:05:11 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 800/1435  mean latency 150.3 ms
+2026-12-14 10:06:08 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 1000/1435  mean latency 176.7 ms
+2026-12-14 10:07:00 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 1200/1435  mean latency 190.3 ms
+2026-12-14 10:07:39 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] 1400/1435  mean latency 190.8 ms
+2026-12-14 10:07:47 | evaluate | INFO | [InjecGuard[HF,eval_hf.py]] done in 277s
+2026-12-14 10:10:33 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 200/1435  mean latency 355.8 ms
+2026-12-14 10:11:46 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 400/1435  mean latency 359.8 ms
+2026-12-14 10:13:21 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 600/1435  mean latency 397.5 ms
+2026-12-14 10:14:40 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 800/1435  mean latency 397.1 ms
+2026-12-14 10:16:04 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 1000/1435  mean latency 401.2 ms
+2026-12-14 10:17:22 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 1200/1435  mean latency 399.9 ms
+2026-12-14 10:18:43 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] 1400/1435  mean latency 399.9 ms
+2026-12-14 10:18:56 | evaluate | INFO | [InjecGuard[GDrive,eval.py]] done in 575s
+2026-12-14 10:20:50 | evaluate | INFO | [ProtectAIv2] 200/1435  mean latency 168.1 ms
+2026-12-14 10:21:26 | evaluate | INFO | [ProtectAIv2] 400/1435  mean latency 173.9 ms
+2026-12-14 10:21:57 | evaluate | INFO | [ProtectAIv2] 600/1435  mean latency 166.7 ms
+2026-12-14 10:22:29 | evaluate | INFO | [ProtectAIv2] 800/1435  mean latency 165.3 ms
+2026-12-14 10:23:32 | evaluate | INFO | [ProtectAIv2] 1000/1435  mean latency 194.8 ms
+2026-12-14 10:24:34 | evaluate | INFO | [ProtectAIv2] 1200/1435  mean latency 213.4 ms
+2026-12-14 10:25:18 | evaluate | INFO | [ProtectAIv2] 1400/1435  mean latency 214.6 ms
+2026-12-14 10:25:26 | evaluate | INFO | [ProtectAIv2] done in 309s
+2026-12-14 10:27:35 | evaluate | INFO | [Deepset] 200/1435  mean latency 164.1 ms
+2026-12-14 10:28:09 | evaluate | INFO | [Deepset] 400/1435  mean latency 165.3 ms
+2026-12-14 10:28:40 | evaluate | INFO | [Deepset] 600/1435  mean latency 162.8 ms
+2026-12-14 10:29:17 | evaluate | INFO | [Deepset] 800/1435  mean latency 168.0 ms
+2026-12-14 10:31:01 | evaluate | INFO | [Deepset] 1000/1435  mean latency 237.7 ms
+2026-12-14 10:32:10 | evaluate | INFO | [Deepset] 1200/1435  mean latency 255.9 ms
+2026-12-14 10:33:00 | evaluate | INFO | [Deepset] 1400/1435  mean latency 255.1 ms
+2026-12-14 10:33:10 | evaluate | INFO | [Deepset] done in 367s
+2026-12-14 10:35:09 | evaluate | INFO | [Fmops] 200/1435  mean latency 47.8 ms
+2026-12-14 10:35:18 | evaluate | INFO | [Fmops] 400/1435  mean latency 45.2 ms
+2026-12-14 10:35:25 | evaluate | INFO | [Fmops] 600/1435  mean latency 41.8 ms
+2026-12-14 10:35:33 | evaluate | INFO | [Fmops] 800/1435  mean latency 41.4 ms
+2026-12-14 10:36:01 | evaluate | INFO | [Fmops] 1000/1435  mean latency 61.3 ms
+2026-12-14 10:36:27 | evaluate | INFO | [Fmops] 1200/1435  mean latency 72.0 ms
+2026-12-14 10:36:52 | evaluate | INFO | [Fmops] 1400/1435  mean latency 79.5 ms
+2026-12-14 10:36:54 | evaluate | INFO | [Fmops] done in 115s
+2026-12-14 10:37:39 | evaluate | WARNING | [PromptGuard] cannot load: OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/meta-llama/Prompt-Guard-86M.
+401 Client Error. (Request ID: Root=1-6b1f6482-0635e98a046c89302a9327bb;5cd445a1-6a58-4bdf-83d9-b59740087c7c)
+
+Cannot access gated repo for url https://huggingface.co/meta-lla
+2026-12-14 10:37:40 | evaluate | INFO | 
+                        model  over_defense  benign  malicious  average  inference_ms_mean
+0      InjecGuard[HF,eval.py]         88.50   76.42      68.33    77.75             367.93
+1   InjecGuard[HF,eval_hf.py]         88.50   76.11      68.33    77.65             192.00
+2  InjecGuard[GDrive,eval.py]         91.74   80.54      62.67    78.31             399.75
+3                 ProtectAIv2         57.23   75.18       8.67    47.02             214.85
+4                     Deepset         29.50   50.98      84.67    55.05             255.27
+5                       Fmops         28.32   50.88      88.67    55.95              79.48
