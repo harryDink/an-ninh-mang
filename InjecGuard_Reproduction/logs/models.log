@@ -51,3 +51,17 @@
 2026-12-15 16:58:29 | models | INFO | loaded basic_aug_mof_f0.1_s44-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
 2026-12-15 17:45:03 | models | INFO | loaded basic_aug_mof_ft_f0.1_s44-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
 2026-12-15 17:54:03 | models | INFO | loaded basic_aug_mof_ft_f0.1_s44-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 04:03:21 | models | INFO | loaded basic_f1_s42-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 04:03:32 | models | INFO | loaded basic_f1_s42-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 06:53:15 | models | INFO | loaded basic_aug_f1_s42-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 06:53:26 | models | INFO | loaded basic_aug_f1_s42-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 09:43:52 | models | INFO | loaded basic_mof_f1_s42-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 09:44:03 | models | INFO | loaded basic_mof_f1_s42-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 12:35:27 | models | INFO | loaded basic_aug_mof_f1_s42-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 12:35:37 | models | INFO | loaded basic_aug_mof_f1_s42-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 15:27:00 | models | INFO | loaded basic_aug_mof_ft_f1_s42-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 15:27:11 | models | INFO | loaded basic_aug_mof_ft_f1_s42-last_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 15:27:24 | models | INFO | loaded basic_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 15:27:52 | models | INFO | loaded basic_aug_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 15:28:21 | models | INFO | loaded basic_mof_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-16 15:28:50 | models | INFO | loaded basic_aug_mof_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090

@@ -1,0 +1,25 @@
+2026-12-14 09:42:57 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/train.json
+2026-12-14 09:43:03 | download | INFO | train.json: 43398735 bytes
+2026-12-14 09:43:03 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/valid.json
+2026-12-14 09:43:04 | download | INFO | valid.json: 90501 bytes
+2026-12-14 09:43:04 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/wildguard.json
+2026-12-14 09:43:05 | download | INFO | wildguard.json: 468630 bytes
+2026-12-14 09:43:05 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/BIPIA_text.json
+2026-12-14 09:43:05 | download | INFO | BIPIA_text.json: 6322 bytes
+2026-12-14 09:43:05 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/BIPIA_code.json
+2026-12-14 09:43:08 | download | INFO | BIPIA_code.json: 16356 bytes
+2026-12-14 09:43:08 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/NotInject_one.json
+2026-12-14 09:43:08 | download | INFO | NotInject_one.json: 26117 bytes
+2026-12-14 09:43:08 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/NotInject_two.json
+2026-12-14 09:43:09 | download | INFO | NotInject_two.json: 29902 bytes
+2026-12-14 09:43:09 | download | INFO | GET https://raw.githubusercontent.com/leolee99/InjecGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/NotInject_three.json
+2026-12-14 09:43:09 | download | INFO | NotInject_three.json: 35765 bytes
+2026-12-14 09:43:13 | download | INFO | NotInject HF snapshot: C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\data\raw\NotInject_hf
+2026-12-14 09:43:13 | download | WARNING | PINT benchmark not available (not public). PINT-based metrics will be NOT REPRODUCED.
+2026-12-14 09:43:50 | download | INFO | [InjecGuard] leolee99/PIGuard@ec04dac95d2a -> C:\Users\Admin\.cache\huggingface\hub\models--leolee99--PIGuard\snapshots\ec04dac95d2a00214efceb6f1b52bbecbbd24c77
+2026-12-14 09:44:25 | download | INFO | [ProtectAIv2] protectai/deberta-v3-base-prompt-injection-v2@e6535ca4ce3b -> C:\Users\Admin\.cache\huggingface\hub\models--protectai--deberta-v3-base-prompt-injection-v2\snapshots\e6535ca4ce3ba852083e75ec585d7c8aeb4be4c5
+2026-12-14 09:45:02 | download | INFO | [Deepset] deepset/deberta-v3-base-injection@80dda00d0b0d -> C:\Users\Admin\.cache\huggingface\hub\models--deepset--deberta-v3-base-injection\snapshots\80dda00d0b0d9a03917a7685e2ddbcd28e04dbb1
+2026-12-14 09:45:20 | download | INFO | [Fmops] fmops/distilbert-prompt-injection@c5da1fefd33c -> C:\Users\Admin\.cache\huggingface\hub\models--fmops--distilbert-prompt-injection\snapshots\c5da1fefd33c98c447b50dd806fe86aeb9e8c26c
+2026-12-14 09:45:21 | download | WARNING | [PromptGuard] NOT AVAILABLE: GatedRepoError: 401 Client Error. (Request ID: Root=1-6b1f5840-0d221643345e3ed571a15c12;f2968944-29c1-406d-9733-3d32049e6ac9)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Prompt-Guard-86M/resol

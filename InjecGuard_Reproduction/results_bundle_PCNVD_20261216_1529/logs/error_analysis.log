@@ -1,0 +1,8 @@
+2026-12-14 10:44:00 | errors | INFO | 
+                        model  fpr_one  fpr_two  fpr_three        pattern  cochran_armitage_z  cochran_armitage_p  fisher_one_vs_three_p  significant_increasing_trend_p05
+0      InjecGuard[HF,eval.py]   5.3097  10.6195    18.5841     increasing              3.1271              0.0018                 0.0034                              True
+1   InjecGuard[HF,eval_hf.py]   5.3097  10.6195    18.5841     increasing              3.1271              0.0018                 0.0034                              True
+2  InjecGuard[GDrive,eval.py]   1.7699   7.9646    15.0442     increasing              3.6247              0.0003                 0.0004                              True
+3                 ProtectAIv2  22.1239  52.2124    53.9823     increasing              4.8402              0.0000                 0.0000                              True
+4                     Deepset  76.1062  47.7876    87.6106  non-monotonic              1.8962              0.0579                 0.0374                             False
+5                       Fmops  81.4159  46.9027    86.7257  non-monotonic              0.8858              0.3757                 0.3636                             False

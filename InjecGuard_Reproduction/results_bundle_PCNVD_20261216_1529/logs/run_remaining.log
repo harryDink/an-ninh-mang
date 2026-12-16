@@ -1,0 +1,103 @@
+2026-12-14 18:21:16 | run_remaining | INFO | environment: {'python': '3.11.15', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD', 'cpu_count_logical': 12, 'torch': '2.4.1+cpu', 'torch_threads': 6, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 14.8}
+2026-12-14 18:21:16 | run_remaining | INFO | plan: seeds=[43] fraction=0.1 full_scale=False configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--micro_batch_size', '16', '--grad_accum', '2'] mof=False
+2026-12-14 18:21:16 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-14 18:21:16 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:16 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [43]
+2026-12-14 18:21:16 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:16 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:16 | run_remaining | INFO | STEP: figures
+2026-12-14 18:21:16 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:16 | run_remaining | INFO | DONE
+2026-12-14 18:21:22 | run_remaining | INFO | environment: {'python': '3.11.15', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD', 'cpu_count_logical': 12, 'torch': '2.4.1+cpu', 'torch_threads': 6, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 14.8}
+2026-12-14 18:21:22 | run_remaining | INFO | plan: seeds=[42] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '8', '--grad_accum', '4'] mof=True
+2026-12-14 18:21:22 | run_remaining | WARNING | --full-scale trên CPU: ước tính ~39 giờ/cấu hình. Nên dùng máy có GPU NVIDIA.
+2026-12-14 18:21:22 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-14 18:21:22 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:22 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [42]
+2026-12-14 18:21:22 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:22 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:22 | run_remaining | INFO | STEP: MOF token-wise recheck: 0 checkpoint
+2026-12-14 18:21:22 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:22 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:22 | run_remaining | INFO | STEP: figures
+2026-12-14 18:21:22 | run_remaining | INFO | ======================================================================
+2026-12-14 18:21:22 | run_remaining | INFO | DONE
+2026-12-14 21:25:08 | run_remaining | INFO | environment: {'python': '3.11.6', 'platform': 'Windows-10-10.0.19044-SP0', 'processor': 'Intel64 Family 6 Model 85 Stepping 7, GenuineIntel', 'cpu_count_logical': 4, 'torch': '2.4.1+cu121', 'torch_threads': 4, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 32.0}
+2026-12-14 21:25:08 | run_remaining | INFO | plan: seeds=[43] fraction=0.1 full_scale=False configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--micro_batch_size', '16', '--grad_accum', '2'] mof=False
+2026-12-14 21:25:08 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-14 21:25:08 | run_remaining | INFO | ======================================================================
+2026-12-14 21:25:08 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [43]
+2026-12-14 21:25:08 | run_remaining | INFO | ======================================================================
+2026-12-14 21:25:08 | run_remaining | INFO | ======================================================================
+2026-12-14 21:25:08 | run_remaining | INFO | STEP: figures
+2026-12-14 21:25:08 | run_remaining | INFO | ======================================================================
+2026-12-14 21:25:08 | run_remaining | INFO | DONE
+2026-12-14 21:25:17 | run_remaining | INFO | environment: {'python': '3.11.6', 'platform': 'Windows-10-10.0.19044-SP0', 'processor': 'Intel64 Family 6 Model 85 Stepping 7, GenuineIntel', 'cpu_count_logical': 4, 'torch': '2.4.1+cu121', 'torch_threads': 4, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 32.0}
+2026-12-14 21:25:17 | run_remaining | INFO | plan: seeds=[43] fraction=0.1 full_scale=False configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--micro_batch_size', '16', '--grad_accum', '2'] mof=False
+2026-12-14 21:25:17 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-14 21:25:17 | run_remaining | INFO | ======================================================================
+2026-12-14 21:25:17 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [43]
+2026-12-14 21:25:17 | run_remaining | INFO | ======================================================================
+2026-12-15 10:55:38 | run_remaining | INFO | ======================================================================
+2026-12-15 10:55:38 | run_remaining | INFO | STEP: McNemar tests
+2026-12-15 10:55:38 | run_remaining | INFO | ======================================================================
+2026-12-15 10:55:39 | run_remaining | INFO | ======================================================================
+2026-12-15 10:55:39 | run_remaining | INFO | STEP: figures
+2026-12-15 10:55:39 | run_remaining | INFO | ======================================================================
+2026-12-15 10:56:01 | run_remaining | INFO | đóng gói kết quả: C:\Users\hv\Documents\an-ninh-mang\InjecGuard_Reproduction\results_bundle_DESKTOP-M43AIEC_20261215_1055.zip
+2026-12-15 10:56:01 | run_remaining | INFO | DONE
+2026-12-15 12:01:44 | run_remaining | INFO | environment: {'python': '3.11.6', 'platform': 'Windows-10-10.0.19044-SP0', 'processor': 'Intel64 Family 6 Model 85 Stepping 7, GenuineIntel', 'cpu_count_logical': 4, 'torch': '2.4.1+cu121', 'torch_threads': 4, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 32.0}
+2026-12-15 12:01:44 | run_remaining | INFO | plan: seeds=[44] fraction=0.1 full_scale=False configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--micro_batch_size', '16', '--grad_accum', '2'] mof=False
+2026-12-15 12:01:44 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-15 12:01:44 | run_remaining | INFO | ======================================================================
+2026-12-15 12:01:44 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [44]
+2026-12-15 12:01:44 | run_remaining | INFO | ======================================================================
+2026-12-15 12:01:44 | run_remaining | INFO | ======================================================================
+2026-12-15 12:01:44 | run_remaining | INFO | STEP: figures
+2026-12-15 12:01:44 | run_remaining | INFO | ======================================================================
+2026-12-15 12:01:44 | run_remaining | INFO | DONE
+2026-12-15 12:02:10 | run_remaining | INFO | environment: {'python': '3.11.6', 'platform': 'Windows-10-10.0.19044-SP0', 'processor': 'Intel64 Family 6 Model 85 Stepping 7, GenuineIntel', 'cpu_count_logical': 4, 'torch': '2.4.1+cu121', 'torch_threads': 4, 'cuda_available': False, 'cuda_device': None, 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 32.0}
+2026-12-15 12:02:10 | run_remaining | INFO | plan: seeds=[44] fraction=0.1 full_scale=False configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--micro_batch_size', '16', '--grad_accum', '2'] mof=False
+2026-12-15 12:02:10 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-15 12:02:10 | run_remaining | INFO | ======================================================================
+2026-12-15 12:02:10 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [44]
+2026-12-15 12:02:10 | run_remaining | INFO | ======================================================================
+2026-12-15 18:04:56 | run_remaining | INFO | ======================================================================
+2026-12-15 18:04:56 | run_remaining | INFO | STEP: McNemar tests
+2026-12-15 18:04:56 | run_remaining | INFO | ======================================================================
+2026-12-15 18:04:58 | run_remaining | INFO | ======================================================================
+2026-12-15 18:04:58 | run_remaining | INFO | STEP: figures
+2026-12-15 18:04:58 | run_remaining | INFO | ======================================================================
+2026-12-15 18:05:18 | run_remaining | INFO | đóng gói kết quả: C:\Users\hv\Documents\an-ninh-mang\InjecGuard_Reproduction\results_bundle_DESKTOP-M43AIEC_20261215_1805.zip
+2026-12-15 18:05:18 | run_remaining | INFO | DONE
+2026-12-15 22:37:49 | run_remaining | INFO | environment: {'python': '3.11.9', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cpu_count_logical': 28, 'torch': '2.4.1+cu121', 'torch_threads': 20, 'cuda_available': True, 'cuda_device': 'NVIDIA GeForce RTX 4070 SUPER', 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 31.8}
+2026-12-15 22:37:49 | run_remaining | INFO | plan: seeds=[42] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '8', '--grad_accum', '4'] mof=False
+2026-12-15 22:37:49 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-15 22:37:49 | run_remaining | INFO | ======================================================================
+2026-12-15 22:37:49 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [42]
+2026-12-15 22:37:49 | run_remaining | INFO | ======================================================================
+2026-12-15 22:37:49 | run_remaining | INFO | ======================================================================
+2026-12-15 22:37:49 | run_remaining | INFO | STEP: figures
+2026-12-15 22:37:49 | run_remaining | INFO | ======================================================================
+2026-12-15 22:37:49 | run_remaining | INFO | DONE
+2026-12-15 22:38:00 | run_remaining | INFO | environment: {'python': '3.11.9', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cpu_count_logical': 28, 'torch': '2.4.1+cu121', 'torch_threads': 20, 'cuda_available': True, 'cuda_device': 'NVIDIA GeForce RTX 4070 SUPER', 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 31.8}
+2026-12-15 22:38:00 | run_remaining | INFO | plan: seeds=[42] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '8', '--grad_accum', '4'] mof=True
+2026-12-15 22:38:00 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-15 22:38:00 | run_remaining | INFO | ======================================================================
+2026-12-15 22:38:00 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [42]
+2026-12-15 22:38:00 | run_remaining | INFO | ======================================================================
+2026-12-16 01:14:36 | run_remaining | INFO | environment: {'python': '3.11.9', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cpu_count_logical': 28, 'torch': '2.4.1+cu121', 'torch_threads': 20, 'cuda_available': True, 'cuda_device': 'NVIDIA GeForce RTX 4070 SUPER', 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4', 'ram_gb': 31.8}
+2026-12-16 01:14:36 | run_remaining | INFO | plan: seeds=[42] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '4', '--grad_accum', '8'] mof=True
+2026-12-16 01:14:36 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-16 01:14:36 | run_remaining | INFO | ======================================================================
+2026-12-16 01:14:36 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [42]
+2026-12-16 01:14:36 | run_remaining | INFO | ======================================================================
+2026-12-16 15:27:21 | run_remaining | INFO | ======================================================================
+2026-12-16 15:27:21 | run_remaining | INFO | STEP: McNemar tests
+2026-12-16 15:27:21 | run_remaining | INFO | ======================================================================
+2026-12-16 15:27:21 | run_remaining | INFO | ======================================================================
+2026-12-16 15:27:21 | run_remaining | INFO | STEP: MOF token-wise recheck: 4 checkpoint
+2026-12-16 15:27:21 | run_remaining | INFO | ======================================================================
+2026-12-16 15:29:17 | run_remaining | INFO | ======================================================================
+2026-12-16 15:29:17 | run_remaining | INFO | STEP: figures
+2026-12-16 15:29:17 | run_remaining | INFO | ======================================================================

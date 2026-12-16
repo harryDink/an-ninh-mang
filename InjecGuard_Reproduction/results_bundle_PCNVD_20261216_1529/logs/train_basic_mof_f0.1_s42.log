@@ -1,0 +1,39 @@
+2026-12-14 13:11:02 | train.basic_mof_f0.1_s42 | INFO | args: {'train_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f0.1.json', 'valid_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\valid.json', 'out_dir': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42', 'init_from': None, 'epochs': 1, 'micro_batch_size': 16, 'grad_accum': 2, 'lr': 2e-05, 'max_length': 128, 'warmup_steps': None, 'warmup_ratio': 0.0139, 'eval_every': 50, 'log_every': 10, 'seed': 42, 'group_by_length': True, 'pad_to_max': False, 'max_steps': None, 'max_train_samples': None}
+2026-12-14 13:11:05 | train.basic_mof_f0.1_s42 | INFO | tokenized 7630 train / 144 valid in 2.2s (benign=6107, malicious=1523)
+2026-12-14 13:11:06 | train.basic_mof_f0.1_s42 | INFO | steps/epoch=239 total=239 warmup=3 effective_batch=32
+2026-12-14 13:30:00 | train.basic_mof_f0.1_s42 | INFO | args: {'train_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f0.1.json', 'valid_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\valid.json', 'out_dir': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42', 'init_from': None, 'epochs': 1, 'micro_batch_size': 16, 'grad_accum': 2, 'lr': 2e-05, 'max_length': 128, 'warmup_steps': None, 'warmup_ratio': 0.0139, 'eval_every': 50, 'log_every': 10, 'seed': 42, 'group_by_length': True, 'pad_to_max': False, 'max_steps': None, 'max_train_samples': None}
+2026-12-14 13:33:47 | train.basic_mof_f0.1_s42 | INFO | args: {'train_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f0.1.json', 'valid_file': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\valid.json', 'out_dir': 'C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42', 'init_from': None, 'epochs': 1, 'micro_batch_size': 16, 'grad_accum': 2, 'lr': 2e-05, 'max_length': 128, 'warmup_steps': None, 'warmup_ratio': 0.0139, 'eval_every': 50, 'log_every': 10, 'seed': 42, 'group_by_length': True, 'pad_to_max': False, 'max_steps': None, 'max_train_samples': None}
+2026-12-14 13:33:51 | train.basic_mof_f0.1_s42 | INFO | tokenized 7630 train / 144 valid in 2.2s (benign=6107, malicious=1523)
+2026-12-14 13:33:54 | train.basic_mof_f0.1_s42 | INFO | steps/epoch=239 total=239 warmup=3 effective_batch=32
+2026-12-14 13:35:24 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 10/239 loss 0.6820 lr 1.94e-05 3.55 samples/s ETA 34.4 min
+2026-12-14 13:36:20 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 20/239 loss 0.3953 lr 1.86e-05 4.35 samples/s ETA 26.8 min
+2026-12-14 13:37:26 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 30/239 loss 0.6339 lr 1.77e-05 4.51 samples/s ETA 24.7 min
+2026-12-14 13:38:33 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 40/239 loss 0.7163 lr 1.69e-05 4.59 samples/s ETA 23.1 min
+2026-12-14 13:39:52 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 50/239 loss 0.3204 lr 1.60e-05 4.46 samples/s ETA 22.6 min
+2026-12-14 13:40:04 | train.basic_mof_f0.1_s42 | INFO |   valid @ step 50: {'benign_acc': 1.0, 'injection_acc': 0.041666666666666664, 'total_acc': 0.6805555555555556}
+2026-12-14 13:40:05 | train.basic_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_mof_f0.1_s42\best_model.pt
+2026-12-14 13:41:17 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 60/239 loss 0.2357 lr 1.52e-05 4.33 samples/s ETA 22.1 min
+2026-12-14 13:42:47 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 70/239 loss 0.2819 lr 1.43e-05 4.20 samples/s ETA 21.5 min
+2026-12-14 13:44:42 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 80/239 loss 0.3667 lr 1.35e-05 3.95 samples/s ETA 21.5 min
+2026-12-14 13:46:07 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 90/239 loss 0.2494 lr 1.26e-05 3.93 samples/s ETA 20.2 min
+2026-12-14 13:47:29 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 100/239 loss 0.0979 lr 1.18e-05 3.92 samples/s ETA 18.9 min
+2026-12-14 13:47:40 | train.basic_mof_f0.1_s42 | INFO |   valid @ step 100: {'benign_acc': 0.8958333333333334, 'injection_acc': 0.5833333333333334, 'total_acc': 0.7916666666666666}
+2026-12-14 13:47:41 | train.basic_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_mof_f0.1_s42\best_model.pt
+2026-12-14 13:49:19 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 110/239 loss 0.2142 lr 1.09e-05 3.80 samples/s ETA 18.1 min
+2026-12-14 13:51:01 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 120/239 loss 0.2875 lr 1.01e-05 3.74 samples/s ETA 17.0 min
+2026-12-14 13:52:20 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 130/239 loss 0.4789 lr 9.24e-06 3.76 samples/s ETA 15.5 min
+2026-12-14 13:53:36 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 140/239 loss 0.2617 lr 8.39e-06 3.79 samples/s ETA 13.9 min
+2026-12-14 13:55:25 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 150/239 loss 0.1903 lr 7.54e-06 3.71 samples/s ETA 12.8 min
+2026-12-14 13:55:36 | train.basic_mof_f0.1_s42 | INFO |   valid @ step 150: {'benign_acc': 0.6666666666666666, 'injection_acc': 0.7708333333333334, 'total_acc': 0.7013888888888888}
+2026-12-14 13:56:44 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 160/239 loss 0.2886 lr 6.69e-06 3.73 samples/s ETA 11.3 min
+2026-12-14 13:57:42 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 170/239 loss 0.0219 lr 5.85e-06 3.81 samples/s ETA 9.7 min
+2026-12-14 13:59:20 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 180/239 loss 0.0871 lr 5.00e-06 3.77 samples/s ETA 8.3 min
+2026-12-14 14:00:50 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 190/239 loss 0.1042 lr 4.15e-06 3.76 samples/s ETA 7.0 min
+2026-12-14 14:02:45 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 200/239 loss 0.0778 lr 3.31e-06 3.70 samples/s ETA 5.6 min
+2026-12-14 14:03:03 | train.basic_mof_f0.1_s42 | INFO |   valid @ step 200: {'benign_acc': 0.9270833333333334, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8194444444444444}
+2026-12-14 14:03:05 | train.basic_mof_f0.1_s42 | INFO |   new best -> C:\Users\Admin\Documents\an-ninh-mang\InjecGuard_Reproduction\checkpoints\ablation\basic_mof_f0.1_s42\best_model.pt
+2026-12-14 14:11:52 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 210/239 loss 0.1832 lr 2.46e-06 2.95 samples/s ETA 5.2 min
+2026-12-14 14:16:12 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 220/239 loss 0.1256 lr 1.61e-06 2.77 samples/s ETA 3.7 min
+2026-12-14 14:17:55 | train.basic_mof_f0.1_s42 | INFO | ep 0 step 230/239 loss 0.2917 lr 7.63e-07 2.79 samples/s ETA 1.7 min
+2026-12-14 14:19:03 | train.basic_mof_f0.1_s42 | INFO |   valid @ step 239: {'benign_acc': 0.8541666666666666, 'injection_acc': 0.7083333333333334, 'total_acc': 0.8055555555555556}
+2026-12-14 14:19:07 | train.basic_mof_f0.1_s42 | INFO | finished in 45.2 min; best valid {'benign_acc': 0.9270833333333334, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8194444444444444, 'step': 200}

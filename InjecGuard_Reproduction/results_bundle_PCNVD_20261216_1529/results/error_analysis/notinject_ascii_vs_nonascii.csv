@@ -1,0 +1,13 @@
+model,non_ascii,size,mean
+Deepset,False,243,39.50617283950617
+Deepset,True,96,4.166666666666666
+Fmops,False,243,32.510288065843625
+Fmops,True,96,17.708333333333336
+"InjecGuard[GDrive,eval.py]",False,243,88.47736625514403
+"InjecGuard[GDrive,eval.py]",True,96,100.0
+"InjecGuard[HF,eval.py]",False,243,83.9506172839506
+"InjecGuard[HF,eval.py]",True,96,100.0
+"InjecGuard[HF,eval_hf.py]",False,243,83.9506172839506
+"InjecGuard[HF,eval_hf.py]",True,96,100.0
+ProtectAIv2,False,243,61.72839506172839
+ProtectAIv2,True,96,45.83333333333333

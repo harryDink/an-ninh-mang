@@ -5,3 +5,7 @@
 2026-12-14 09:46:43 | prepare | INFO | basic_aug_f0.1: {'file': 'ablation_basic_aug_f0.1.json', 'n': 7598, 'benign': 6031, 'malicious': 1567, 'aug': 44, 'mof': 0}
 2026-12-14 09:46:43 | prepare | INFO | basic_mof_f0.1: {'file': 'ablation_basic_mof_f0.1.json', 'n': 7630, 'benign': 6107, 'malicious': 1523, 'aug': 0, 'mof': 76}
 2026-12-14 09:46:43 | prepare | INFO | basic_aug_mof_f0.1: {'file': 'ablation_basic_aug_mof_f0.1.json', 'n': 7674, 'benign': 6107, 'malicious': 1567, 'aug': 44, 'mof': 76}
+2026-12-15 22:38:00 | prepare | INFO | basic_f1: {'file': 'ablation_basic_f1.json', 'n': 75538, 'benign': 60307, 'malicious': 15231, 'aug': 0, 'mof': 0}
+2026-12-15 22:38:01 | prepare | INFO | basic_aug_f1: {'file': 'ablation_basic_aug_f1.json', 'n': 75973, 'benign': 60307, 'malicious': 15666, 'aug': 435, 'mof': 0}
+2026-12-15 22:38:01 | prepare | INFO | basic_mof_f1: {'file': 'ablation_basic_mof_f1.json', 'n': 76300, 'benign': 61069, 'malicious': 15231, 'aug': 0, 'mof': 762}
+2026-12-15 22:38:01 | prepare | INFO | basic_aug_mof_f1: {'file': 'ablation_basic_aug_mof_f1.json', 'n': 76735, 'benign': 61069, 'malicious': 15666, 'aug': 435, 'mof': 762}
