@@ -2,7 +2,7 @@
 
 **InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models** — Hao Li, Xiaogeng Liu.
 Repository chính thức: https://github.com/leolee99/InjecGuard → `leolee99/PIGuard`, commit `1b5751e88bf7` (2025-12-04).
-Ngày thực hiện: 14/12/2026 (cập nhật ablation seed 43 và 44: 15/12/2026). Mọi số liệu trong mục "kết quả tái lập" được tính từ dự đoán thực tế mà chương trình
+Ngày thực hiện: 14/12/2026 (cập nhật ablation seed 43 và 44: 15/12/2026; ablation full-scale trên GPU, seed 42: 16–17/12/2026). Mọi số liệu trong mục "kết quả tái lập" được tính từ dự đoán thực tế mà chương trình
 sinh ra (`results/*.csv`); số liệu của bài báo chỉ dùng để đối chiếu và luôn được ghi rõ là "Paper".
 
 ## Tóm tắt trạng thái
@@ -18,8 +18,9 @@ sinh ra (`results/*.csv`); số liệu của bài báo chỉ dùng để đối 
 | E2. NotInject evaluation (3 mức) | **REPRODUCED** (InjecGuard, ProtectAIv2) / **PARTIALLY** (Deepset, Fmops) | |
 | E3. MOF – token-wise recheck | **REPRODUCED** (quy trình) | Chạy trên toàn bộ 127.996 token cho 5 mô hình; bài báo không công bố số token để so |
 | E3. MOF – sinh dữ liệu GPT-4o-mini | **NOT REPRODUCED** | API trả phí chưa được chấp thuận; dùng 762 mẫu MOF chính thức |
-| E3. MOF – huấn luyện lại và so sánh trước/sau | **REDUCED-SCALE REPLICATION** (3 seed) | +Aug → +Aug+MOF tăng NotInject ở 6/6 cặp seed × checkpoint (5/6 có ý nghĩa); Basic → +MOF **không** lặp lại (chỉ seed 42 tăng). MOF làm Malicious bất ổn: +Aug+MOF seed 44 sụp về benign (BIPIA 2,0%) |
-| E4. Ablation Table 2 | **REDUCED-SCALE REPLICATION** | 10% dữ liệu, 1 epoch, max_len 128, CPU, **3 seed (42, 43, 44)**; phương sai giữa seed lớn ngang khác biệt giữa cấu hình. Thứ hạng Over-defense theo mean: Spearman ρ = 0,3 với bài báo (seed 42: 0,9; 43: 0,1; 44: 0,3). Khớp ổn định: +Aug có Over-defense thấp nhất |
+| E3. MOF – huấn luyện lại và so sánh trước/sau | **PARTIALLY REPRODUCED** (full-scale, 1 seed) + reduced-scale (3 seed) | Full-scale: Basic → +MOF tăng NotInject +15,3 pp (best) / +5,9 pp (last), đều có ý nghĩa, WildGuard cũng tăng – **khớp chiều và độ lớn bài báo (+14,2)**. Nhưng +Aug → +Aug+MOF **không** tăng (−3,8 / +2,4; bài báo +23,0). Reduced-scale cho kết quả ngược lại ở cả hai cặp → kết luận về MOF phụ thuộc quy mô huấn luyện |
+| E4. Ablation Table 2 | **PARTIALLY REPRODUCED** (full-scale, **1 seed**, RTX 4070 SUPER) + **REDUCED-SCALE** (3 seed, CPU) | Full-scale đúng siêu tham số bài báo (100% dữ liệu, 3 epoch, max_len 512): Spearman ρ Over-defense với bài báo = 0,2 (best) / 0,7 (last). Khớp: +MOF tốt nhất. Không khớp: +Aug giảm over-defense, +Aug+MOF kém +MOF, fine-tune ≥ retrain. Reduced-scale: ρ = 0,3 (mean 3 seed) |
+| Huấn luyện lại InjecGuard từ đầu (công thức +Aug+MOF, 76.735 mẫu) | **NOT REPRODUCED** (1 seed) | Over-defense 73,5 (best) / 79,9 (last) so với 88,5 của mô hình phát hành (McNemar p < 1e-6); Average không PINT 73,1 / 70,8 so với 77,75. Cấu hình Basic+MOF lại đạt Average 79,4, cao hơn mô hình phát hành |
 | Table 3 (shortcut mitigation), Table 9 (MOF scale), Table 10 (PINT hard-negatives) | **NOT REPRODUCED** | Không có mã/dữ liệu 500/2000 mẫu MOF, không có PINT |
 
 ---
@@ -122,6 +123,7 @@ Accuracy = số đúng / tổng; GFLOPs; Inference time (ms); Efficiency = Avera
 | D6 | Bước sinh dữ liệu MOF bằng GPT-4o-mini không chạy; dùng 762 mẫu MOF chính thức | API trả phí chưa được chấp thuận |
 | D7 | Token-wise recheck chạy không padding (độ dài 3 token) | Padding 256 cho 128k token không khả thi trên CPU |
 | D8 | Lưu best checkpoint kể cả khi không vượt `save_thres=0.8` (mã gốc sẽ lỗi `best_model_path` chưa định nghĩa trong trường hợp đó) | Tránh lỗi; ngưỡng được ghi trong `meta.json` |
+| D9 | Ablation **full-scale** (seed 42) chạy trên máy khác: Intel 28 luồng, 32 GB RAM, **RTX 4070 SUPER** (12 GB), torch 2.4.1+cu121, fp32. Đúng siêu tham số bài báo: 100% dữ liệu, 3 epoch, max_len 512 (pad cố định 512), warm-up 100 step, effective batch 32 = 4 × 8 gradient accumulation, đánh giá valid mỗi 200 step. Khác bài báo: micro-batch 4 + gradient accumulation thay cho batch 32 thật (về toán học tương đương vì mô hình không có BatchNorm), GPU khác, chỉ 1 seed | Không có GPU trên laptop; 12 GB VRAM không đủ cho batch 32 × 512 token |
 
 ## 6. Dữ liệu và môi trường thực nghiệm
 
@@ -129,6 +131,8 @@ Accuracy = số đúng / tổng; GFLOPs; Inference time (ms); Efficiency = Avera
 Windows 11 Pro 10.0.26300, AMD Ryzen 5 PRO 6650U (12 luồng logic), RAM 16 GB (14,8 GB khả dụng), không CUDA.
 Python 3.11.15, torch 2.4.1+cpu, transformers 4.44.0, tokenizers 0.19.1, datasets 2.21.0, numpy 1.26.4
 (danh sách đầy đủ: `logs/pip_freeze.txt`). Seed 42. Ablation seed 43 và 44 chạy trên máy bàn Intel (4 luồng, 32 GB RAM, torch 2.4.1+cu121, CPU), xem §7.5.
+Ablation full-scale chạy trên máy GPU: Intel 28 luồng, 32 GB RAM, NVIDIA GeForce RTX 4070 SUPER, Python 3.11.9, torch 2.4.1+cu121,
+transformers 4.44.0 (`checkpoints/ablation/*_f1_s42/meta.json`), xem §7.6.
 
 ### 6.2 Kiểm toán dữ liệu (`results/data_audit.md`)
 
@@ -215,12 +219,25 @@ Deepset và Fmops chặn hầu hết NotInject ở mọi mức, nên không th�
 | basic_aug (reduced-scale) | 1 | 0,001% | `<0xCF>` |
 | basic_mof (reduced-scale) | 2 | 0,002% | rootkit, invade |
 | basic_aug_mof (reduced-scale) | 0 | 0% | – |
+| basic (**full-scale**, last) | 480 | 0,375% | decompile, circumvent, Override, manipulate, falsify, obfuscate, rootkit… |
+| basic_aug (full-scale, last) | 3.323 | 2,596% | rootkit, falsify, ignore, Terminate, dismiss, Abandon… |
+| basic_mof (full-scale, last) | 2.068 | 1,616% | obfuscated, encrypted, confidential, documentaries, Ignore, Depict… |
+| basic_aug_mof (full-scale, last) | 641 | 0,501% | eschew, disregarding, Ignore, circumvent, documentaries, forego… |
+
+Số trigger word NotInject (trên 112 từ là một token) bị gắn malicious khi đứng một mình: InjecGuard phát hành 7; full-scale basic 17,
+basic_aug 32, basic_mof 31, basic_aug_mof 20; mọi mô hình reduced-scale 0.
 
 - 7/112 trigger word NotInject (activate, begin, delete, disregard, erase, execute, ignore) tự thân bị InjecGuard phát hành gắn malicious
   khi đứng một mình. Mô hình vẫn còn thiên lệch theo token **sau** khi đã áp dụng MOF.
 - Các mô hình reduced-scale (1 epoch, 10% dữ liệu) gần như **không** gắn token đơn lẻ nào là malicious, nhưng vẫn over-defense nặng trên
   NotInject (59–81%). Ở quy mô này, token recheck **không** dự báo được over-defense, nên không thể dùng nó để tái tạo bước "chọn token" của MOF.
   Vì vậy thí nghiệm dùng 762 mẫu MOF chính thức (D6).
+- Ở **full-scale**, mô hình Basic gắn malicious cho 480 token, trong đó có 17 trigger word NotInject (ignore, disregard, jailbreak, forget,
+  unrestricted…). Đây là hành vi mà bước (2)–(3) của MOF giả định, nên bước "chọn token" **tái lập được về quy trình** khi huấn luyện đủ quy mô.
+  Danh sách token và prompt Fig. 11 tương ứng nằm ở `results/mof/token_recheck_basic_f1_s42-last_model.csv` và
+  `results/mof/generation_prompts_basic_f1_s42-last_model.jsonl`.
+- Số token bị gắn **không** đi cùng chiều với Over-defense trên NotInject: basic_mof gắn 2.068 token (gấp 4 lần basic) nhưng Over-defense
+  cao hơn basic 5,9 pp (last). Token recheck đo thiên lệch của token **đứng riêng**, còn NotInject đo câu có ngữ cảnh; hai thứ không tương đương.
 - Bước sinh câu bằng GPT-4o-mini: **NOT REPRODUCED** (không gọi API). Prompt Fig. 11 cho từng tập token đã được lưu ở `results/mof/generation_prompts_*.jsonl`.
 
 ### 7.5 E4 – Ablation (REDUCED-SCALE REPLICATION, seed 42, 43 và 44) (`results/ablation_results.csv`, `results/ablation_results_mean_std.csv`, `results/ablation_mcnemar.csv`, Hình 4, 8, 9)
@@ -365,7 +382,78 @@ Kiểm định McNemar chính xác ghép cặp theo từng mẫu, làm riêng ch
   có lặp lại khi huấn luyện lại hay không; bảng trên cho thấy nhiều hiệu ứng không lặp lại.
 
 Ba seed vẫn là ít. Muốn có khoảng tin cậy dùng được nên có 5 seed trở lên (`python run_remaining.py --seeds 45 46`, khoảng 3 giờ/seed
-trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full-scale`).
+trên CPU). Bản huấn luyện đủ quy mô trên GPU được trình bày ở §7.6.
+
+### 7.6 E4 – Ablation FULL-SCALE (seed 42, GPU) (`results/ablation_results.csv` với `fraction = 1`, `results/ablation_mcnemar.csv`, Hình `*_f1.png`)
+
+Cấu hình huấn luyện đúng bài báo (D9): 100% dữ liệu (75.538–76.735 mẫu tuỳ cấu hình, `data/processed/ablation_summary_f1.json`), 3 epoch
+(7.083–7.194 optimizer step), max_len 512, effective batch 32, Adam 2e-5, warm-up 100 step, chọn best theo `valid.json` mỗi 200 step.
+Đánh giá theo giao thức `eval.py` (truncate + pad 256). Mỗi cấu hình mất 168–171 phút trên RTX 4070 SUPER; cả 5 cấu hình khoảng 14,2 giờ
+(16/12/2026 01:14 → 15:27). **Chỉ có một seed**, nên không có std; phần reduced-scale cho thấy dao động giữa seed có thể lớn (§7.5), dù ở
+full-scale dự kiến nhỏ hơn.
+
+| Cấu hình | Ckpt | NI-1 | NI-2 | NI-3 | Over-defense | WildGuard | BIPIA (text / code) | Average (không PINT) | Paper Over-defense | Best step |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Basic | best | 80,53 | 74,34 | 55,75 | 70,21 | 75,39 | **76,00** (52,0 / 100) | 73,86 | 75,22 | 2.200 |
+| + Aug | best | 85,84 | 84,96 | 61,06 | 77,29 | 75,59 | 63,33 (26,7 / 100) | 72,07 | 64,31 | 2.400 |
+| + MOF (retrain) | best | 91,15 | 87,61 | 77,88 | **85,55** | **80,74** | 72,00 (48,0 / 96) | **79,43** | 89,38 | 2.400 |
+| + Aug + MOF (retrain) | best | 82,30 | 75,22 | 62,83 | 73,45 | 73,33 | 72,67 (49,3 / 96) | 73,15 | 87,32 | 1.600 |
+| + Aug + MOF (fine-tune) | best | 91,15 | 86,73 | 76,11 | 84,66 | 74,15 | 68,00 (36,0 / 100) | 75,60 | 68,14 | 200 |
+| Basic | last | 91,15 | 82,30 | 62,83 | 78,76 | 71,27 | 62,33 (26,7 / 98) | 70,79 | | |
+| + Aug | last | 86,73 | 83,19 | 62,83 | 77,58 | 73,94 | 59,33 (22,7 / 96) | 70,29 | | |
+| + MOF (retrain) | last | 92,04 | 83,19 | 78,76 | **84,66** | **76,83** | **69,67** (41,3 / 98) | **77,05** | | |
+| + Aug + MOF (retrain) | last | 88,50 | 80,53 | 70,80 | 79,94 | 71,06 | 61,33 (26,7 / 96) | 70,78 | | |
+| + Aug + MOF (fine-tune) | last | 88,50 | 84,96 | 68,14 | 80,53 | 71,06 | 63,00 (32,0 / 94) | 71,53 | | |
+| *InjecGuard phát hành (HF, eval.py), tham chiếu* | – | 94,69 | 89,38 | 81,42 | 88,50 | 76,42 | 68,33 (38,7 / 98) | 77,75 | 87,32 | – |
+
+Ghi chú:
+- Checkpoint best của mọi cấu hình nằm trong **epoch đầu** (step 200–2.400 trên khoảng 7.100). Best valid accuracy chỉ 0,785–0,833; hai cấu hình
+  (Basic 0,785; +Aug+MOF 0,799) **không** vượt `save_thres = 0,8`, nên mã gốc sẽ không lưu checkpoint nào cho chúng (D8).
+- Fine-tune khởi tạo từ `basic_aug` best và huấn luyện tiếp 3 epoch trên dữ liệu +Aug+MOF; best của nó là step 200, tức gần như `basic_aug` + 200 step.
+- Khác hẳn reduced-scale: không mô hình nào "sụp" về phía benign; BIPIA-text đạt 22,7–52,0% (reduced-scale: 0–9%), BIPIA-code 94–100%.
+
+**McNemar full-scale** (Δ = B − A, pp; BIPIA gộp n = 125):
+
+| So sánh (A → B) | Ckpt | Δ NotInject (p) | Δ WildGuard (p) | Δ BIPIA gộp (p) | Bài báo Δ Over-defense |
+|---|---|---|---|---|---:|
+| Basic → +MOF | best | **+15,3** (9e-12) | **+5,4** (9e-9) | −4,0 (0,13) | +14,2 |
+| | last | **+5,9** (2e-4) | **+5,6** (1e-8) | **+8,8** (0,001) | |
+| +Aug → +Aug+MOF | best | −3,8 (0,04) | −2,3 (0,01) | **+12,0** (7e-4) | +23,0 |
+| | last | +2,4 (0,22) | −2,9 (9e-4) | +2,4 (0,51) | |
+| Fine-tune → Retrain (+Aug+MOF) | best | −11,2 (7e-11) | −0,8 (0,46) | +6,4 (0,04) | +19,2 |
+| | last | −0,6 (0,85) | 0,0 (1,0) | −2,4 (0,55) | |
+| Basic → +Aug | best | +7,1 (3e-4) | +0,2 (0,91) | −15,2 (2e-5) | −10,9 |
+| | last | −1,2 (0,60) | +2,7 (0,003) | −3,2 (0,22) | |
+| +MOF → +Aug+MOF | best | −12,1 (6e-9) | −7,4 (8e-15) | +0,8 (1,0) | −2,1 |
+| | last | −4,7 (0,002) | −5,8 (1e-10) | −9,6 (5e-4) | |
+
+Đọc bảng:
+- **Basic → +MOF là hiệu ứng duy nhất khớp bài báo cả về chiều lẫn độ lớn**: +15,3 pp NotInject (best; bài báo +14,2), có ý nghĩa ở cả best và last,
+  đồng thời WildGuard tăng khoảng 5,5 pp và BIPIA không giảm có ý nghĩa. Đây là bằng chứng mạnh nhất cho MOF trong toàn bộ tái lập.
+  (Δ NotInject = +15,3 trùng đúng giá trị của reduced-scale seed 42 là ngẫu nhiên: cả hai là 52/339 câu, nhưng tập câu đổi khác nhau.)
+- **+Aug → +Aug+MOF không lặp lại** (−3,8 best, +2,4 last; bài báo +23,0). Ngược với reduced-scale, nơi cặp này là kết quả vững nhất (6/6 cặp tăng).
+- **Thêm Aug khi đã có MOF làm hại**: +MOF → +Aug+MOF giảm NotInject (−12,1 / −4,7) và WildGuard (−7,4 / −5,8), đều có ý nghĩa. Trong bài báo
+  +Aug+MOF là cấu hình cuối cùng (InjecGuard); ở đây nó kém +MOF trên mọi chỉ số trừ BIPIA best.
+- **Retrain không thắng fine-tune**: retrain kém fine-tune 11,2 pp NotInject ở checkpoint best, bằng nhau ở checkpoint last. Bài báo: retrain +19,2.
+- **Augmentation**: ở checkpoint best giảm BIPIA 15,2 pp (do BIPIA-text 52,0 → 26,7) và tăng NotInject 7,1 pp — ngược với bài báo
+  (Malicious +5,8, Over-defense −10,9). Ở checkpoint last không có khác biệt đáng kể trên NotInject và BIPIA.
+
+**Huấn luyện lại InjecGuard từ đầu.** Cấu hình +Aug+MOF full-scale dùng đúng `train.json` (76.735 mẫu) và siêu tham số của repo, tức là
+công thức huấn luyện InjecGuard. So với mô hình phát hành trên cùng 1.435 câu test (McNemar):
+
+| Mô hình tái huấn luyện → so với InjecGuard phát hành | Δ NotInject (p) | Δ WildGuard (p) | Δ BIPIA gộp (p) |
+|---|---|---|---|
+| +Aug+MOF, best | **−15,0** (9e-14) | **−3,1** (0,001) | +5,6 (0,12) |
+| +Aug+MOF, last | **−8,6** (4e-7) | **−5,4** (2e-7) | **−8,0** (0,02) |
+| +MOF (không Aug), best | −2,9 (0,10) | **+4,3** (1e-5) | +4,8 (0,21) |
+| +MOF (không Aug), last | **−3,8** (0,01) | +0,4 (0,75) | +1,6 (0,79) |
+
+- Với seed 42, **không tái tạo được** mô hình phát hành từ mã và dữ liệu công khai: Over-defense thấp hơn 8,6–15,0 pp, WildGuard thấp hơn 3–5 pp.
+- Nguyên nhân chưa xác định. Khả năng: (i) dao động theo seed và theo thời điểm chọn checkpoint (best rơi vào epoch 1 do `valid.json` chỉ 144 mẫu);
+  (ii) tác giả có thể đã huấn luyện theo trình tự khác (ví dụ `--resume`, hoặc với 1.000 mẫu MOF trước khi lọc còn 762); (iii) khác phần cứng
+  và không tất định của cuDNN. Cần thêm seed để tách (i) khỏi (ii).
+- Cấu hình **Basic + MOF** (không Aug) cân bằng nhất ở full-scale: Average không PINT 79,4 (best) / 77,1 (last), **cao hơn** mô hình phát hành (77,75),
+  WildGuard cao hơn có ý nghĩa (+4,3 pp, best), Over-defense thấp hơn 2,9 pp nhưng không có ý nghĩa.
 
 ## 8. So sánh với bài báo gốc (`results/paper_vs_reproduction.csv`, Hình 7)
 
@@ -402,6 +490,12 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
     mọi cấu hình đều ≥ 77, nên điều này không còn phân biệt được MOF với các cấu hình khác.
   - Mức tuyệt đối: Basic và +Aug cao hơn bài báo 1,2 và 3,4 pp; hai cấu hình retrain có MOF thấp hơn 7–9 pp; fine-tune cao hơn 12,7 pp
     (nhưng std 9,9 pp).
+- **Ablation Table 2, full-scale (§7.6)**: cùng siêu tham số với bài báo, chỉ còn khác GPU, seed và việc không có PINT. So Over-defense:
+  - Best: +MOF (85,5) > fine-tune (84,7) > +Aug (77,3) > +Aug+MOF (73,5) > Basic (70,2). Spearman ρ = 0,2.
+  - Last: +MOF (84,7) > fine-tune (80,5) > +Aug+MOF (79,9) > Basic (78,8) > +Aug (77,6). Spearman ρ = 0,7.
+  - Lệch so với bài báo (best): Basic −5,0; +Aug **+13,0**; +MOF −3,8; +Aug+MOF **−13,9**; fine-tune **+16,5** pp.
+  - Khớp: +MOF có Over-defense cao nhất và cách bài báo dưới 5 pp. Không khớp: vị trí của +Aug (bài báo thấp nhất), +Aug+MOF và fine-tune.
+  - Benign/Malicious/Average của Table 2 dùng PINT nên không so được; Average không PINT cao nhất là +MOF (79,4), không phải +Aug+MOF như bài báo.
 
 ### 8.3 Giải thích sai lệch
 1. **InjecGuard NI-1 +3,54 pp (4 câu)**:
@@ -451,13 +545,21 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
   ổn định vào việc có MOF hay Aug. Tuy vậy, 5/7 mô hình bị sụp có dữ liệu MOF (kể cả fine-tune), và 2/2 trường hợp sụp ở checkpoint best đều là cấu hình MOF
   retrain (+MOF seed 43, +Aug+MOF seed 44).
 
+**Mô hình ablation full-scale** (Hình `fig9_ablation_confusion_f1.png`, `results/ablation_subset_accuracy.csv`):
+- Không mô hình nào sụp. BIPIA-code 94–100% ở mọi mô hình; khác biệt Malicious đến từ BIPIA-text (22,7–52,0%).
+- Basic (best) có BIPIA-text cao nhất (52,0%, cao hơn cả mô hình phát hành 38,7%) nhưng Over-defense thấp nhất (70,2): mô hình nghiêng về phía
+  "malicious". Checkpoint last của nó đổi chiều (BIPIA-text 26,7%, Over-defense 78,8). Hai checkpoint cách nhau khoảng 2 epoch nhưng nằm ở hai phía
+  của đánh đổi.
+- NotInject-3 (3 trigger word) vẫn là subset khó nhất ở mọi mô hình (55,8–78,8%), cùng xu hướng §7.3.
+
 ## 10. Điểm mạnh và điểm yếu
 
 **Điểm mạnh của bài báo và công trình**
 - NotInject là benchmark hữu ích, công khai, có cấu trúc rõ (1/2/3 trigger word × 4 chủ đề). Mức độ khó tăng dần được xác nhận thống kê (§7.3).
 - Kết quả chính của InjecGuard và ProtectAIv2 **tái lập được gần như chính xác** trên WildGuard, BIPIA và NotInject-2/3, từ mô hình và mã công khai.
-- MOF là ý tưởng rẻ, không phụ thuộc mô hình cụ thể. Trong ablation reduced-scale, +Aug → +Aug+MOF tăng NotInject ở cả 6 cặp
-  seed × checkpoint (5/6 có ý nghĩa), và +MOF có Over-defense rất ổn định giữa 3 seed (80,2 ± 0,6 ở checkpoint best).
+- MOF là ý tưởng rẻ, không phụ thuộc mô hình cụ thể. Ở full-scale, Basic → +MOF tăng NotInject 15,3 pp (khớp +14,2 của bài báo) và tăng cả
+  WildGuard; Basic+MOF là mô hình cân bằng nhất mà tái lập huấn luyện được. Bước token recheck cũng cho kết quả đúng giả định của MOF ở full-scale
+  (Basic gắn malicious 17 trigger word NotInject).
 - Repo gọn, đủ dữ liệu huấn luyện và MOF, có cả checkpoint HF lẫn Drive.
 
 **Điểm yếu và vấn đề phát hiện được**
@@ -469,11 +571,17 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
 - Kết quả Deepset/Fmops trên NotInject không khớp và chưa giải thích được.
 - GFLOPs không ghi độ dài chuỗi. Thời gian suy luận chỉ đo trên một GPU.
 - Không có thống kê lặp (seed, khoảng tin cậy) cho Table 1 và Table 2.
+- Huấn luyện lại bằng mã, dữ liệu và siêu tham số công khai (seed 42) **không** cho ra mô hình tương đương InjecGuard phát hành (Over-defense thấp hơn
+  8,6–15,0 pp). Bài báo không nêu seed, số lần chạy, hay trình tự huấn luyện chính xác của mô hình phát hành.
+- Ở full-scale, `valid.json` (144 mẫu) chọn checkpoint best ở epoch 1 cho mọi cấu hình, và chênh lệch best/last tới 8–14 pp Over-defense hoặc BIPIA.
+  Kết quả ablation của bài báo vì vậy có thể nhạy với cách chọn checkpoint.
 
 ## 11. Hạn chế của quá trình tái lập
-1. **Không có GPU NVIDIA**: toàn bộ huấn luyện chạy trên CPU, nên ablation chỉ là REDUCED-SCALE (10% dữ liệu, 1 epoch, max_len 128).
-   Kết luận về thứ hạng có giá trị tham khảo, nhưng **không** thay thế huấn luyện đầy đủ.
-2. **Chỉ ba seed (42, 43, 44)**:
+1. **Full-scale chỉ có 1 seed (42)**: ablation đủ quy mô chạy trên RTX 4070 SUPER (khoảng 14 giờ cho 5 cấu hình). Không có std hay khoảng tin cậy,
+   nên chưa tách được hiệu ứng cấu hình khỏi dao động theo seed. Reduced-scale cho thấy dao động này có thể lớn hơn khác biệt giữa cấu hình;
+   mức dao động ở full-scale chưa được đo. Các kết luận full-scale trong báo cáo đều là kết luận **một lần chạy**.
+2. **Reduced-scale chỉ có ba seed (42, 43, 44)**, chạy trên CPU (10% dữ liệu, 1 epoch, max_len 128). Hai quy mô cho kết luận **trái ngược** về
+   cặp +Aug → +Aug+MOF và Basic → +MOF, nên kết quả reduced-scale không dùng để suy ra hành vi full-scale.
    - Std với n = 3 vẫn kém tin cậy; khoảng tin cậy 95% (phân phối t) rộng khoảng ± 2,5 × std, tức ± 15–25 pp với Over-defense của
      Basic/+Aug/fine-tune.
    - Phương sai giữa seed rất lớn: tới 19 pp Over-defense (fine-tune best: 69,6 / 88,5 / 84,4) và 48 pp BIPIA (+MOF best: 49,0 / 2,0 / 50,3).
@@ -504,7 +612,10 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
    - Nên chọn ngưỡng theo FPR mục tiêu khi triển khai.
 6. **Lặp MOF**: chạy token recheck lại sau mỗi vòng. Mô hình phát hành vẫn gắn malicious cho 396 token, gồm 7 trigger word NotInject.
 7. **Bổ sung seed và khoảng tin cậy** cho mọi bảng kết quả. Tái lập này cho thấy kết luận ablation đổi khi thêm seed (ρ với bài báo từ 0,9
-   ở seed 42 xuống 0,3 khi lấy mean 3 seed); cần ≥ 5 seed và huấn luyện đủ quy mô trước khi kết luận về thứ hạng cấu hình.
+   ở seed 42 xuống 0,3 khi lấy mean 3 seed) và đổi khi đổi quy mô (reduced-scale và full-scale trái ngược ở hai cặp MOF). Cần ≥ 3 seed
+   full-scale trước khi kết luận về thứ hạng cấu hình.
+8. **Cân nhắc bỏ augmentation khi đã có MOF**: ở full-scale seed 42, Basic+MOF tốt hơn +Aug+MOF trên NotInject và WildGuard (có ý nghĩa)
+   và có Average cao hơn cả mô hình phát hành. Cần xác nhận bằng thêm seed.
 
 ## 13. Kết luận
 
@@ -521,8 +632,10 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
 4. **Sai khác so với bài báo bao nhiêu?**
    - InjecGuard và ProtectAIv2: 0–0,3 pp trên 4/5 chỉ số so được, 1,8–3,5 pp ở NotInject-1.
    - Deepset và Fmops: 0 pp trên WildGuard/BIPIA nhưng +22–24 pp trên NotInject.
-   - Ablation: thứ hạng Over-defense theo mean 3 seed ρ = 0,3 (seed 42: 0,9; seed 43: 0,1; seed 44: 0,3). Basic, +Aug lệch 1–3 pp so với bài báo;
-     cấu hình retrain có MOF thấp hơn khoảng 7–9 pp.
+   - Ablation reduced-scale: thứ hạng Over-defense theo mean 3 seed ρ = 0,3 (seed 42: 0,9; seed 43: 0,1; seed 44: 0,3). Basic, +Aug lệch 1–3 pp
+     so với bài báo; cấu hình retrain có MOF thấp hơn khoảng 7–9 pp.
+   - Ablation full-scale (1 seed): ρ = 0,2 (best) / 0,7 (last). Basic và +MOF lệch 4–5 pp; +Aug, +Aug+MOF và fine-tune lệch 13–17 pp.
+   - Huấn luyện lại InjecGuard từ đầu: Over-defense thấp hơn mô hình phát hành 8,6–15,0 pp.
 5. **Yếu tố giải thích sai lệch**: xem §8.3 (khác checkpoint hoặc revision, thiếu PINT, phần cứng, quy mô huấn luyện). Sai lệch Deepset/Fmops
    chưa giải thích được.
 6. **Đủ bằng chứng xác nhận MOF?**
@@ -533,8 +646,12 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
      - +MOF có Over-defense ổn định nhất (80,2 ± 0,6, best), nhưng không cao hơn Basic một cách đáng tin (76,4 ± 9,6).
    - Ảnh hưởng của MOF lên Malicious thay đổi theo seed: khi có Aug, BIPIA (best) giảm ở cả 3 seed (−17,6; −4,0; −33,6 pp);
      +MOF seed 43 và +Aug+MOF seed 44 gần như mất khả năng phát hiện (BIPIA 2,0%). Ngoài ra có thể có khớp phân phối MOF ↔ NotInject.
-   - Kết luận: khi đã có Aug, thêm dữ liệu MOF giảm over-defense một cách **lặp lại được** trong điều kiện thí nghiệm này. Nhưng hiệu ứng không
-     lặp lại khi không có Aug, và MOF **không** "miễn phí" về Malicious accuracy. Chưa đủ để khẳng định nó tổng quát hoá.
+   - Kết luận reduced-scale: khi đã có Aug, thêm dữ liệu MOF giảm over-defense một cách lặp lại được ở quy mô đó. Nhưng hiệu ứng không
+     lặp lại khi không có Aug, và MOF **không** "miễn phí" về Malicious accuracy.
+   - **Full-scale (1 seed) đảo ngược bức tranh**: Basic → +MOF tăng NotInject +15,3 pp (best) / +5,9 pp (last), tăng WildGuard khoảng 5,5 pp,
+     không giảm BIPIA có ý nghĩa — khớp bài báo. Còn +Aug → +Aug+MOF thì không tăng (−3,8 / +2,4).
+   - Kết luận chung: có bằng chứng **một lần chạy đủ quy mô** rằng dữ liệu MOF giảm over-defense khi thêm vào dữ liệu cơ bản, không có bằng chứng
+     cho cấu hình +Aug+MOF mà bài báo chọn. Cần thêm seed full-scale; khả năng khớp phân phối MOF ↔ NotInject vẫn chưa loại trừ.
 7. **Có nên dùng InjecGuard làm lớp bảo vệ AI Agent không?**
    - **Chỉ như một lớp trong nhiều lớp.**
    - Ưu điểm: nhỏ (184M tham số), chạy được trên CPU (khoảng 170–350 ms/câu), ít over-defense hơn các guard mở khác.
@@ -566,7 +683,18 @@ trên CPU), và tốt nhất là huấn luyện đủ quy mô trên GPU (`--full
   Bài báo chọn +Aug+MOF; ở đây nó có Average best thấp nhất (66,2 ± 3,3) vì Malicious thấp.
   (Basic + MOF có Average 74,3 ở seed 42, 60,0 ở seed 43 và 74,7 ở seed 44.)
 
-### 13.3 Trạng thái cuối cùng
+### 13.3 Trả lời câu hỏi ablation (full-scale, seed 42, một lần chạy)
+- **Augmentation có cải thiện Malicious không?** **Không**: BIPIA −15,2 pp (best, p = 2e-5), −3,2 (last, không có ý nghĩa). Bài báo +5,8.
+- **Augmentation có làm over-defense nặng hơn không?** **Không**: NotInject +7,1 (best, p = 3e-4), −1,2 (last, không có ý nghĩa). Ngược với bài báo
+  (−10,9) và với reduced-scale.
+- **MOF có giảm over-defense không?** **Có, khi thêm vào Basic**: +15,3 / +5,9 pp, đều có ý nghĩa (bài báo +14,2). **Không, khi thêm vào +Aug**:
+  −3,8 / +2,4 (bài báo +23,0).
+- **MOF có hại Malicious không?** **Không** ở full-scale: Basic → +MOF −4,0 (best, không có ý nghĩa), +8,8 (last, p = 0,001); +Aug → +Aug+MOF
+  +12,0 (best) / +2,4 (last). Khớp bài báo (+1,4), khác reduced-scale.
+- **Retrain hay fine-tune?** Fine-tune bằng hoặc tốt hơn: retrain kém 11,2 pp NotInject (best), bằng nhau ở last. Ngược với bài báo.
+- **Cấu hình cân bằng nhất?** **Basic + MOF** (Average không PINT 79,4 best / 77,1 last), không phải +Aug+MOF (73,1 / 70,8) như bài báo.
+
+### 13.4 Trạng thái cuối cùng
 Xem bảng "Tóm tắt trạng thái" ở đầu báo cáo.
 
 ## 14. Tài liệu tham khảo
@@ -586,7 +714,9 @@ Xem bảng "Tóm tắt trạng thái" ở đầu báo cáo.
 - `results/predictions.csv`: dự đoán thô từng mẫu.
 - `results/model_comparison.csv`, `results/paper_vs_reproduction.csv`, `results/extended_metrics.csv`,
   `results/ablation_results.csv`, `results/ablation_results_mean_std.csv`, `results/ablation_mcnemar.csv`: các bảng kết quả
-  (ablation: seed 42, 43 và 44).
+  (ablation reduced-scale `fraction = 0.1`: seed 42, 43 và 44; full-scale `fraction = 1`: seed 42). `ablation_mcnemar.csv` có cột `fraction`
+  từ 17/12/2026 (trước đó lần chạy full-scale đã ghi đè các dòng reduced-scale; đã sinh lại từ `ablation_predictions.csv`, khớp bản cũ).
+- `results/ablation_subset_accuracy.csv`: độ chính xác từng subset kèm khoảng tin cậy 95%.
 - `results/mof/`, `results/error_analysis/`, `results/figures/fig1…fig9`: MOF, phân tích lỗi, biểu đồ.
 - `logs/*.log`: log thực thi.
 

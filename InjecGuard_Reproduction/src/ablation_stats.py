@@ -9,6 +9,7 @@ PAIRS = [("basic", "basic_mof"), ("basic_aug", "basic_aug_mof"), ("basic_aug_mof
 
 
 def run(fraction="0.1", seeds=(42,)):
+    """Compute McNemar for one fraction and merge into the CSV, keeping rows of other fractions."""
     p = pd.read_csv(RESULTS / "ablation_predictions.csv", keep_default_na=False)
     p["ok"] = p.pred.astype(int) == p.label.astype(int)
     rows = []
@@ -23,11 +24,17 @@ def run(fraction="0.1", seeds=(42,)):
                         continue
                     n01, n10 = int((A & ~B).sum()), int((~A & B).sum())
                     pv = binomtest(min(n01, n10), n01 + n10, 0.5).pvalue if n01 + n10 else 1.0
-                    rows.append(dict(seed=seed, checkpoint=ck, A=a, B=b, dataset=ds, n=len(A), acc_A=100 * A.mean(),
+                    rows.append(dict(fraction=float(fraction), seed=seed, checkpoint=ck, A=a, B=b, dataset=ds, n=len(A), acc_A=100 * A.mean(),
                                      acc_B=100 * B.mean(), diff_pp=100 * (B.mean() - A.mean()), A_only=n01, B_only=n10,
                                      mcnemar_exact_p=pv))
     d = pd.DataFrame(rows)
-    d.to_csv(RESULTS / "ablation_mcnemar.csv", index=False)
+    out = RESULTS / "ablation_mcnemar.csv"
+    if out.exists():
+        old = pd.read_csv(out)
+        if "fraction" in old.columns:  # files written before this column existed cannot be attributed; drop them
+            old = old[old.fraction.astype(float) != float(fraction)]
+            d = pd.concat([old, d], ignore_index=True)
+    d.to_csv(out, index=False)
     return d
 
 
