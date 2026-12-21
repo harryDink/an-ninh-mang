@@ -1,0 +1,17 @@
+{
+  "title": "Demo template HUST",
+  "slides": [
+    {"type": "cover", "notes": "Mở đầu."},
+    {"type": "title", "title": ["Bài A: Chấm điểm tín dụng", "và công bằng"]},
+    {"type": "toc", "items": ["Bài toán và dữ liệu", "Data dictionary", "Kết quả", "Câu hỏi In-class"]},
+    {"type": "bullets", "title": "1. Bài toán và dữ liệu",
+     "bullets": ["**Bài toán:** dự đoán khách vay có vỡ nợ trong 12 tháng không", "**Dữ liệu Pre-class:** 40 hồ sơ, 8 cột", "**Target:** default_12m; tỷ lệ dương 32,5%"],
+     "h": 2.4, "callout": {"title": "Không đưa group_proxy vào mô hình", "text": "group_proxy chỉ giữ lại để kiểm tra công bằng."}},
+    {"type": "table", "title": "6. Kết quả trên validation", "columns": ["Chỉ số", "Logistic", "Dummy"],
+     "rows": [["PR-AUC", "0,616", "0,333"], ["ROC-AUC", "0,656", "0,500"], ["Accuracy", "0,583", "0,667"]],
+     "col_widths": [2, 1, 1], "callout": {"title": "Accuracy dễ đánh lừa:", "text": "Dummy đạt 0,667 dù không bắt được ca vỡ nợ nào.", "h": 0.9}},
+    {"type": "image", "title": "7. Đường PR", "image": "output/chuong_3/bai_a_pre_class_pr_curve.png", "caption": "Ở ngưỡng 0,5 mô hình bắt được 3/4 ca vỡ nợ."},
+    {"type": "two_column", "title": "8. So sánh hai lựa chọn", "left": {"heading": "Logistic", "bullets": ["Ít tham số", "Dễ giải thích"]}, "right": {"heading": "Cây quyết định", "bullets": ["Bắt quan hệ phi tuyến", "Dễ học vẹt với 28 hồ sơ"]}, "h": 3.4, "callout": {"title": "Kết luận:", "text": "Giữ logistic làm baseline.", "h": 0.9}},
+    {"type": "thanks"}
+  ]
+}

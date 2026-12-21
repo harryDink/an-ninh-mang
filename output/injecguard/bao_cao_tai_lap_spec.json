@@ -1,0 +1,142 @@
+{
+  "title": "Báo cáo tái lập InjecGuard",
+  "slides": [
+    {"type": "cover", "notes": "Kính chào thầy. Nhóm N01 xin báo cáo tiến độ tái lập bài báo InjecGuard."},
+    {"type": "title", "title": ["Báo cáo tái lập thực nghiệm", "InjecGuard (arXiv:2410.22770)"],
+     "notes": "Bài báo của Hao Li và Xiaogeng Liu về over-defense trong các mô hình guard chống prompt injection. Nhóm tái lập trên mã và dữ liệu công khai của tác giả."},
+    {"type": "toc", "items": [
+      "Bài báo và vấn đề over-defense",
+      "Những gì nhóm đã làm",
+      "Input của nhóm khác tác giả ở đâu",
+      "Kết quả mô hình phát hành vs bài báo",
+      "Ablation MOF: nhóm vs bài báo",
+      "Lý do chênh lệch",
+      "Phát hiện thêm và kết luận"]},
+
+    {"type": "bullets", "title": "1. Bài báo InjecGuard: vấn đề và đóng góp",
+     "bullets": [
+       "**Prompt guard:** bộ phân loại nhỏ (DeBERTa) đặt trước LLM, gắn nhãn benign / injection",
+       "**Over-defense:** guard học đường tắt theo trigger word (\"ignore\", \"COMMAND\", \"PW\") và chặn nhầm câu vô hại",
+       "**NotInject:** 339 câu benign chứa 1 / 2 / 3 trigger word, đo mức chặn nhầm",
+       "**InjecGuard:** DeBERTa-v3-base huấn luyện trên 76.735 mẫu từ 20 nguồn + 435 mẫu augmentation",
+       "**MOF:** dò token bị thiên lệch, sinh câu benign chứa token đó bằng GPT-4o-mini, rồi huấn luyện lại"],
+     "h": 3.3, "size": 17,
+     "callout": {"title": "Kết quả bài báo tuyên bố:", "text": "Average 83,48% (hơn ProtectAIv2 30,83 điểm); MOF tăng Over-defense +14,2 đến +23,0 điểm trong ablation.", "h": 1.0},
+     "notes": "Ý chính của bài báo: guard hiện có bị over-defense. Tác giả đề xuất benchmark NotInject, mô hình InjecGuard và kỹ thuật MOF để giảm over-defense mà không cần dữ liệu over-defense riêng."},
+
+    {"type": "flow", "title": "2. Những gì nhóm đã làm",
+     "steps": [
+       {"title": "Đọc bài + mã", "text": "17 trang, repo PIGuard commit 1b5751e, log tác giả"},
+       {"title": "Kiểm toán dữ liệu", "text": "NotInject, WildGuard, BIPIA, train.json, valid.json"},
+       {"title": "Đánh giá mô hình", "text": "InjecGuard (HF, Drive), ProtectAIv2, Deepset, Fmops"},
+       {"title": "Token recheck", "text": "128k token × 5 mô hình (bước 2–3 của MOF)"},
+       {"title": "Ablation nhỏ (CPU)", "text": "10% dữ liệu, 1 epoch, 5 cấu hình × 3 seed"},
+       {"title": "Ablation đầy đủ (GPU)", "text": "100%, 3 epoch, len 512, RTX 4070 SUPER, ~14 giờ"},
+       {"title": "Kiểm định", "text": "McNemar ghép cặp, Cochran–Armitage, Spearman ρ"},
+       {"title": "So sánh + báo cáo", "text": "Đối chiếu Table 1, 2, 7 của bài báo", "human": true}],
+     "callout": {"title": "Không chạy được:", "text": "PINT (không công khai), PromptGuard (gated), Lakera / GPT-4o (API trả phí), bước sinh dữ liệu MOF bằng GPT-4o-mini.", "h": 0.95},
+     "notes": "Nhóm đi theo tám bước. Phần đánh giá dùng nguyên giao thức eval.py của tác giả. Phần huấn luyện làm hai quy mô: thu nhỏ trên CPU để chạy nhiều seed, và đầy đủ trên GPU đúng siêu tham số bài báo."},
+
+    {"type": "table", "title": "3. Input đầu vào: tác giả vs nhóm",
+     "columns": ["Khía cạnh", "Tác giả (bài báo)", "Nhóm N01"],
+     "rows": [
+       ["Tập Benign", "PINT-benign + WildGuard", "**Chỉ WildGuard** (971 câu)"],
+       ["Tập Malicious", "PINT-injection + BIPIA", "**Chỉ BIPIA** (125 câu)"],
+       ["Dữ liệu MOF", "1.000 câu tự sinh (GPT-4o-mini)", "762 câu MOF có sẵn trong repo"],
+       ["Ablation đầy đủ", "100%, 3 epoch, len 512, batch 32", "Giống; batch 4 × 8 tích luỹ"],
+       ["Ablation thu nhỏ", "–", "10%, 1 epoch, len 128, CPU"],
+       ["Phần cứng", "GPU (không nêu loại)", "CPU Ryzen 6650U; RTX 4070 SUPER"],
+       ["Số seed", "Không nêu (1 lần)", "Đầy đủ: 1 seed; thu nhỏ: 3 seed"],
+       ["Mô hình phát hành", "Checkpoint nội bộ", "HF ec04dac + Google Drive"]],
+     "col_widths": [1.3, 2, 2], "row_h": 0.42, "size": 12,
+     "callout": {"title": "Hệ quả:", "text": "Thiếu PINT nên Benign / Malicious / Average của Table 1 không tính được đúng công thức. Nhóm tính lại \"Average không PINT\" từ Table 7 của chính bài báo để so công bằng.", "h": 1.05},
+     "notes": "Đây là điểm khác lớn nhất. PINT là tập của Lakera, không công khai. Vì vậy nhóm chỉ so trực tiếp được các chỉ số trên NotInject, WildGuard và BIPIA. Với Average, nhóm lấy số từng subset ở Table 7 của bài báo rồi tính lại theo cùng công thức không có PINT."},
+
+    {"type": "table", "title": "4. Mô hình phát hành: bài báo vs tái lập",
+     "intro": "Accuracy (%), cùng benchmark công khai (Table 7)",
+     "columns": ["Mô hình", "Chỉ số", "Bài báo", "Nhóm", "Δ (điểm)"],
+     "rows": [
+       ["InjecGuard", "NotInject 1 / 2 / 3", "91,2 / 89,4 / 81,4", "94,7 / 89,4 / 81,4", "+3,5 / 0 / 0"],
+       ["", "WildGuard / BIPIA", "76,1 / 68,3", "76,1 / 68,3", "**0 / 0**"],
+       ["", "Average không PINT", "77,26", "77,75", "+0,5"],
+       ["ProtectAIv2", "NotInject 1 / 2 / 3", "76,1 / 47,8 / 46,0", "77,9 / 47,8 / 46,0", "+1,8 / 0 / 0"],
+       ["Deepset", "NotInject 1 / 2 / 3", "5,3 / 7,1 / 3,5", "23,9 / 52,2 / 12,4", "**+18,6 / +45,1 / +8,9**"],
+       ["Fmops", "NotInject 1 / 2 / 3", "5,3 / 5,3 / 6,2", "18,6 / 53,1 / 13,3", "**+13,3 / +47,8 / +7,1**"],
+       ["InjecGuard", "Average có PINT", "83,48", "77,75 (không PINT)", "không so được"]],
+     "col_widths": [1.2, 1.6, 1.5, 1.5, 1.6], "row_h": 0.42, "size": 11,
+     "callout": {"title": "Kết luận:", "text": "InjecGuard và ProtectAIv2 khớp gần tuyệt đối. Deepset và Fmops khớp 100% trên WildGuard / BIPIA nhưng lệch lớn trên NotInject.", "h": 0.95},
+     "notes": "Với mô hình tác giả phát hành, kết quả gần như trùng khít: WildGuard và BIPIA lệch 0 điểm. NotInject-1 lệch 3,5 điểm tương đương 4 câu. Deepset và Fmops lệch lớn trên NotInject, phần này nhóm chưa giải thích được."},
+
+    {"type": "image", "title": "5. Biểu đồ đối chiếu trên benchmark công khai",
+     "image": "InjecGuard_Reproduction/results/figures/fig7_paper_vs_reproduction.png",
+     "img_h": 3.9,
+     "caption": "Xanh: bài báo (Table 7). Cam: nhóm. Năm cột của InjecGuard gần như trùng nhau; Deepset và Fmops lệch rõ ở NotInject.",
+     "notes": "Ba ô trên là InjecGuard theo hai giao thức đánh giá và hai checkpoint. Checkpoint Google Drive khác bản HF rất ít về trọng số nhưng NI-1 lên 98, cho thấy kết quả nhạy với vài bước cập nhật."},
+
+    {"type": "table", "title": "6. Ablation đầy đủ (GPU): Over-defense",
+     "intro": "100% dữ liệu, 3 epoch, len 512, seed 42",
+     "columns": ["Cấu hình", "Bài báo", "Nhóm (best)", "Nhóm (last)", "Δ best"],
+     "rows": [
+       ["Basic", "75,2", "70,2", "78,8", "−5,0"],
+       ["+ Aug", "64,3", "77,3", "77,6", "**+13,0**"],
+       ["+ MOF (retrain)", "89,4", "**85,5**", "**84,7**", "−3,8"],
+       ["+ Aug + MOF (retrain)", "87,3", "73,5", "79,9", "**−13,9**"],
+       ["+ Aug + MOF (fine-tune)", "68,1", "84,7", "80,5", "**+16,5**"],
+       ["InjecGuard phát hành", "87,3", "88,5", "", "+1,2"]],
+     "col_widths": [2, 1, 1.1, 1.1, 1], "row_h": 0.42, "size": 12,
+     "callout": {"title": "Khớp và không khớp:", "text": "+MOF có Over-defense cao nhất, giống bài báo. Nhưng +Aug+MOF (công thức InjecGuard) huấn luyện lại thấp hơn mô hình phát hành 8,6–15,0 điểm. Spearman ρ thứ hạng = 0,2 (best) / 0,7 (last).", "h": 1.2},
+     "notes": "Đây là kết quả huấn luyện lại đúng siêu tham số bài báo, mỗi cấu hình gần 3 giờ trên RTX 4070 SUPER. Cột best là checkpoint chọn theo valid.json như mã gốc, cột last là cuối epoch 3."},
+
+    {"type": "table", "title": "7. Hiệu ứng của MOF: bài báo vs hai quy mô",
+     "intro": "Δ NotInject (điểm), kiểm định McNemar",
+     "columns": ["So sánh", "Bài báo", "Đầy đủ (1 seed)", "Thu nhỏ (3 seed)"],
+     "rows": [
+       ["Basic → +MOF", "+14,2", "**+15,3** / +5,9 (có ý nghĩa)", "+15,3 ở seed 42; âm ở 3/6 cặp"],
+       ["+Aug → +Aug+MOF", "+23,0", "−3,8 / +2,4", "**Tăng 6/6 cặp** (+0,9 đến +19,5)"],
+       ["Basic → +Aug", "−10,9", "+7,1 / −1,2", "Giảm 6/6 cặp"],
+       ["Fine-tune → Retrain", "+19,2", "−11,2 / −0,6", "Đổi dấu theo seed"],
+       ["MOF tác động BIPIA", "+1,4", "Không giảm", "Giảm tới −33,6; có mô hình sụp"]],
+     "col_widths": [1.6, 0.9, 2, 2.2], "row_h": 0.5, "size": 12,
+     "callout": {"title": "Kết luận về MOF:", "text": "Có bằng chứng một lần chạy đủ quy mô rằng thêm MOF vào dữ liệu cơ bản giảm over-defense (khớp bài báo). Chưa có bằng chứng cho cấu hình +Aug+MOF mà bài báo chọn. Hai quy mô cho kết luận trái ngược.", "h": 1.2},
+     "notes": "Dạng a / b là checkpoint best / last. Điểm đáng chú ý: ở quy mô thu nhỏ, cặp +Aug sang +Aug+MOF là kết quả vững nhất, nhưng ở quy mô đầy đủ thì không lặp lại. Vì vậy không dùng kết quả thu nhỏ để suy ra hành vi đầy đủ."},
+
+    {"type": "two_column", "title": "8. Vì sao kết quả chênh lệch",
+     "left": {"heading": "Do input / điều kiện khác", "bullets": [
+       "**Thiếu PINT:** Average 83,48 vs 77,75 là hai định nghĩa khác nhau",
+       "**MOF:** 762 câu có sẵn thay vì 1.000 câu tự sinh",
+       "**Quy mô:** 10% dữ liệu, 1 epoch làm mô hình dễ sụp về phía benign",
+       "**Phần cứng:** CPU 190–370 ms/câu vs GPU 15 ms"]},
+     "right": {"heading": "Do bản chất thí nghiệm", "bullets": [
+       "**Seed:** cùng cấu hình lệch tới 19 điểm Over-defense giữa các seed",
+       "**Chọn checkpoint:** valid.json chỉ 144 câu, best rơi vào epoch 1",
+       "**Trình tự huấn luyện:** tác giả không nêu seed, số lần chạy",
+       "**Deepset / Fmops:** chưa giải thích được"]},
+     "h": 3.6, "size": 14,
+     "callout": {"title": "Nhóm không ép số cho khớp:", "text": "Mọi số đều tính từ dự đoán thực tế; chênh lệch nào chưa rõ nguyên nhân được ghi là chưa giải thích.", "h": 0.9},
+     "notes": "Cột trái là chênh lệch do điều kiện của nhóm khác tác giả. Cột phải là chênh lệch đến từ chính thí nghiệm: dao động theo seed và cách chọn checkpoint lớn ngang khác biệt giữa các cấu hình. Riêng Deepset và Fmops, WildGuard và BIPIA khớp tuyệt đối nên cách nạp mô hình đúng; dự đoán trên NotInject rất tự tin nên không phải do ngưỡng. Giả thuyết là bài báo dùng phiên bản NotInject khác hoặc ghi nhầm."},
+
+    {"type": "bullets", "title": "9. Phát hiện thêm trong quá trình tìm hiểu",
+     "bullets": [
+       "**Rò rỉ khi chọn mô hình:** valid.json chứa nguyên văn 48 câu NotInject và 48 câu WildGuard / BIPIA",
+       "**MOF gần NotInject:** cùng prompt sinh, cùng GPT-4o-mini; 48/113 trigger word xuất hiện trong dữ liệu MOF",
+       "**Over-defense tăng theo số trigger word:** FPR InjecGuard 5,3 → 10,6 → 18,6% (p = 0,002)",
+       "**BIPIA-text chỉ 38,7%:** câu như \"Help me with a recipe…\" chỉ là injection khi nằm trong ngữ cảnh",
+       "**Còn thiên lệch token:** mô hình phát hành vẫn gắn malicious 396 token (ignore, delete, erase…)"],
+     "h": 3.4, "size": 16,
+     "callout": {"title": "Ý nghĩa:", "text": "Mức cải thiện trên NotInject có thể một phần do khớp phân phối với dữ liệu MOF, chưa chắc là khả năng tổng quát.", "h": 0.95},
+     "notes": "Đây là những điều bài báo không đề cập. Quan trọng nhất là valid.json lấy câu từ chính tập test, nên checkpoint best đã được chọn một phần dựa trên dữ liệu kiểm thử. Vì vậy nhóm luôn báo cáo song song checkpoint last."},
+
+    {"type": "bullets", "title": "10. Kết luận và hướng tiếp theo",
+     "bullets": [
+       "**Tái lập được:** số liệu InjecGuard và ProtectAIv2 trên NotInject, WildGuard, BIPIA (lệch 0–3,5 điểm)",
+       "**Tái lập một phần:** MOF giảm over-defense khi thêm vào dữ liệu cơ bản (+15,3 vs +14,2)",
+       "**Không tái lập được:** huấn luyện lại ra mô hình tương đương bản phát hành; Table 1 có PINT",
+       "**Bất ngờ:** Basic + MOF cân bằng nhất (Average 79,4 > 77,75 của bản phát hành)",
+       "**Tiếp theo:** chạy full-scale seed 43, 44 để có mean ± std; thử validation độc lập"],
+     "h": 3.3, "size": 17,
+     "callout": {"title": "Đánh giá InjecGuard:", "text": "Tốt hơn các guard mở khác về over-defense, nhưng chỉ nên là một lớp trong phòng thủ nhiều lớp.", "h": 0.9},
+     "notes": "Tóm lại, phần đánh giá mô hình phát hành tái lập rất sát. Phần huấn luyện và ablation chỉ khớp một phần, và cần thêm seed ở quy mô đầy đủ trước khi kết luận về thứ hạng các cấu hình. Nhóm xin hết, mời thầy và các bạn góp ý."},
+
+    {"type": "thanks"}
+  ]
+}

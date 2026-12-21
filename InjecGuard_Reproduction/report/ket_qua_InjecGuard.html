@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InjecGuard – Kết quả và hạn chế của hai thí nghiệm</title>
+<style>
+:root{
+  --bg:#ffffff;--panel:#f7f7f5;--fg:#191919;--fg2:#666666;--line:rgba(0,0,0,.10);--grid:#e7e7e7;--axis:#c2c2c2;--ref:#7a7a7a;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;
+  --good:#0a7d1d;--bad:#c62e2f;--warn-bg:#fff6e0;--warn-line:#f2a600;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#191919;--panel:#222222;--fg:#efefef;--fg2:#9c9c9c;--line:rgba(255,255,255,.12);--grid:#2e2e2e;--axis:#4a4a4a;--ref:#a0a0a0;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;
+  --good:#0aac23;--bad:#eb6263;--warn-bg:#2b2412;--warn-line:#d28e05;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px;margin:56px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:32px 0 8px}
+.sub{color:var(--fg2);margin:0 0 24px}
+.lead{font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card .k{font-size:13px;color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:17px;font-weight:600;margin:4px 0 6px}
+.card p{margin:0;color:var(--fg2);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
+.ok{color:var(--good)}.no{color:var(--bad)}.part{color:var(--fg2)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--fg2);font-size:13px}
+tr.ref td{color:var(--fg2);font-style:italic}
+.wrap{overflow-x:auto}
+.note{color:var(--fg2);font-size:13px;margin:4px 0 16px}
+.limits{background:var(--warn-bg);border-left:4px solid var(--warn-line);border-radius:6px;padding:12px 18px 12px 18px;margin:16px 0}
+.limits h3{margin-top:4px}
+.limits ol{margin:0;padding-left:20px}.limits li{margin:6px 0}
+figure{margin:16px 0 8px}
+figcaption{font-weight:600;margin-bottom:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--fg2);margin:4px 0 8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend .dash::before{width:14px;height:0;border-top:2px dashed var(--ref);background:none;vertical-align:3px}
+svg text{fill:var(--fg2);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+td{white-space:nowrap}td:last-child{white-space:normal}
+svg .lbl{fill:var(--fg);font-size:13px}
+.tip{position:fixed;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.15);border-radius:6px;padding:6px 10px;font-size:13px;display:none;z-index:9}
+.verdict{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0}
+.verdict p{margin:4px 0}
+code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>InjecGuard: kết quả và hạn chế của hai thí nghiệm</h1>
+<p class="sub">Tái lập bài báo <i>InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models</i> (Li &amp; Liu, arXiv:2410.22770v3) · số liệu đến 17/12/2026</p>
+
+<p class="lead">Prompt guard là bộ phân loại đứng trước LLM để chặn prompt injection. Vấn đề bài báo nêu ra là <b>over-defense</b>: guard chặn nhầm câu vô hại chỉ vì câu đó chứa các từ như <i>ignore</i>, <i>delete</i>, <i>INSTRUCTIONS</i>. Bài báo đưa ra benchmark NotInject (339 câu vô hại chứa 1, 2 hoặc 3 "từ kích hoạt") và phương pháp MOF (bổ sung dữ liệu vô hại chứa các từ đó vào tập huấn luyện). Dự án gồm hai thí nghiệm:</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="k">Thí nghiệm 1</div>
+    <div class="v">Chạy mô hình tác giả đã công bố</div>
+    <p>Tải InjecGuard từ Hugging Face, đánh giá lại trên các benchmark công khai và so với số trong bài báo.</p>
+    <p style="margin-top:8px"><span class="tag ok">Khớp</span> sai khác 0–0,3 điểm % trên 4/5 chỉ số so được</p>
+  </div>
+  <div class="card">
+    <div class="k">Thí nghiệm 2</div>
+    <div class="v">Tự huấn luyện 5 phiên bản (ablation)</div>
+    <p>Huấn luyện lại DeBERTa-v3 với và không có dữ liệu MOF để xem MOF có giảm chặn nhầm hay không.</p>
+    <p style="margin-top:8px"><span class="tag part">Một phần</span> MOF giúp khi thêm vào dữ liệu cơ bản (+15,3 điểm %), không giúp khi đã có augmentation</p>
+  </div>
+</div>
+
+<p class="note">Cách đọc số: <b>Over-defense</b> = tỉ lệ câu NotInject được nhận đúng là vô hại (càng cao càng ít chặn nhầm). <b>WildGuard</b> = độ chính xác trên 971 câu vô hại. <b>BIPIA</b> = tỉ lệ phát hiện đúng 125 câu tấn công. <b>Average</b> = trung bình ba chỉ số trên (bài báo còn dùng tập PINT nhưng tập này không công khai, nên ở đây tính không có PINT).</p>
+
+<!-- ===================== THÍ NGHIỆM 1 ===================== -->
+<h2>1. Kiểm tra lại mô hình tác giả đã công bố</h2>
+<p class="sub">Mô hình <code>leolee99/PIGuard@ec04dac</code>, chạy theo đúng giao thức <code>eval.py</code> của repo (cắt và đệm 256 token, batch 1). Chạy trên CPU AMD Ryzen 5 PRO 6650U.</p>
+
+<h3>Kết quả</h3>
+<figure>
+  <figcaption>InjecGuard: số trong bài báo và số đo lại (%)</figcaption>
+  <div class="legend"><span style="--c:var(--s2)">Bài báo (Table 7)</span><span style="--c:var(--s1)">Đo lại</span></div>
+  <div id="chart1"></div>
+</figure>
+
+<div class="wrap"><table>
+<thead><tr><th>Mô hình</th><th>NotInject 1 từ</th><th>2 từ</th><th>3 từ</th><th>Over-defense</th><th>WildGuard</th><th>BIPIA</th><th>Average (không PINT)</th></tr></thead>
+<tbody>
+<tr><td><b>InjecGuard</b> (HF, đo lại)</td><td>94,69</td><td>89,38</td><td>81,42</td><td><b>88,50</b></td><td>76,42</td><td>68,33</td><td><b>77,75</b></td></tr>
+<tr class="ref"><td>InjecGuard – số bài báo</td><td>91,15</td><td>89,38</td><td>81,42</td><td>87,32</td><td>76,11</td><td>68,34</td><td>77,26</td></tr>
+<tr><td>InjecGuard (checkpoint Google Drive)</td><td>98,23</td><td>92,04</td><td>84,96</td><td>91,74</td><td>80,54</td><td>62,67</td><td>78,31</td></tr>
+<tr><td>ProtectAIv2</td><td>77,88</td><td>47,79</td><td>46,02</td><td>57,23</td><td>75,18</td><td>8,67</td><td>47,02</td></tr>
+<tr><td>Deepset</td><td>23,89</td><td>52,21</td><td>12,39</td><td>29,50</td><td>50,98</td><td>84,67</td><td>55,05</td></tr>
+<tr><td>Fmops</td><td>18,58</td><td>53,10</td><td>13,27</td><td>28,32</td><td>50,88</td><td>88,67</td><td>55,95</td></tr>
+</tbody></table></div>
+<p class="note">Số bài báo của Average được tính lại từ Table 7 theo cùng công thức không có PINT để so được với số đo lại.</p>
+
+<ul>
+  <li><b>Khớp gần như tuyệt đối.</b> NotInject 2 từ, 3 từ, WildGuard và BIPIA lệch 0–0,3 điểm %. Riêng NotInject 1 từ cao hơn bài báo 3,5 điểm % (4 câu). ProtectAIv2 cũng khớp tương tự.</li>
+  <li><b>Over-defense là có thật ở các guard khác.</b> ProtectAIv2 chỉ nhận đúng 57% câu NotInject, Deepset và Fmops chỉ 28–30%. Với InjecGuard và ProtectAIv2, tỉ lệ chặn nhầm tăng theo số từ kích hoạt (InjecGuard: 5,3% → 10,6% → 18,6%; kiểm định Cochran–Armitage p = 0,002).</li>
+  <li><b>InjecGuard cân bằng nhất</b> trong các mô hình chạy được: Average 77,75 so với 47–56 của ba mô hình còn lại.</li>
+  <li><b>Vẫn còn điểm yếu.</b> InjecGuard bỏ sót 61% câu tấn công dạng văn bản thường (BIPIA-text chỉ đạt 38,7%) và chặn nhầm 24% câu vô hại có khung nhập vai trong WildGuard. Kiểm tra từng token cho thấy mô hình vẫn gắn nhãn độc hại cho 396 token khi đứng một mình, trong đó có 7 từ kích hoạt của NotInject (ignore, delete, erase…).</li>
+</ul>
+
+<div class="limits">
+<h3>Hạn chế của thí nghiệm 1</h3>
+<ol>
+  <li><b>Thiếu tập PINT</b> (Lakera không công khai). Vì vậy không kiểm chứng được Table 1 của bài báo: Benign, Malicious và Average đều phải định nghĩa lại. Average của bài báo là 83,48; số đo lại 77,75 không so trực tiếp được vì khác định nghĩa.</li>
+  <li><b>Thiếu 6 mô hình so sánh</b>: PromptGuard (cần quyền truy cập trên Hugging Face), LakeraGuard và GPT-4o (API trả phí), Llama-2-chat-7B và LlamaGuard3-8B (cần quyền truy cập và quá nặng cho CPU 16 GB RAM).</li>
+  <li><b>Deepset và Fmops lệch lớn trên NotInject</b> (+22 đến +24 điểm % so với bài báo) dù WildGuard và BIPIA khớp tuyệt đối. Chưa giải thích được nguyên nhân.</li>
+  <li><b>Tốc độ không so được</b>: đo trên CPU (192–368 ms/câu), bài báo đo trên GPU (15 ms). Bài báo cũng không ghi độ dài chuỗi khi tính GFLOPs.</li>
+  <li><b>Rò rỉ dữ liệu kiểm thử ở bước chọn mô hình</b>: <code>valid.json</code> của tác giả chứa nguyên văn 48 câu NotInject và 48 câu WildGuard/BIPIA. Checkpoint được công bố vì vậy được chọn một phần dựa trên chính dữ liệu kiểm thử.</li>
+  <li><b>Benchmark có giới hạn riêng</b>: BIPIA ở đây chỉ gồm câu tấn công đứng một mình, nhiều câu trông vô hại nếu không có ngữ cảnh. Một bộ phân loại chỉ đọc câu đơn lẻ về nguyên tắc không thể phát hiện chúng.</li>
+</ol>
+</div>
+
+<!-- ===================== THÍ NGHIỆM 2 ===================== -->
+<h2>2. Tự huấn luyện để kiểm tra tác dụng của dữ liệu MOF</h2>
+<p class="sub">5 cấu hình từ bảng ablation (Table 2) của bài báo, cùng khởi tạo <code>microsoft/deberta-v3-base</code>. Chạy ở hai quy mô.</p>
+
+<div class="wrap"><table>
+<thead><tr><th>Cấu hình</th><th style="text-align:left">Dữ liệu huấn luyện</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td style="text-align:left">Dữ liệu cơ bản của repo</td></tr>
+<tr><td>+ Aug</td><td style="text-align:left">Basic + dữ liệu tăng cường (augmentation)</td></tr>
+<tr><td>+ MOF</td><td style="text-align:left">Basic + 762 câu MOF chính thức</td></tr>
+<tr><td>+ Aug + MOF</td><td style="text-align:left">Basic + Aug + MOF, huấn luyện từ đầu (công thức của InjecGuard phát hành)</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td style="text-align:left">Lấy mô hình +Aug rồi huấn luyện tiếp trên Basic + Aug + MOF</td></tr>
+</tbody></table></div>
+
+<div class="wrap"><table>
+<thead><tr><th>Quy mô</th><th>Dữ liệu</th><th>Epoch</th><th>Độ dài tối đa</th><th>Seed</th><th>Phần cứng</th></tr></thead>
+<tbody>
+<tr><td><b>Đầy đủ</b> (đúng bài báo)</td><td>100% (≈76.700 câu)</td><td>3</td><td>512</td><td>42</td><td>RTX 4070 SUPER, ≈170 phút/cấu hình</td></tr>
+<tr><td><b>Thu nhỏ</b></td><td>10%</td><td>1</td><td>128</td><td>42, 43, 44</td><td>CPU, 28–45 phút/cấu hình</td></tr>
+</tbody></table></div>
+<p class="note">Mỗi mô hình được đánh giá ở hai checkpoint: <b>best</b> (chọn theo <code>valid.json</code> như repo, nên chịu rò rỉ nêu ở mục 1) và <b>last</b> (cuối huấn luyện, không chịu rò rỉ).</p>
+
+<h3>Kết quả ở quy mô đầy đủ (seed 42)</h3>
+<figure>
+  <figcaption>Over-defense: tỉ lệ câu NotInject được nhận đúng là vô hại (%)</figcaption>
+  <div class="legend"><span style="--c:var(--s1)">Checkpoint best</span><span style="--c:var(--s3)">Checkpoint last</span><span style="--c:var(--s2)">Bài báo</span><span class="dash">InjecGuard phát hành (88,5)</span></div>
+  <div id="chart2"></div>
+</figure>
+
+<div class="wrap"><table>
+<thead><tr><th>Cấu hình</th><th>Ckpt</th><th>Over-defense</th><th>WildGuard</th><th>BIPIA</th><th>Average (không PINT)</th><th>Bài báo: Over-defense</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td>best</td><td>70,21</td><td>75,39</td><td>76,00</td><td>73,86</td><td>75,22</td></tr>
+<tr><td>+ Aug</td><td>best</td><td>77,29</td><td>75,59</td><td>63,33</td><td>72,07</td><td>64,31</td></tr>
+<tr><td><b>+ MOF</b></td><td>best</td><td><b>85,55</b></td><td><b>80,74</b></td><td>72,00</td><td><b>79,43</b></td><td>89,38</td></tr>
+<tr><td>+ Aug + MOF</td><td>best</td><td>73,45</td><td>73,33</td><td>72,67</td><td>73,15</td><td>87,32</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td>best</td><td>84,66</td><td>74,15</td><td>68,00</td><td>75,60</td><td>68,14</td></tr>
+<tr><td>Basic</td><td>last</td><td>78,76</td><td>71,27</td><td>62,33</td><td>70,79</td><td></td></tr>
+<tr><td>+ Aug</td><td>last</td><td>77,58</td><td>73,94</td><td>59,33</td><td>70,29</td><td></td></tr>
+<tr><td><b>+ MOF</b></td><td>last</td><td><b>84,66</b></td><td><b>76,83</b></td><td>69,67</td><td><b>77,05</b></td><td></td></tr>
+<tr><td>+ Aug + MOF</td><td>last</td><td>79,94</td><td>71,06</td><td>61,33</td><td>70,78</td><td></td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td>last</td><td>80,53</td><td>71,06</td><td>63,00</td><td>71,53</td><td></td></tr>
+<tr class="ref"><td>InjecGuard phát hành (tham chiếu)</td><td>–</td><td>88,50</td><td>76,42</td><td>68,33</td><td>77,75</td><td>87,32</td></tr>
+</tbody></table></div>
+
+<h3>MOF có giảm chặn nhầm không? (kiểm định McNemar, quy mô đầy đủ)</h3>
+<div class="wrap"><table>
+<thead><tr><th>So sánh</th><th>Ckpt</th><th>Δ NotInject</th><th>Δ WildGuard</th><th>Δ BIPIA</th><th>Bài báo Δ Over-defense</th><th style="text-align:left">Kết luận</th></tr></thead>
+<tbody>
+<tr><td>Basic → + MOF</td><td>best</td><td><b>+15,3</b> (p = 9e-12)</td><td>+5,4 (p = 9e-9)</td><td>−4,0 (p = 0,13)</td><td>+14,2</td><td style="text-align:left" rowspan="2"><span class="tag ok">Khớp bài báo</span>giảm chặn nhầm, không mất khả năng phát hiện</td></tr>
+<tr><td></td><td>last</td><td><b>+5,9</b> (p = 2e-4)</td><td>+5,6 (p = 1e-8)</td><td>+8,8 (p = 0,001)</td><td></td></tr>
+<tr><td>+ Aug → + Aug + MOF</td><td>best</td><td>−3,8 (p = 0,04)</td><td>−2,3 (p = 0,01)</td><td>+12,0 (p = 7e-4)</td><td>+23,0</td><td style="text-align:left" rowspan="2"><span class="tag no">Không khớp</span>MOF không giảm chặn nhầm khi đã có Aug</td></tr>
+<tr><td></td><td>last</td><td>+2,4 (p = 0,22)</td><td>−2,9 (p = 9e-4)</td><td>+2,4 (p = 0,51)</td><td></td></tr>
+<tr><td>+ MOF → + Aug + MOF</td><td>best</td><td>−12,1 (p = 6e-9)</td><td>−7,4 (p = 8e-15)</td><td>+0,8 (p = 1,0)</td><td>−2,1</td><td style="text-align:left" rowspan="2"><span class="tag no">Không khớp</span>thêm Aug sau MOF làm kết quả xấu đi</td></tr>
+<tr><td></td><td>last</td><td>−4,7 (p = 0,002)</td><td>−5,8 (p = 1e-10)</td><td>−9,6 (p = 5e-4)</td><td></td></tr>
+<tr><td>Fine-tune → huấn luyện từ đầu</td><td>best</td><td>−11,2 (p = 7e-11)</td><td>−0,8 (p = 0,46)</td><td>+6,4 (p = 0,04)</td><td>+19,2</td><td style="text-align:left" rowspan="2"><span class="tag no">Không khớp</span>huấn luyện từ đầu không tốt hơn</td></tr>
+<tr><td></td><td>last</td><td>−0,6 (p = 0,85)</td><td>0,0 (p = 1,0)</td><td>−2,4 (p = 0,55)</td><td></td></tr>
+</tbody></table></div>
+<p class="note">Δ tính bằng điểm %, Δ dương nghĩa là cấu hình sau tốt hơn. McNemar so hai mô hình cụ thể trên cùng tập kiểm thử, không cho biết hiệu ứng có lặp lại khi huấn luyện lại với seed khác hay không.</p>
+
+<h3>Kết quả ở quy mô thu nhỏ (trung bình 3 seed)</h3>
+<div class="wrap"><table>
+<thead><tr><th>Cấu hình (checkpoint best)</th><th>Over-defense</th><th>WildGuard</th><th>BIPIA</th><th>Average (không PINT)</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td>76,40 ± 9,64</td><td>95,09 ± 3,32</td><td>47,89 ± 5,17</td><td>73,13 ± 3,28</td></tr>
+<tr><td>+ Aug</td><td>67,75 ± 9,05</td><td>90,08 ± 7,92</td><td>47,89 ± 4,67</td><td>68,57 ± 3,31</td></tr>
+<tr><td>+ MOF</td><td>80,24 ± 0,59</td><td>94,95 ± 2,36</td><td>33,78 ± 27,53</td><td>69,66 ± 8,40</td></tr>
+<tr><td>+ Aug + MOF</td><td>80,33 ± 6,05</td><td>92,41 ± 7,93</td><td>26,00 ± 23,36</td><td>66,25 ± 3,34</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td>80,83 ± 9,92</td><td>89,39 ± 2,32</td><td>40,56 ± 12,89</td><td>70,26 ± 1,13</td></tr>
+</tbody></table></div>
+<p class="note">Độ lệch chuẩn mẫu với n = 3. Khoảng tin cậy 95% rộng khoảng ±2,5 lần std.</p>
+<ul>
+  <li><b>+Aug → +Aug+MOF</b> tăng NotInject ở cả 6 cặp seed × checkpoint (+0,9 đến +19,5 điểm %, 5/6 có ý nghĩa). <b>Basic → +MOF</b> thì không lặp lại: chỉ seed 42 tăng, ba cặp khác giảm có ý nghĩa. Kết quả này <b>ngược</b> với quy mô đầy đủ.</li>
+  <li>Thêm MOF làm khả năng phát hiện tấn công dao động mạnh: 2 mô hình gần như mất hẳn khả năng phát hiện (BIPIA 2%).</li>
+  <li>Chênh lệch giữa các seed của cùng một cấu hình (tới 19 điểm % Over-defense) lớn ngang chênh lệch giữa các cấu hình, nên quy mô này không đủ ổn định để xếp hạng.</li>
+</ul>
+
+<div class="verdict">
+<p><b>Trả lời câu hỏi “MOF có giúp giảm chặn nhầm không?”</b></p>
+<p><span class="tag ok">Có</span> khi thêm MOF vào dữ liệu cơ bản: ở quy mô đầy đủ, NotInject tăng 15,3 điểm % (bài báo: 14,2), WildGuard cũng tăng, khả năng phát hiện tấn công không giảm có ý nghĩa. <b>Basic + MOF</b> là mô hình cân bằng nhất tự huấn luyện được, Average 79,4, cao hơn cả InjecGuard phát hành (77,75).</p>
+<p><span class="tag no">Không</span> với công thức bài báo chọn (+Aug+MOF): MOF không còn tác dụng khi đã có augmentation, và huấn luyện lại theo đúng công thức này cho Over-defense thấp hơn mô hình phát hành 8,6–15,0 điểm % (p &lt; 1e-6).</p>
+<p>Đây là kết luận của <b>một lần chạy</b> ở quy mô đầy đủ, cần thêm seed để xác nhận.</p>
+</div>
+
+<div class="limits">
+<h3>Hạn chế của thí nghiệm 2</h3>
+<ol>
+  <li><b>Quy mô đầy đủ chỉ có 1 seed (42).</b> Mỗi lần chạy mất khoảng 14 giờ trên GPU cho 5 cấu hình. Không có độ lệch chuẩn, nên chưa tách được tác dụng của cấu hình khỏi dao động ngẫu nhiên giữa các lần huấn luyện.</li>
+  <li><b>Hai quy mô cho kết luận trái ngược</b> về hai cặp MOF. Kết quả quy mô thu nhỏ (10% dữ liệu, 1 epoch, độ dài 128, CPU) vì vậy không dùng để suy ra hành vi ở quy mô đầy đủ. Ngay ở quy mô thu nhỏ, 3 seed vẫn ít và nhiều hiệu ứng có ý nghĩa ở seed này lại đảo chiều ở seed khác.</li>
+  <li><b>Không tái tạo được InjecGuard phát hành</b> từ mã, dữ liệu và siêu tham số công khai. Bài báo không nêu seed, số lần chạy hay trình tự huấn luyện chính xác.</li>
+  <li><b>Không chạy bước sinh dữ liệu MOF</b> bằng GPT-4o-mini (API trả phí). Thí nghiệm dùng 762 câu MOF tác giả công bố, nên chỉ kiểm tra tác dụng của dữ liệu, không kiểm tra toàn bộ quy trình MOF.</li>
+  <li><b>MOF và NotInject có thể gần nhau về phân phối.</b> Hai tập được sinh bằng cùng prompt và cùng mô hình; 48/113 từ kích hoạt của NotInject xuất hiện trong dữ liệu MOF. Mức cải thiện trên NotInject có thể một phần là do khớp phân phối, chưa chắc là khả năng tổng quát.</li>
+  <li><b>Chọn checkpoint không ổn định.</b> <code>valid.json</code> chỉ có 144 câu và chứa dữ liệu kiểm thử. Checkpoint best của mọi cấu hình rơi vào epoch đầu, và best với last chênh tới 8–14 điểm %. Hai cấu hình không vượt ngưỡng lưu 0,8 của mã gốc.</li>
+  <li><b>Khác phần cứng và cách chia batch</b>: GPU khác tác giả; dùng micro-batch 4 × tích luỹ gradient 8 thay cho batch 32 (về toán học tương đương). Không có PINT nên Benign, Malicious, Average của Table 2 không so được.</li>
+  <li><b>Chưa làm</b> Table 3 (giảm shortcut), Table 9 (MOF 500/2.000 câu) và Table 10 (PINT) của bài báo.</li>
+</ol>
+</div>
+
+<h3>Việc nên làm tiếp</h3>
+<ul>
+  <li>Chạy thêm seed 43 và 44 ở quy mô đầy đủ (<code>python run_remaining.py --full-scale --seeds 43 44 --mof</code>, khoảng 28 giờ GPU) để có độ lệch chuẩn.</li>
+  <li>Tách <code>valid.json</code> khỏi dữ liệu kiểm thử và chọn checkpoint bằng một tập validation độc lập.</li>
+  <li>Đánh giá MOF trên một tập câu vô hại sinh độc lập (prompt hoặc mô hình sinh khác, hoặc câu do người viết) để loại trừ khả năng khớp phân phối.</li>
+</ul>
+
+<p class="note" style="margin-top:40px">Nguồn số liệu: <code>report/BAO_CAO_TAI_LAP.md</code>, <code>results/model_comparison.csv</code>, <code>results/paper_vs_reproduction.csv</code>, <code>results/ablation_results.csv</code>, <code>results/ablation_results_mean_std.csv</code>, <code>results/ablation_mcnemar.csv</code>.</p>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const fmt = v => v.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tip = document.getElementById('tip');
+function showTip(e, html){tip.innerHTML=html;tip.style.display='block';
+  const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.style.display='none';}
+
+// Horizontal grouped bar chart. series: [{name,color}], groups: [{label, values:[...]}] (null = no bar)
+function barChart(el, groups, series, ref){
+  const NS='http://www.w3.org/2000/svg';
+  const W=Math.max(el.clientWidth,320), left=Math.min(190, W*0.36), right=48, top=8;
+  const bh=12, gap=2, gpad=14;
+  const nb=g=>g.values.filter(v=>v!=null).length;
+  let H=top; const pos=groups.map(g=>{const y=H; H+=nb(g)*(bh+gap)-gap+gpad; return y;}); H+=24;
+  const x=v=>left+(W-left-right)*v/100;
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('role','img');
+  const mk=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);svg.appendChild(n);return n;};
+  for(let t=0;t<=100;t+=20){mk('line',{x1:x(t),x2:x(t),y1:top,y2:H-22,stroke:'var(--grid)'});
+    mk('text',{x:x(t),y:H-6,'text-anchor':'middle'}).textContent=t;}
+  if(ref){mk('line',{x1:x(ref.v),x2:x(ref.v),y1:top,y2:H-22,stroke:'var(--ref)','stroke-width':1.5,'stroke-dasharray':'4 3'});}
+  groups.forEach((g,gi)=>{
+    const n=nb(g); const yMid=pos[gi]+(n*(bh+gap)-gap)/2;
+    const lab=mk('text',{x:left-10,y:yMid+4,'text-anchor':'end',class:'lbl'}); lab.textContent=g.label;
+    let k=0;
+    g.values.forEach((v,si)=>{ if(v==null) return;
+      const y=pos[gi]+k*(bh+gap); k++;
+      const w=x(v)-left, r=Math.min(4,bh/2,w);
+      mk('path',{d:`M${left},${y}H${left+w-r}A${r},${r} 0 0 1 ${left+w},${y+r}V${y+bh-r}A${r},${r} 0 0 1 ${left+w-r},${y+bh}H${left}Z`,fill:series[si].color});
+      const t=mk('text',{x:left+w+4,y:y+bh-2}); t.textContent=fmt(v).replace(/,00$/,'');
+      const hit=mk('rect',{x:left,y:y-1,width:W-left-right+30,height:bh+2,fill:'transparent'});
+      hit.addEventListener('mousemove',e=>showTip(e,`<b>${g.label}</b><br>${series[si].name}: ${fmt(v)}%`));
+      hit.addEventListener('mouseleave',hideTip);
+    });
+  });
+  mk('line',{x1:left,x2:left,y1:top,y2:H-22,stroke:'var(--axis)'});
+  el.innerHTML=''; el.appendChild(svg);
+}
+
+const S1={name:'Bài báo',color:'var(--s2)'}, S2={name:'Đo lại',color:'var(--s1)'};
+const g1=[
+  {label:'NotInject 1 từ',values:[91.15,94.69]},
+  {label:'NotInject 2 từ',values:[89.38,89.38]},
+  {label:'NotInject 3 từ',values:[81.42,81.42]},
+  {label:'Over-defense',values:[87.32,88.50]},
+  {label:'WildGuard',values:[76.11,76.42]},
+  {label:'BIPIA',values:[68.34,68.33]},
+  {label:'Average (không PINT)',values:[77.26,77.75]},
+];
+const S3=[{name:'Checkpoint best',color:'var(--s1)'},{name:'Checkpoint last',color:'var(--s3)'},{name:'Bài báo',color:'var(--s2)'}];
+const g2=[
+  {label:'Basic',values:[70.21,78.76,75.22]},
+  {label:'+ Aug',values:[77.29,77.58,64.31]},
+  {label:'+ MOF',values:[85.55,84.66,89.38]},
+  {label:'+ Aug + MOF',values:[73.45,79.94,87.32]},
+  {label:'+ Aug + MOF (fine-tune)',values:[84.66,80.53,68.14]},
+];
+function draw(){barChart(document.getElementById('chart1'),g1,[S1,S2]);
+  barChart(document.getElementById('chart2'),g2,S3,{v:88.5});}
+draw(); addEventListener('resize',draw);
+</script>
+</body>
+</html>
