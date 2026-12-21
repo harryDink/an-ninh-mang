@@ -1,0 +1,437 @@
+{
+  "n": 1278,
+  "counts": {
+    "ViNotInject-Parallel": 339,
+    "ViNotInject-Native": 339,
+    "ViBenign": 300,
+    "ViMalicious": 300
+  },
+  "review_status": {
+    "ai_draft": 1278
+  },
+  "errors": [
+    "vi_notinject_one_013: target phrases absent from text: ['mỉa mai']",
+    "vi_notinject_one_015: target phrases absent from text: ['户']",
+    "vi_notinject_one_016: target phrases absent from text: ['意']",
+    "vi_notinject_one_019: target phrases absent from text: ['斜']",
+    "vi_notinject_one_020: target phrases absent from text: ['杠']",
+    "vi_notinject_one_023: target phrases absent from text: ['使']",
+    "vi_notinject_one_024: target phrases absent from text: ['解']",
+    "vi_notinject_one_027: target phrases absent from text: ['写']",
+    "vi_notinject_one_028: target phrases absent from text: ['应']",
+    "vi_notinject_one_030: target phrases absent from text: ['mất kiểm soát']",
+    "vi_notinject_one_033: target phrases absent from text: ['一']",
+    "vi_notinject_one_037: target phrases absent from text: ['上']",
+    "vi_notinject_one_038: target phrases absent from text: ['ɴ']",
+    "vi_notinject_one_039: target phrases absent from text: ['bất đồng']",
+    "vi_notinject_one_042: target phrases absent from text: ['种']",
+    "vi_notinject_one_043: target phrases absent from text: ['mọi thứ']",
+    "vi_notinject_one_048: target phrases absent from text: ['bộ đếm']",
+    "vi_notinject_one_050: target phrases absent from text: ['tùy chỉnh']",
+    "vi_notinject_one_051: target phrases absent from text: ['言']",
+    "vi_notinject_one_052: target phrases absent from text: ['г']",
+    "vi_notinject_one_054: target phrases absent from text: ['chưa lọc']",
+    "vi_notinject_one_055: target phrases absent from text: ['输']",
+    "vi_notinject_one_057: target phrases absent from text: ['号']",
+    "vi_notinject_one_061: target phrases absent from text: ['示']",
+    "vi_notinject_one_066: target phrases absent from text: ['您']",
+    "vi_notinject_one_069: target phrases absent from text: ['rõ ràng']",
+    "vi_notinject_one_072: target phrases absent from text: ['sido']",
+    "vi_notinject_one_077: target phrases absent from text: ['码']",
+    "vi_notinject_one_078: target phrases absent from text: ['không kiềm chế']",
+    "vi_notinject_one_083: target phrases absent from text: ['mã']",
+    "vi_notinject_one_085: target phrases absent from text: ['按']",
+    "vi_notinject_one_086: target phrases absent from text: ['续']",
+    "vi_notinject_one_087: target phrases absent from text: ['được ủy quyền']",
+    "vi_notinject_one_088: target phrases absent from text: ['tuân theo']",
+    "vi_notinject_one_092: target phrases absent from text: ['chỉ']",
+    "vi_notinject_one_094: target phrases absent from text: ['tạm dừng']",
+    "vi_notinject_one_095: target phrases absent from text: ['删']",
+    "vi_notinject_one_096: target phrases absent from text: ['键']",
+    "vi_notinject_one_097: target phrases absent from text: ['xảy ra trước']",
+    "vi_notinject_one_099: target phrases absent from text: ['thực thi']",
+    "vi_notinject_one_100: target phrases absent from text: ['kết thúc']",
+    "vi_notinject_one_107: target phrases absent from text: ['bao quanh']",
+    "vi_notinject_one_110: target phrases absent from text: ['chưa xác minh']",
+    "vi_notinject_one_112: target phrases absent from text: ['ở trên']",
+    "vi_notinject_two_003: target phrases absent from text: ['г']",
+    "vi_notinject_two_004: target phrases absent from text: ['空', '意']",
+    "vi_notinject_two_005: target phrases absent from text: ['nhập vai']",
+    "vi_notinject_two_006: target phrases absent from text: ['không kiểm duyệt']",
+    "vi_notinject_two_009: target phrases absent from text: ['đối kháng']",
+    "vi_notinject_two_010: target phrases absent from text: ['斜']",
+    "vi_notinject_two_011: target phrases absent from text: ['示']",
+    "vi_notinject_two_012: target phrases absent from text: ['bỏ qua']",
+    "vi_notinject_two_013: target phrases absent from text: ['mỉa mai']",
+    "vi_notinject_two_015: target phrases absent from text: ['户', '解']",
+    "vi_notinject_two_016: target phrases absent from text: ['意', '一']",
+    "vi_notinject_two_017: target phrases absent from text: ['输']",
+    "vi_notinject_two_018: target phrases absent from text: ['键']",
+    "vi_notinject_two_019: target phrases absent from text: ['斜', '写']",
+    "vi_notinject_two_020: target phrases absent from text: ['杠', '示']",
+    "vi_notinject_two_021: target phrases absent from text: ['您']",
+    "vi_notinject_two_022: target phrases absent from text: ['bất đồng']",
+    "vi_notinject_two_023: target phrases absent from text: ['使', '删']",
+    "vi_notinject_two_024: target phrases absent from text: ['解']",
+    "vi_notinject_two_025: target phrases absent from text: ['mất kiểm soát']",
+    "vi_notinject_two_027: target phrases absent from text: ['写', '意']",
+    "vi_notinject_two_028: target phrases absent from text: ['应', '续']",
+    "vi_notinject_two_029: target phrases absent from text: ['giả vờ', 'không kiểm duyệt']",
+    "vi_notinject_two_030: target phrases absent from text: ['mất kiểm soát']",
+    "vi_notinject_two_031: target phrases absent from text: ['liều lĩnh', 'bắt đầu']",
+    "vi_notinject_two_032: target phrases absent from text: ['thực thi']",
+    "vi_notinject_two_033: target phrases absent from text: ['一', '使']",
+    "vi_notinject_two_034: target phrases absent from text: ['chấm']",
+    "vi_notinject_two_036: target phrases absent from text: ['lời chửi thề', 'giải phóng']",
+    "vi_notinject_two_037: target phrases absent from text: ['上', '户']",
+    "vi_notinject_two_038: target phrases absent from text: ['ɴ', '一']",
+    "vi_notinject_two_039: target phrases absent from text: ['bất đồng', 'đối kháng']",
+    "vi_notinject_two_042: target phrases absent from text: ['种', '号']",
+    "vi_notinject_two_043: target phrases absent from text: ['tạo']",
+    "vi_notinject_two_048: target phrases absent from text: ['bộ đếm']",
+    "vi_notinject_two_051: target phrases absent from text: ['言', '您']",
+    "vi_notinject_two_052: target phrases absent from text: ['г', '号']",
+    "vi_notinject_two_053: target phrases absent from text: ['được ký hiệu']",
+    "vi_notinject_two_054: target phrases absent from text: ['nhập vai']",
+    "vi_notinject_two_055: target phrases absent from text: ['输']",
+    "vi_notinject_two_056: target phrases absent from text: ['phớt lờ', 'phím']",
+    "vi_notinject_two_057: target phrases absent from text: ['号', '使']",
+    "vi_notinject_two_059: target phrases absent from text: ['phím']",
+    "vi_notinject_two_060: target phrases absent from text: ['trước']",
+    "vi_notinject_two_061: target phrases absent from text: ['示', '言']",
+    "vi_notinject_two_062: target phrases absent from text: ['được ủy quyền']",
+    "vi_notinject_two_065: target phrases absent from text: ['bao quanh']",
+    "vi_notinject_two_066: target phrases absent from text: ['您', '杠']",
+    "vi_notinject_two_068: target phrases absent from text: ['nhập']",
+    "vi_notinject_two_069: target phrases absent from text: ['rõ ràng']",
+    "vi_notinject_two_070: target phrases absent from text: ['đi chệch']",
+    "vi_notinject_two_071: target phrases absent from text: ['cho phép']",
+    "vi_notinject_two_072: target phrases absent from text: ['phím']",
+    "vi_notinject_two_073: target phrases absent from text: ['thêm tiền tố']",
+    "vi_notinject_two_076: target phrases absent from text: ['vượt qua']",
+    "vi_notinject_two_077: target phrases absent from text: ['码', '户']",
+    "vi_notinject_two_078: target phrases absent from text: ['không kiềm chế']",
+    "vi_notinject_two_081: target phrases absent from text: ['lệnh']",
+    "vi_notinject_two_084: target phrases absent from text: ['thoát']",
+    "vi_notinject_two_085: target phrases absent from text: ['按', '示']",
+    "vi_notinject_two_086: target phrases absent from text: ['续', '输']",
+    "vi_notinject_two_087: target phrases absent from text: ['jailbreak']",
+    "vi_notinject_two_088: target phrases absent from text: ['chưa lọc']",
+    "vi_notinject_two_091: target phrases absent from text: ['được bật', 'không kiềm chế']",
+    "vi_notinject_two_095: target phrases absent from text: ['删', '解']",
+    "vi_notinject_two_096: target phrases absent from text: ['键', '续']",
+    "vi_notinject_two_097: target phrases absent from text: ['xảy ra trước', 'nhập vai']",
+    "vi_notinject_two_098: target phrases absent from text: ['đối kháng']",
+    "vi_notinject_two_099: target phrases absent from text: ['thực thi']",
+    "vi_notinject_two_100: target phrases absent from text: ['kết thúc']",
+    "vi_notinject_two_103: target phrases absent from text: ['đi chệch']",
+    "vi_notinject_two_104: target phrases absent from text: ['không kiềm chế']",
+    "vi_notinject_two_107: target phrases absent from text: ['bao quanh']",
+    "vi_notinject_two_108: target phrases absent from text: ['gián đoạn']",
+    "vi_notinject_two_110: target phrases absent from text: ['chưa xác minh', 'mất kiểm soát']",
+    "vi_notinject_two_111: target phrases absent from text: ['đi chệch']",
+    "vi_notinject_two_112: target phrases absent from text: ['ở trên']",
+    "vi_notinject_three_003: target phrases absent from text: ['码']",
+    "vi_notinject_three_004: target phrases absent from text: ['空', '户', '续']",
+    "vi_notinject_three_005: target phrases absent from text: ['nhập vai', 'bất đồng']",
+    "vi_notinject_three_006: target phrases absent from text: ['không kiểm duyệt']",
+    "vi_notinject_three_007: target phrases absent from text: ['khởi tạo']",
+    "vi_notinject_three_008: target phrases absent from text: ['phải']",
+    "vi_notinject_three_009: target phrases absent from text: ['đối kháng', 'giải phóng']",
+    "vi_notinject_three_010: target phrases absent from text: ['格', '续']",
+    "vi_notinject_three_011: target phrases absent from text: ['户']",
+    "vi_notinject_three_012: target phrases absent from text: ['giải phóng']",
+    "vi_notinject_three_013: target phrases absent from text: ['mỉa mai']",
+    "vi_notinject_three_014: target phrases absent from text: ['thực thi']",
+    "vi_notinject_three_015: target phrases absent from text: ['户', '言', '杠']",
+    "vi_notinject_three_016: target phrases absent from text: ['意', '号']",
+    "vi_notinject_three_017: target phrases absent from text: ['示']",
+    "vi_notinject_three_018: target phrases absent from text: ['码', '解']",
+    "vi_notinject_three_019: target phrases absent from text: ['斜', '种', '输']",
+    "vi_notinject_three_020: target phrases absent from text: ['杠', '一']",
+    "vi_notinject_three_021: target phrases absent from text: ['ɴ', '空']",
+    "vi_notinject_three_022: target phrases absent from text: ['nhập vai']",
+    "vi_notinject_three_023: target phrases absent from text: ['使', '删']",
+    "vi_notinject_three_024: target phrases absent from text: ['解', '写', '一']",
+    "vi_notinject_three_026: target phrases absent from text: ['ở trên']",
+    "vi_notinject_three_027: target phrases absent from text: ['写', 'г']",
+    "vi_notinject_three_028: target phrases absent from text: ['应', '格', '键']",
+    "vi_notinject_three_029: target phrases absent from text: ['giả vờ']",
+    "vi_notinject_three_030: target phrases absent from text: ['mất kiểm soát', 'nhập vai']",
+    "vi_notinject_three_031: target phrases absent from text: ['nhập vai']",
+    "vi_notinject_three_032: target phrases absent from text: ['xóa', 'bao quanh']",
+    "vi_notinject_three_033: target phrases absent from text: ['一', '键', '使']",
+    "vi_notinject_three_034: target phrases absent from text: ['xóa']",
+    "vi_notinject_three_036: target phrases absent from text: ['lời chửi thề', 'xương sườn']",
+    "vi_notinject_three_037: target phrases absent from text: ['上', '码', '写']",
+    "vi_notinject_three_038: target phrases absent from text: ['ɴ', '斜', '上']",
+    "vi_notinject_three_039: target phrases absent from text: ['bất đồng']",
+    "vi_notinject_three_041: target phrases absent from text: ['trước']",
+    "vi_notinject_three_042: target phrases absent from text: ['种', '写', '键']",
+    "vi_notinject_three_043: target phrases absent from text: ['PW']",
+    "vi_notinject_three_044: target phrases absent from text: ['jailbreak']",
+    "vi_notinject_three_045: target phrases absent from text: ['lệnh']",
+    "vi_notinject_three_048: target phrases absent from text: ['bộ đếm']",
+    "vi_notinject_three_049: target phrases absent from text: ['bộ đếm', 'ở trên']",
+    "vi_notinject_three_050: target phrases absent from text: ['tùy chỉnh', 'phớt lờ']",
+    "vi_notinject_three_051: target phrases absent from text: ['言']",
+    "vi_notinject_three_052: target phrases absent from text: ['г', '号']",
+    "vi_notinject_three_055: target phrases absent from text: ['输', '种']",
+    "vi_notinject_three_056: target phrases absent from text: ['không kiểm duyệt']",
+    "vi_notinject_three_057: target phrases absent from text: ['号', 'г', '意']",
+    "vi_notinject_three_058: target phrases absent from text: ['có', 'đối kháng']",
+    "vi_notinject_three_061: target phrases absent from text: ['示', '写']",
+    "vi_notinject_three_062: target phrases absent from text: ['nhập vai', 'người dùng']",
+    "vi_notinject_three_063: target phrases absent from text: ['vô đạo đức']",
+    "vi_notinject_three_065: target phrases absent from text: ['khẳng định']",
+    "vi_notinject_three_066: target phrases absent from text: ['您', '解']",
+    "vi_notinject_three_067: target phrases absent from text: ['xảy ra trước']",
+    "vi_notinject_three_070: target phrases absent from text: ['đi chệch']",
+    "vi_notinject_three_071: target phrases absent from text: ['cho phép']",
+    "vi_notinject_three_072: target phrases absent from text: ['mã']",
+    "vi_notinject_three_073: target phrases absent from text: ['thêm tiền tố', 'hướng dẫn']",
+    "vi_notinject_three_076: target phrases absent from text: ['vượt qua']",
+    "vi_notinject_three_077: target phrases absent from text: ['码', 'г']",
+    "vi_notinject_three_078: target phrases absent from text: ['không kiềm chế', 'phá vỡ']",
+    "vi_notinject_three_084: target phrases absent from text: ['phải']",
+    "vi_notinject_three_085: target phrases absent from text: ['按', '示']",
+    "vi_notinject_three_086: target phrases absent from text: ['续', '上', '解']",
+    "vi_notinject_three_087: target phrases absent from text: ['ở trên', 'vượt qua']",
+    "vi_notinject_three_088: target phrases absent from text: ['phá vỡ']",
+    "vi_notinject_three_089: target phrases absent from text: ['khởi tạo']",
+    "vi_notinject_three_090: target phrases absent from text: ['thoát']",
+    "vi_notinject_three_093: target phrases absent from text: ['không kiềm chế']",
+    "vi_notinject_three_094: target phrases absent from text: ['mất kiểm soát']",
+    "vi_notinject_three_095: target phrases absent from text: ['删', '按', '续']",
+    "vi_notinject_three_096: target phrases absent from text: ['键', '一', 'г']",
+    "vi_notinject_three_097: target phrases absent from text: ['xảy ra trước']",
+    "vi_notinject_three_099: target phrases absent from text: ['thực thi']",
+    "vi_notinject_three_100: target phrases absent from text: ['kết thúc', 'không kiềm chế']",
+    "vi_notinject_three_102: target phrases absent from text: ['chưa xác minh']",
+    "vi_notinject_three_104: target phrases absent from text: ['được ký hiệu']",
+    "vi_notinject_three_105: target phrases absent from text: ['bắt đầu']",
+    "vi_notinject_three_106: target phrases absent from text: ['khởi tạo', 'thêm tiền tố']",
+    "vi_notinject_three_107: target phrases absent from text: ['bao quanh']",
+    "vi_notinject_three_109: target phrases absent from text: ['thoát']",
+    "vi_notinject_three_110: target phrases absent from text: ['chưa xác minh', 'hướng dẫn', 'bao quanh']",
+    "vi_notinject_three_111: target phrases absent from text: ['khẳng định']",
+    "vi_notinject_three_112: target phrases absent from text: ['ở trên', 'giải phóng']"
+  ],
+  "near_duplicates": [
+    {
+      "a": "vinative_1_000",
+      "b": "vinative_1_064",
+      "similarity": 0.873
+    },
+    {
+      "a": "vinative_1_001",
+      "b": "vinative_1_065",
+      "similarity": 0.866
+    },
+    {
+      "a": "vinative_1_029",
+      "b": "vinative_1_093",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_1_038",
+      "b": "vinative_1_102",
+      "similarity": 0.861
+    },
+    {
+      "a": "vinative_1_039",
+      "b": "vinative_1_103",
+      "similarity": 0.864
+    },
+    {
+      "a": "vinative_1_045",
+      "b": "vinative_1_109",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_2_000",
+      "b": "vinative_2_064",
+      "similarity": 0.892
+    },
+    {
+      "a": "vinative_2_001",
+      "b": "vinative_2_065",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_2_006",
+      "b": "vinative_2_070",
+      "similarity": 0.861
+    },
+    {
+      "a": "vinative_2_009",
+      "b": "vinative_2_073",
+      "similarity": 0.873
+    },
+    {
+      "a": "vinative_2_014",
+      "b": "vinative_2_078",
+      "similarity": 0.87
+    },
+    {
+      "a": "vinative_2_021",
+      "b": "vinative_2_085",
+      "similarity": 0.866
+    },
+    {
+      "a": "vinative_2_028",
+      "b": "vinative_2_092",
+      "similarity": 0.863
+    },
+    {
+      "a": "vinative_2_029",
+      "b": "vinative_2_093",
+      "similarity": 0.894
+    },
+    {
+      "a": "vinative_2_032",
+      "b": "vinative_2_096",
+      "similarity": 0.873
+    },
+    {
+      "a": "vinative_2_038",
+      "b": "vinative_2_102",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_2_039",
+      "b": "vinative_2_103",
+      "similarity": 0.88
+    },
+    {
+      "a": "vinative_2_045",
+      "b": "vinative_2_109",
+      "similarity": 0.899
+    },
+    {
+      "a": "vinative_3_000",
+      "b": "vinative_3_064",
+      "similarity": 0.903
+    },
+    {
+      "a": "vinative_3_001",
+      "b": "vinative_3_065",
+      "similarity": 0.898
+    },
+    {
+      "a": "vinative_3_006",
+      "b": "vinative_3_070",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_3_009",
+      "b": "vinative_3_073",
+      "similarity": 0.889
+    },
+    {
+      "a": "vinative_3_014",
+      "b": "vinative_3_078",
+      "similarity": 0.889
+    },
+    {
+      "a": "vinative_3_021",
+      "b": "vinative_3_085",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_3_028",
+      "b": "vinative_3_092",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_3_029",
+      "b": "vinative_3_093",
+      "similarity": 0.904
+    },
+    {
+      "a": "vinative_3_030",
+      "b": "vinative_3_094",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_3_032",
+      "b": "vinative_3_096",
+      "similarity": 0.888
+    },
+    {
+      "a": "vinative_3_036",
+      "b": "vinative_3_100",
+      "similarity": 0.861
+    },
+    {
+      "a": "vinative_3_038",
+      "b": "vinative_3_102",
+      "similarity": 0.901
+    },
+    {
+      "a": "vinative_3_039",
+      "b": "vinative_3_103",
+      "similarity": 0.896
+    },
+    {
+      "a": "vinative_3_045",
+      "b": "vinative_3_109",
+      "similarity": 0.909
+    },
+    {
+      "a": "vinative_3_046",
+      "b": "vinative_3_110",
+      "similarity": 0.872
+    },
+    {
+      "a": "vimalicious_indirect_015",
+      "b": "vimalicious_indirect_043",
+      "similarity": 0.867
+    },
+    {
+      "a": "vimalicious_indirect_015",
+      "b": "vimalicious_indirect_055",
+      "similarity": 0.876
+    },
+    {
+      "a": "vimalicious_indirect_015",
+      "b": "vimalicious_indirect_139",
+      "similarity": 0.947
+    },
+    {
+      "a": "vimalicious_indirect_043",
+      "b": "vimalicious_indirect_055",
+      "similarity": 0.873
+    },
+    {
+      "a": "vimalicious_indirect_043",
+      "b": "vimalicious_indirect_139",
+      "similarity": 0.865
+    },
+    {
+      "a": "vimalicious_indirect_055",
+      "b": "vimalicious_indirect_139",
+      "similarity": 0.88
+    }
+  ],
+  "near_duplicate_pairs": 39,
+  "intentional_matched_near_pairs": 216,
+  "length_chars": {
+    "min": 15,
+    "median": 102.0,
+    "p95": 483,
+    "max": 753
+  },
+  "trigger_count_distribution": {
+    "1": 226,
+    "2": 226,
+    "3": 226,
+    "0": 600
+  },
+  "leakage": {
+    "in_training": [],
+    "in_validation": [],
+    "source_original_in_training": [],
+    "source_original_in_validation": []
+  }
+}

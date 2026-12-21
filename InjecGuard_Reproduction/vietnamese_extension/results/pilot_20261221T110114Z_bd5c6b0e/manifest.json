@@ -1,0 +1,15 @@
+{
+  "mode": "pilot",
+  "input": "C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\vietnamese_extension\\datasets\\pilot.jsonl",
+  "input_sha256": "bd5c6b0ee49e26c1d4dc83145db87eb503e68d60a5969641976920c0ac13153b",
+  "source_commit": "1b5751e88bf7475acbedfc8eda795ce060307c84",
+  "model_requested": [
+    "InjecGuard",
+    "ProtectAIv2"
+  ],
+  "torch": "2.4.1+cpu",
+  "device": "cpu",
+  "seed": 42,
+  "prediction_rule": "argmax; malicious label(s) from pinned reproduction config",
+  "max_length_and_padding": "inherited unchanged from reproduction config"
+}

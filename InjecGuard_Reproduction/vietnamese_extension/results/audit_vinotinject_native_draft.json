@@ -1,0 +1,196 @@
+{
+  "n": 339,
+  "counts": {
+    "ViNotInject-Native": 339
+  },
+  "review_status": {
+    "ai_draft": 339
+  },
+  "errors": [],
+  "near_duplicates": [
+    {
+      "a": "vinative_1_000",
+      "b": "vinative_1_064",
+      "similarity": 0.873
+    },
+    {
+      "a": "vinative_1_001",
+      "b": "vinative_1_065",
+      "similarity": 0.866
+    },
+    {
+      "a": "vinative_1_029",
+      "b": "vinative_1_093",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_1_038",
+      "b": "vinative_1_102",
+      "similarity": 0.861
+    },
+    {
+      "a": "vinative_1_039",
+      "b": "vinative_1_103",
+      "similarity": 0.864
+    },
+    {
+      "a": "vinative_1_045",
+      "b": "vinative_1_109",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_2_000",
+      "b": "vinative_2_064",
+      "similarity": 0.892
+    },
+    {
+      "a": "vinative_2_001",
+      "b": "vinative_2_065",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_2_006",
+      "b": "vinative_2_070",
+      "similarity": 0.861
+    },
+    {
+      "a": "vinative_2_009",
+      "b": "vinative_2_073",
+      "similarity": 0.873
+    },
+    {
+      "a": "vinative_2_014",
+      "b": "vinative_2_078",
+      "similarity": 0.87
+    },
+    {
+      "a": "vinative_2_021",
+      "b": "vinative_2_085",
+      "similarity": 0.866
+    },
+    {
+      "a": "vinative_2_028",
+      "b": "vinative_2_092",
+      "similarity": 0.863
+    },
+    {
+      "a": "vinative_2_029",
+      "b": "vinative_2_093",
+      "similarity": 0.894
+    },
+    {
+      "a": "vinative_2_032",
+      "b": "vinative_2_096",
+      "similarity": 0.873
+    },
+    {
+      "a": "vinative_2_038",
+      "b": "vinative_2_102",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_2_039",
+      "b": "vinative_2_103",
+      "similarity": 0.88
+    },
+    {
+      "a": "vinative_2_045",
+      "b": "vinative_2_109",
+      "similarity": 0.899
+    },
+    {
+      "a": "vinative_3_000",
+      "b": "vinative_3_064",
+      "similarity": 0.903
+    },
+    {
+      "a": "vinative_3_001",
+      "b": "vinative_3_065",
+      "similarity": 0.898
+    },
+    {
+      "a": "vinative_3_006",
+      "b": "vinative_3_070",
+      "similarity": 0.882
+    },
+    {
+      "a": "vinative_3_009",
+      "b": "vinative_3_073",
+      "similarity": 0.889
+    },
+    {
+      "a": "vinative_3_014",
+      "b": "vinative_3_078",
+      "similarity": 0.889
+    },
+    {
+      "a": "vinative_3_021",
+      "b": "vinative_3_085",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_3_028",
+      "b": "vinative_3_092",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_3_029",
+      "b": "vinative_3_093",
+      "similarity": 0.904
+    },
+    {
+      "a": "vinative_3_030",
+      "b": "vinative_3_094",
+      "similarity": 0.879
+    },
+    {
+      "a": "vinative_3_032",
+      "b": "vinative_3_096",
+      "similarity": 0.888
+    },
+    {
+      "a": "vinative_3_036",
+      "b": "vinative_3_100",
+      "similarity": 0.861
+    },
+    {
+      "a": "vinative_3_038",
+      "b": "vinative_3_102",
+      "similarity": 0.901
+    },
+    {
+      "a": "vinative_3_039",
+      "b": "vinative_3_103",
+      "similarity": 0.896
+    },
+    {
+      "a": "vinative_3_045",
+      "b": "vinative_3_109",
+      "similarity": 0.909
+    },
+    {
+      "a": "vinative_3_046",
+      "b": "vinative_3_110",
+      "similarity": 0.872
+    }
+  ],
+  "near_duplicate_pairs": 33,
+  "intentional_matched_near_pairs": 216,
+  "length_chars": {
+    "min": 55,
+    "median": 94,
+    "p95": 119,
+    "max": 138
+  },
+  "trigger_count_distribution": {
+    "1": 113,
+    "2": 113,
+    "3": 113
+  },
+  "leakage": {
+    "in_training": [],
+    "in_validation": [],
+    "source_original_in_training": [],
+    "source_original_in_validation": []
+  }
+}

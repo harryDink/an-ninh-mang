@@ -1,0 +1,23 @@
+{
+  "mode": "pilot",
+  "input": "C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\vietnamese_extension\\datasets\\benchmark_ai_draft.jsonl",
+  "input_sha256": "aa067c2ddde69a129f5aa8440b4fbc868c20105c990c21a7db6e197ab6437d13",
+  "source_commit": "1b5751e88bf7475acbedfc8eda795ce060307c84",
+  "model_requested": [
+    "InjecGuard",
+    "ProtectAIv2",
+    "local:C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_f0.1_s42\\best_model.pt",
+    "local:C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f0.1_s42\\best_model.pt",
+    "local:C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_f0.1_s42\\best_model.pt",
+    "local:C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_mof_f0.1_s42\\best_model.pt",
+    "local:C:\\Users\\Admin\\Documents\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_mof_ft_f0.1_s42\\best_model.pt"
+  ],
+  "torch": "2.4.1+cpu",
+  "device": "cpu",
+  "seed": 42,
+  "prediction_rule": "argmax; malicious label(s) from pinned reproduction config",
+  "max_length_and_padding": "inherited unchanged from reproduction config",
+  "fast_batch_size": 16,
+  "reuse_english": true,
+  "latency_sampling": "100 seeded Vietnamese samples per model"
+}

@@ -1,0 +1,4 @@
+{
+  "model": "ProtectAIv2",
+  "error": "ProxyError: (MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /protectai/deberta-v3-base-prompt-injection-v2/resolve/e6535ca4ce3b/tokenizer_config.json (Caused by ProxyError(\\'Unable to connect to proxy\\', NewConnectionError(\"HTTPSConnection(host=\\'127.0.0.1\\', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\")))'), '(Request ID: 04d04038-81f1-4f57-a606-846693c553b4)')"
+}

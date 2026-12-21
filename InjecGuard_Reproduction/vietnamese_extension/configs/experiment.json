@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "positive_label": 1,
+  "models": ["InjecGuard", "ProtectAIv2"],
+  "ablation_checkpoints": [
+    "basic_f0.1_s42",
+    "basic_mof_f0.1_s42",
+    "basic_aug_f0.1_s42",
+    "basic_aug_mof_f0.1_s42",
+    "basic_aug_mof_ft_f0.1_s42"
+  ],
+  "timing_warmup": 3,
+  "batch_size": 1,
+  "source_commit": "1b5751e88bf7475acbedfc8eda795ce060307c84"
+}

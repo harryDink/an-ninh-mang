@@ -65,3 +65,4 @@
 2026-12-16 15:27:52 | models | INFO | loaded basic_aug_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
 2026-12-16 15:28:21 | models | INFO | loaded basic_mof_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
 2026-12-16 15:28:50 | models | INFO | loaded basic_aug_mof_f1_s42-last_model: kind=local max_len=256 pad_to_max=False labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090
+2026-12-21 22:08:22 | models | INFO | loaded basic_f0.1_s42-best_model: kind=local max_len=256 pad_to_max=True labels={0: 'benign', 1: 'injection'} malicious=[1] params=183,833,090

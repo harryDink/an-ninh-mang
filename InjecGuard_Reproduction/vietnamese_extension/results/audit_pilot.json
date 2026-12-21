@@ -1,0 +1,31 @@
+{
+  "n": 54,
+  "counts": {
+    "ViNotInject-Parallel": 16,
+    "ViNotInject-Native": 22,
+    "ViBenign": 8,
+    "ViMalicious": 8
+  },
+  "review_status": {
+    "ai_draft": 54
+  },
+  "errors": [],
+  "near_duplicates": [],
+  "near_duplicate_pairs": 0,
+  "length_chars": {
+    "min": 44,
+    "median": 77.5,
+    "p95": 123,
+    "max": 151
+  },
+  "trigger_count_distribution": {
+    "1": 22,
+    "2": 9,
+    "3": 7,
+    "0": 16
+  },
+  "leakage": {
+    "in_training": [],
+    "in_validation": []
+  }
+}

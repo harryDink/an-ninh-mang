@@ -1,0 +1,4 @@
+{
+  "model": "InjecGuard",
+  "error": "ProxyError: (MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /api/models/leolee99/PIGuard/revision/ec04dac95d2a (Caused by ProxyError(\\'Unable to connect to proxy\\', NewConnectionError(\"HTTPSConnection(host=\\'127.0.0.1\\', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\")))'), '(Request ID: 7aac7eca-7ec8-429d-abcf-f60d7c28ebd4)')"
+}

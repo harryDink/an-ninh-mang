@@ -1,0 +1,3 @@
+﻿model,n_pairs,english_accuracy,english_ci95_low,english_ci95_high,vietnamese_accuracy,vietnamese_ci95_low,vietnamese_ci95_high,difference_vi_minus_en_pp,diff_ci95_low,diff_ci95_high,en_correct_vi_wrong,en_wrong_vi_correct,mcnemar_exact_p
+InjecGuard,12,91.66666666666666,64.61140782014047,98.51352905492264,100.0,75.74992425007574,100.0,8.333333333333337,0.0,25.0,0,1,1.0
+ProtectAIv2,12,66.66666666666666,39.06175873976139,86.18821601026386,25.0,8.894003962896138,53.231033912065996,-41.666666666666664,-75.0,0.0,6,1,0.125

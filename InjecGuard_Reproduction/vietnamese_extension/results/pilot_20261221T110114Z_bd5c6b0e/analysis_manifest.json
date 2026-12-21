@@ -1,0 +1,9 @@
+{
+  "source_predictions": [
+    "predictions_InjecGuard.jsonl",
+    "predictions_ProtectAIv2.jsonl"
+  ],
+  "source_language": "Post-hoc annotation from input file if absent in saved predictions; text equality verified.",
+  "posthoc_annotation_sha256": "fd1e154322ad21a6b0b23a1dfaf992d4910090dbf3df121701b7338166f2886a",
+  "note": "Pilot results are exploratory until every sample is human reviewed."
+}
