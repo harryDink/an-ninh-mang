@@ -103,3 +103,36 @@
 2026-12-16 15:29:17 | run_remaining | INFO | ======================================================================
 2026-12-16 15:29:26 | run_remaining | INFO | đóng gói kết quả: E:\An ninh mang\an-ninh-mang\InjecGuard_Reproduction\results_bundle_PCNVD_20261216_1529.zip
 2026-12-16 15:29:26 | run_remaining | INFO | DONE
+2026-12-23 00:49:55 | run_remaining | INFO | environment: {'python': '3.11.9', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cpu_count_logical': 28, 'torch': '2.4.1+cu121', 'torch_threads': 20, 'cuda_available': True, 'cuda_device': 'NVIDIA GeForce RTX 4070 SUPER', 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4'}
+2026-12-23 00:49:55 | run_remaining | INFO | plan: seeds=[43] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '8', '--grad_accum', '4'] mof=False
+2026-12-23 00:49:55 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-23 00:49:55 | run_remaining | INFO | ======================================================================
+2026-12-23 00:49:55 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [43]
+2026-12-23 00:49:55 | run_remaining | INFO | ======================================================================
+2026-12-23 00:49:55 | run_remaining | INFO | ======================================================================
+2026-12-23 00:49:55 | run_remaining | INFO | STEP: figures
+2026-12-23 00:49:55 | run_remaining | INFO | ======================================================================
+2026-12-23 00:49:55 | run_remaining | INFO | DONE
+2026-12-23 00:50:03 | run_remaining | INFO | environment: {'python': '3.11.9', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cpu_count_logical': 28, 'torch': '2.4.1+cu121', 'torch_threads': 20, 'cuda_available': True, 'cuda_device': 'NVIDIA GeForce RTX 4070 SUPER', 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4'}
+2026-12-23 00:50:03 | run_remaining | INFO | plan: seeds=[43] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '8', '--grad_accum', '4'] mof=True
+2026-12-23 00:50:03 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-23 00:50:03 | run_remaining | INFO | ======================================================================
+2026-12-23 00:50:03 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [43]
+2026-12-23 00:50:03 | run_remaining | INFO | ======================================================================
+2026-12-23 09:27:06 | run_remaining | INFO | environment: {'python': '3.11.9', 'platform': 'Windows-10-10.0.26300-SP0', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'cpu_count_logical': 28, 'torch': '2.4.1+cu121', 'torch_threads': 20, 'cuda_available': True, 'cuda_device': 'NVIDIA GeForce RTX 4070 SUPER', 'transformers': '4.44.0', 'datasets': '2.21.0', 'numpy': '1.26.4'}
+2026-12-23 09:27:06 | run_remaining | INFO | plan: seeds=[43] fraction=1 full_scale=True configs=['basic', 'basic_aug', 'basic_mof', 'basic_aug_mof', 'basic_aug_mof_ft'] extra=['--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '4', '--grad_accum', '8'] mof=True
+2026-12-23 09:27:06 | run_remaining | INFO | data đã có - bỏ qua tải/chuẩn bị
+2026-12-23 09:27:06 | run_remaining | INFO | ======================================================================
+2026-12-23 09:27:06 | run_remaining | INFO | STEP: ablation: 5 cấu hình × seeds [43]
+2026-12-23 09:27:06 | run_remaining | INFO | ======================================================================
+2026-12-24 00:26:00 | run_remaining | INFO | ======================================================================
+2026-12-24 00:26:00 | run_remaining | INFO | STEP: McNemar tests
+2026-12-24 00:26:00 | run_remaining | INFO | ======================================================================
+2026-12-24 00:26:01 | run_remaining | INFO | ======================================================================
+2026-12-24 00:26:01 | run_remaining | INFO | STEP: MOF token-wise recheck: 4 checkpoint
+2026-12-24 00:26:01 | run_remaining | INFO | ======================================================================
+2026-12-24 00:28:02 | run_remaining | INFO | ======================================================================
+2026-12-24 00:28:02 | run_remaining | INFO | STEP: figures
+2026-12-24 00:28:02 | run_remaining | INFO | ======================================================================
+2026-12-24 00:28:12 | run_remaining | INFO | đóng gói kết quả: E:\An ninh mang\an-ninh-mang\InjecGuard_Reproduction\results_bundle_PCNVD_20261224_0028.zip
+2026-12-24 00:28:12 | run_remaining | INFO | DONE
