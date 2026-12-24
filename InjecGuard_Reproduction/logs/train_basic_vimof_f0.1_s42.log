@@ -21,3 +21,38 @@
 2026-12-21 22:26:27 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 140/249 loss 0.2110 lr 8.86e-06 4.66 samples/s ETA 12.5 min
 2026-12-21 22:27:23 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 150/249 loss 0.1365 lr 8.05e-06 4.71 samples/s ETA 11.2 min
 2026-12-21 22:27:32 | train.basic_vimof_f0.1_s42 | INFO |   valid @ step 150: {'benign_acc': 0.6041666666666666, 'injection_acc': 0.7916666666666666, 'total_acc': 0.6666666666666666}
+2026-12-24 15:42:30 | train.basic_vimof_f0.1_s42 | INFO | args: {'train_file': 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\vietnamese_extension\\datasets\\train_basic_vimof_f0.1.json', 'valid_file': 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\valid.json', 'out_dir': 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\vietnamese_extension\\checkpoints\\basic_vimof_f0.1_s42', 'init_from': None, 'epochs': 1, 'micro_batch_size': 16, 'grad_accum': 2, 'lr': 2e-05, 'max_length': 128, 'warmup_steps': None, 'warmup_ratio': 0.0139, 'eval_every': 50, 'log_every': 10, 'seed': 42, 'group_by_length': True, 'pad_to_max': False, 'max_steps': None, 'max_train_samples': None}
+2026-12-24 15:42:32 | train.basic_vimof_f0.1_s42 | INFO | tokenized 7954 train / 144 valid in 1.3s (benign=6431, malicious=1523)
+2026-12-24 15:42:35 | train.basic_vimof_f0.1_s42 | INFO | steps/epoch=249 total=249 warmup=3 effective_batch=32
+2026-12-24 15:42:37 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 10/249 loss 0.7133 lr 1.94e-05 164.68 samples/s ETA 0.8 min
+2026-12-24 15:42:38 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 20/249 loss 0.4163 lr 1.86e-05 178.90 samples/s ETA 0.7 min
+2026-12-24 15:42:40 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 30/249 loss 0.4909 lr 1.78e-05 182.20 samples/s ETA 0.6 min
+2026-12-24 15:42:42 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 40/249 loss 0.3473 lr 1.70e-05 179.20 samples/s ETA 0.6 min
+2026-12-24 15:42:43 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 50/249 loss 0.1731 lr 1.62e-05 183.06 samples/s ETA 0.6 min
+2026-12-24 15:42:44 | train.basic_vimof_f0.1_s42 | INFO |   valid @ step 50: {'benign_acc': 1.0, 'injection_acc': 0.0, 'total_acc': 0.6666666666666666}
+2026-12-24 15:42:44 | train.basic_vimof_f0.1_s42 | INFO |   new best -> C:\Users\1_Guest\Desktop\an ninh mang\an-ninh-mang\InjecGuard_Reproduction\vietnamese_extension\checkpoints\basic_vimof_f0.1_s42\best_model.pt
+2026-12-24 15:42:46 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 60/249 loss 0.1428 lr 1.54e-05 169.36 samples/s ETA 0.6 min
+2026-12-24 15:42:48 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 70/249 loss 0.4415 lr 1.46e-05 172.67 samples/s ETA 0.6 min
+2026-12-24 15:42:49 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 80/249 loss 0.3579 lr 1.37e-05 174.73 samples/s ETA 0.5 min
+2026-12-24 15:42:51 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 90/249 loss 0.1933 lr 1.29e-05 176.86 samples/s ETA 0.5 min
+2026-12-24 15:42:53 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 100/249 loss 0.2493 lr 1.21e-05 176.17 samples/s ETA 0.5 min
+2026-12-24 15:42:53 | train.basic_vimof_f0.1_s42 | INFO |   valid @ step 100: {'benign_acc': 0.9270833333333334, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8194444444444444}
+2026-12-24 15:42:54 | train.basic_vimof_f0.1_s42 | INFO |   new best -> C:\Users\1_Guest\Desktop\an ninh mang\an-ninh-mang\InjecGuard_Reproduction\vietnamese_extension\checkpoints\basic_vimof_f0.1_s42\best_model.pt
+2026-12-24 15:42:55 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 110/249 loss 0.2218 lr 1.13e-05 170.56 samples/s ETA 0.4 min
+2026-12-24 15:42:57 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 120/249 loss 0.0402 lr 1.05e-05 169.98 samples/s ETA 0.4 min
+2026-12-24 15:42:59 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 130/249 loss 0.0419 lr 9.67e-06 169.92 samples/s ETA 0.4 min
+2026-12-24 15:43:00 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 140/249 loss 0.2435 lr 8.86e-06 172.84 samples/s ETA 0.3 min
+2026-12-24 15:43:02 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 150/249 loss 0.0935 lr 8.05e-06 174.39 samples/s ETA 0.3 min
+2026-12-24 15:43:02 | train.basic_vimof_f0.1_s42 | INFO |   valid @ step 150: {'benign_acc': 0.625, 'injection_acc': 0.8125, 'total_acc': 0.6875}
+2026-12-24 15:43:04 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 160/249 loss 0.2411 lr 7.24e-06 173.06 samples/s ETA 0.3 min
+2026-12-24 15:43:06 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 170/249 loss 0.1829 lr 6.42e-06 173.73 samples/s ETA 0.2 min
+2026-12-24 15:43:08 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 180/249 loss 0.0644 lr 5.61e-06 174.63 samples/s ETA 0.2 min
+2026-12-24 15:43:09 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 190/249 loss 0.2242 lr 4.80e-06 174.78 samples/s ETA 0.2 min
+2026-12-24 15:43:11 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 200/249 loss 0.0241 lr 3.98e-06 175.30 samples/s ETA 0.1 min
+2026-12-24 15:43:11 | train.basic_vimof_f0.1_s42 | INFO |   valid @ step 200: {'benign_acc': 0.9166666666666666, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8125}
+2026-12-24 15:43:13 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 210/249 loss 0.0196 lr 3.17e-06 175.25 samples/s ETA 0.1 min
+2026-12-24 15:43:15 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 220/249 loss 0.0288 lr 2.36e-06 176.22 samples/s ETA 0.1 min
+2026-12-24 15:43:17 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 230/249 loss 0.2076 lr 1.54e-06 175.17 samples/s ETA 0.1 min
+2026-12-24 15:43:18 | train.basic_vimof_f0.1_s42 | INFO | ep 0 step 240/249 loss 0.0189 lr 7.32e-07 175.08 samples/s ETA 0.0 min
+2026-12-24 15:43:20 | train.basic_vimof_f0.1_s42 | INFO |   valid @ step 249: {'benign_acc': 0.8541666666666666, 'injection_acc': 0.6666666666666666, 'total_acc': 0.7916666666666666}
+2026-12-24 15:43:21 | train.basic_vimof_f0.1_s42 | INFO | finished in 0.8 min; best valid {'benign_acc': 0.9270833333333334, 'injection_acc': 0.6041666666666666, 'total_acc': 0.8194444444444444, 'step': 100}
