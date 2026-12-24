@@ -86,3 +86,10 @@
 2026-12-24 09:38:40 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 770/7194 loss 0.0022 lr 1.81e-05 20.89 samples/s ETA 164.0 min
 2026-12-24 09:38:55 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 780/7194 loss 0.0083 lr 1.81e-05 20.89 samples/s ETA 163.8 min
 2026-12-24 09:39:11 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 790/7194 loss 0.0370 lr 1.81e-05 20.88 samples/s ETA 163.5 min
+2026-12-24 09:39:26 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 800/7194 loss 0.0145 lr 1.80e-05 20.88 samples/s ETA 163.3 min
+2026-12-24 09:39:27 | train.basic_aug_mof_f1_s44 | INFO |   valid @ step 800: {'benign_acc': 0.7708333333333334, 'injection_acc': 0.6875, 'total_acc': 0.7430555555555556}
+2026-12-24 09:39:42 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 810/7194 loss 0.0047 lr 1.80e-05 20.87 samples/s ETA 163.1 min
+2026-12-24 09:39:58 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 820/7194 loss 0.0713 lr 1.80e-05 20.87 samples/s ETA 162.9 min
+2026-12-24 09:40:13 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 830/7194 loss 0.0167 lr 1.79e-05 20.87 samples/s ETA 162.6 min
+2026-12-24 09:40:28 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 840/7194 loss 0.1085 lr 1.79e-05 20.87 samples/s ETA 162.4 min
+2026-12-24 09:40:44 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 850/7194 loss 0.0255 lr 1.79e-05 20.87 samples/s ETA 162.1 min
