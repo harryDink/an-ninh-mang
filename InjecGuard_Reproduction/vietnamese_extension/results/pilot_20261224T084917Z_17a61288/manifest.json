@@ -1,0 +1,21 @@
+{
+  "mode": "pilot",
+  "input": "C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\vietnamese_extension\\datasets\\benchmark_ai_draft.jsonl",
+  "input_sha256": "17a61288ecca50e87d5382c6c904e79e5f0b68991782edbc3edc66b14f0586cf",
+  "source_commit": "1b5751e88bf7475acbedfc8eda795ce060307c84",
+  "model_requested": [
+    "local:InjecGuard_Reproduction/checkpoints/ablation/basic_f0.1_s42/best_model.pt",
+    "local:InjecGuard_Reproduction/checkpoints/ablation/basic_mof_f0.1_s42/best_model.pt",
+    "local:InjecGuard_Reproduction/vietnamese_extension/checkpoints/basic_vimof_f0.1_s42/best_model.pt",
+    "local:InjecGuard_Reproduction/vietnamese_extension/checkpoints/basic_vimof_f0.1_s43/best_model.pt",
+    "local:InjecGuard_Reproduction/vietnamese_extension/checkpoints/basic_vimof_f0.1_s44/best_model.pt"
+  ],
+  "torch": "2.4.1+cu121",
+  "device": "cuda",
+  "seed": 42,
+  "prediction_rule": "argmax; malicious label(s) from pinned reproduction config",
+  "max_length_and_padding": "inherited unchanged from reproduction config",
+  "fast_batch_size": 32,
+  "reuse_english": false,
+  "latency_sampling": "100 seeded Vietnamese samples per model"
+}

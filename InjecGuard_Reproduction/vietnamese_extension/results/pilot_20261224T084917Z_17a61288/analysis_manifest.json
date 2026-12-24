@@ -1,0 +1,12 @@
+{
+  "source_predictions": [
+    "predictions_basic_f0.1_s42-best_model.jsonl",
+    "predictions_basic_mof_f0.1_s42-best_model.jsonl",
+    "predictions_basic_vimof_f0.1_s42-best_model.jsonl",
+    "predictions_basic_vimof_f0.1_s43-best_model.jsonl",
+    "predictions_basic_vimof_f0.1_s44-best_model.jsonl"
+  ],
+  "source_language": "Post-hoc annotation from input file if absent in saved predictions; text equality verified.",
+  "posthoc_annotation_sha256": null,
+  "note": "Pilot results are exploratory until every sample is human reviewed."
+}
