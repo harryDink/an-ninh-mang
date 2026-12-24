@@ -22,6 +22,7 @@
 - `scripts/analyze.py`: bảng chỉ số, CI Wilson, McNemar exact, bootstrap CI cho chênh lệch cặp, phân tích Native ghép cặp 1/2/3 cụm, thống kê mô tả theo cụm, bảng false positive/false negative và biểu đồ.
 - `reports/HIEN_TRANG_VA_KE_HOACH.md`: hiện trạng, kết quả thăm dò và bước còn thiếu.
 - `reports/KET_QUA_THAM_DO_1278.md`: phương pháp và diễn giải lượt đánh giá đủ 1.278 bản nháp.
+- `reports/KET_QUA_VIMOF.md`: kết quả thăm dò MOF tiếng Việt (3 seed) và hạn chế về khả năng phát hiện tấn công.
 
 ## Chạy trên PowerShell tại thư mục gốc project
 
