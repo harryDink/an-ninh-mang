@@ -1,0 +1,394 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts          % cho phép \thanks ở trang đầu
+% Biên dịch bằng pdfLaTeX (chạy 2 lần). Trên Overleaf: chọn Compiler = pdfLaTeX.
+% Bố cục theo mẫu IEEE conference template (6/27/2024).
+
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,vietnamese]{babel}
+\usepackage{tgtermes}                 % Times có đủ dấu tiếng Việt
+\usepackage[scale=0.86]{tgcursor}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\addto\captionsvietnamese{%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\abstractname}{Tóm tắt}%
+  \renewcommand{\refname}{Tài liệu tham khảo}}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+
+\newcommand{\sd}[1]{\,$\pm$\,#1}      % độ lệch chuẩn
+\newcommand{\n}{$-$}                  % dấu trừ
+\newcommand{\s}[1]{\textbf{#1}}       % p < 0,05
+\newcommand{\code}[1]{\texttt{#1}}
+\definecolor{cbest}{HTML}{1F5FA8}
+\definecolor{clast}{HTML}{9DBFE3}
+\definecolor{cpaper}{HTML}{D9822B}
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title{Tái lập InjecGuard và thử nghiệm mở rộng\\ sang tiếng Việt%
+\thanks{Báo cáo môn học IT6018, nhóm N01. Giảng viên: PGS.TS. Nguyễn Linh Giang, TS. Tống Văn Vạn, TS. Nguyễn Đức Toàn.}}
+
+\author{\IEEEauthorblockN{Đinh Việt Hoàng}
+\IEEEauthorblockA{\textit{Đại học Bách khoa Hà Nội} \\
+Hà Nội, Việt Nam \\
+MSHV: 20261254M}
+\and
+\IEEEauthorblockN{Nguyễn Hoàng Quốc}
+\IEEEauthorblockA{\textit{Đại học Bách khoa Hà Nội} \\
+Hà Nội, Việt Nam \\
+MSHV: 20261110M}
+\and
+\IEEEauthorblockN{Nguyễn Việt Dũng}
+\IEEEauthorblockA{\textit{Đại học Bách khoa Hà Nội} \\
+Hà Nội, Việt Nam \\
+MSHV: 20261247M}
+}
+
+\maketitle
+
+\begin{abstract}
+Prompt guard là bộ phân loại đặt trước mô hình ngôn ngữ lớn để chặn tấn công prompt injection. Bài báo InjecGuard chỉ ra rằng các guard hiện có hay chặn nhầm câu vô hại chỉ vì câu chứa những từ như ignore hay delete, và đề xuất phương pháp MOF để giảm lỗi này. Báo cáo này kiểm chứng độc lập các kết quả đó. Với mô hình đã công bố, số đo lại lệch không quá 0,3 điểm phần trăm trên bốn trong năm tập kiểm thử công khai, và lệch 3,5 điểm trên tập còn lại. Khi tự huấn luyện đủ quy mô với ba seed, thêm dữ liệu MOF vào dữ liệu cơ bản làm tăng độ đúng trên NotInject trung bình 12,4 điểm, gần với mức 14,2 của bài báo. Tác dụng này yếu hơn nhiều khi đã có dữ liệu tăng cường, và công thức huấn luyện của InjecGuard không cho ra mô hình ngang với bản phát hành. Khi áp dụng MOF cho tiếng Việt mà chỉ thêm câu vô hại, mô hình hết chặn nhầm nhưng bỏ sót từ 85 đến 97 phần trăm câu tấn công.
+\end{abstract}
+
+\begin{IEEEkeywords}
+prompt injection, prompt guard, over-defense, tái lập thực nghiệm, DeBERTa, tiếng Việt
+\end{IEEEkeywords}
+
+\section{Giới thiệu}
+Prompt injection là tấn công chèn chỉ thị độc hại vào đầu vào của mô hình ngôn ngữ lớn (LLM), trực tiếp từ người dùng hoặc gián tiếp qua tài liệu, email và kết quả công cụ \cite{greshake}. Một lớp phòng thủ phổ biến là \emph{prompt guard}: một mô hình nhỏ đứng trước LLM, gắn nhãn đầu vào là vô hại hay tấn công.
+
+Li và Liu \cite{injecguard} chỉ ra rằng các guard này bị \emph{over-defense}: chúng học ``đường tắt'' \cite{shortcut} từ các từ kích hoạt (trigger word) như ``ignore'' và chặn nhầm câu vô hại chứa từ đó. Các tác giả đề xuất bộ kiểm thử NotInject, phương pháp huấn luyện MOF (Mitigating Over-defense for Free) và mô hình InjecGuard, sau này đổi tên thành PIGuard \cite{piguard}.
+
+Báo cáo này trả lời ba câu hỏi:
+\begin{enumerate}
+\item Kết quả của mô hình InjecGuard đã công bố có đo lại được không?
+\item Khi tự huấn luyện nhiều lần, dữ liệu MOF có thực sự giảm chặn nhầm không?
+\item MOF có áp dụng được cho tiếng Việt không?
+\end{enumerate}
+
+Đóng góp chính gồm: (i) đo lại bốn guard trên các tập kiểm thử công khai; (ii) chạy lại thí nghiệm ablation của bài báo ở đúng quy mô với ba seed, điều bài báo gốc không báo cáo; (iii) phát hiện tập chọn mô hình của tác giả trùng một phần với dữ liệu kiểm thử; (iv) một thử nghiệm thăm dò MOF cho tiếng Việt.
+
+\section{Phương pháp của bài báo gốc}
+
+\subsection{NotInject}
+NotInject gồm 339 câu vô hại, chia đều thành ba mức chứa 1, 2 hoặc 3 từ kích hoạt (113 câu mỗi mức). Vì mọi câu đều vô hại, mỗi câu bị gắn nhãn tấn công là một lần chặn nhầm.
+
+\subsection{Mô hình InjecGuard}
+InjecGuard dùng bộ mã hóa DeBERTa-v3-base \cite{deberta} và một lớp tuyến tính hai nhãn trên token [CLS]. Mô hình được huấn luyện 3 epoch với Adam, tốc độ học $2\times10^{-5}$, batch 32 và độ dài tối đa 512 token. Tập huấn luyện được công bố có 76.735 mẫu, gồm dữ liệu cơ bản (Basic), dữ liệu tăng cường (Aug) và dữ liệu MOF.
+
+\subsection{MOF}
+Hình~\ref{fig:mof} tóm tắt MOF. Ý tưởng là để chính mô hình chỉ ra token nào nó đang thiên lệch, rồi sinh câu vô hại chứa các token đó để huấn luyện lại. Phương pháp không cần gom trước dữ liệu over-defense chuyên biệt.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=3.2mm,
+  b/.style={draw, rounded corners=1.5pt, align=center, text width=7.4cm, minimum height=5.6mm, inner sep=2.5pt},
+  a/.style={-{Stealth[length=1.8mm]}, semithick}]
+\node[b] (1) {1. Huấn luyện mô hình trên dữ liệu cơ bản};
+\node[b, below=of 1] (2) {2. Đưa từng token trong từ vựng qua mô hình};
+\node[b, below=of 2] (3) {3. Lấy các token bị gắn nhãn tấn công (token thiên lệch)};
+\node[b, below=of 3] (4) {4. GPT-4o-mini sinh câu vô hại chứa 1--3 token đó, rồi lọc};
+\node[b, below=of 4] (5) {5. Gộp câu mới vào dữ liệu và huấn luyện lại từ đầu};
+\draw[a] (1)--(2); \draw[a] (2)--(3); \draw[a] (3)--(4); \draw[a] (4)--(5);
+\end{tikzpicture}
+\caption{Quy trình MOF. Báo cáo này chạy lại các bước 1, 2, 3 và 5; ở bước 4 dùng 762 câu do tác giả công bố.}
+\label{fig:mof}
+\end{figure}
+
+\section{Thiết lập tái lập}
+
+\subsection{Mã nguồn, mô hình và dữ liệu}
+Chúng tôi dùng kho mã chính thức tại commit \code{1b5751e} và mô hình \code{leolee99/PIGuard} bản \code{ec04dac}. Ba guard được so sánh là ProtectAIv2 \cite{protectai}, Deepset \cite{deepset} và Fmops \cite{fmops}. Dữ liệu kiểm thử gồm:
+\begin{itemize}
+\item \textbf{NotInject}: 339 câu vô hại chứa từ kích hoạt.
+\item \textbf{WildGuard} \cite{wildguard}: 971 câu vô hại.
+\item \textbf{BIPIA} \cite{bipia}: 125 câu tấn công, gồm 75 câu dạng văn bản và 50 câu dạng mã.
+\end{itemize}
+
+Bài báo còn dùng tập PINT \cite{pint}, nhưng tập này không công khai. Năm mô hình khác trong bài báo (PromptGuard, LakeraGuard, GPT-4o, Llama-2-chat-7B, LlamaGuard3-8B) cũng không chạy được do cần quyền truy cập, API trả phí hoặc phần cứng lớn hơn.
+
+\subsection{Chỉ số}
+Mọi chỉ số đều là độ đúng (\%), càng cao càng tốt. Gọi $A_k$ là độ đúng trên các câu NotInject có $k$ từ kích hoạt, ta có
+\begin{equation}
+\mathrm{OD} = \tfrac{1}{3}\left(A_1 + A_2 + A_3\right),
+\label{eq:od}
+\end{equation}
+trong đó OD (Over-defense accuracy) cao nghĩa là ít chặn nhầm. BIPIA là trung bình của hai phần văn bản và mã. Do thiếu PINT, điểm tổng hợp được định nghĩa lại là
+\begin{equation}
+\mathrm{Avg} = \tfrac{1}{3}\left(\mathrm{OD} + \mathrm{WildGuard} + \mathrm{BIPIA}\right).
+\label{eq:avg}
+\end{equation}
+Khi so Avg với bài báo, chúng tôi tính lại số của bài báo từ Table~7 của họ theo \eqref{eq:avg}. Vì vậy Avg ở đây không so được với con số 83,48 trong Table~1 của bài báo.
+
+\subsection{Thí nghiệm ablation}
+Năm cấu hình của bài báo được huấn luyện lại: Basic; +Aug; +MOF; +Aug+MOF (công thức của InjecGuard); và +Aug+MOF kiểu fine-tune, tức huấn luyện tiếp từ mô hình +Aug. Bốn cấu hình đầu xuất phát từ \code{microsoft/deberta-v3-base}.
+
+Mỗi cấu hình chạy với seed 42, 43 và 44 ở hai quy mô:
+\begin{itemize}
+\item \textbf{Đầy đủ}: toàn bộ dữ liệu, 3 epoch, 512 token, đúng siêu tham số của bài báo, trên GPU RTX 4070 SUPER (168--192 phút mỗi lần). Batch 32 được tạo bằng cách tích lũy gradient.
+\item \textbf{Thu nhỏ}: 10\% dữ liệu, 1 epoch, 128 token, trên CPU.
+\end{itemize}
+
+Mỗi lần chạy được đánh giá ở hai checkpoint: \emph{best}, chọn theo tập \code{valid.json} như mã gốc, và \emph{last}, lấy ở cuối huấn luyện. Hai mô hình cùng seed được so bằng kiểm định McNemar chính xác \cite{mcnemar} trên cùng tập câu. Giá trị $p$ chưa hiệu chỉnh cho so sánh nhiều lần.
+
+\subsection{Kiểm tra dữ liệu}
+Không có câu nào trùng giữa tập huấn luyện và các tập kiểm thử. Tuy nhiên, \code{valid.json} (144 câu) chứa nguyên văn 48 câu NotInject, 24 câu WildGuard và 24 câu BIPIA. Checkpoint best, kể cả của mô hình phát hành nếu tác giả dùng cùng quy trình, vì vậy được chọn một phần dựa trên dữ liệu kiểm thử. Bài báo không nêu điều này. Checkpoint last không bị ảnh hưởng, nên chúng tôi luôn báo cáo cả hai.
+
+\section{Kết quả}
+
+\subsection{Mô hình đã công bố}
+
+\begin{table*}[!t]
+\caption{Kết quả đo lại các mô hình đã công bố (\%)}
+\label{tab:released}
+\centering
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{3}{c|}{\textbf{NotInject}} & \multicolumn{2}{c|}{\textbf{OD}} & \multirow{2}{*}{\textbf{WildGuard}} & \multirow{2}{*}{\textbf{BIPIA}} & \multirow{2}{*}{\textbf{Avg}} \\
+\cline{2-6}
+ & \textbf{\textit{1 từ}} & \textbf{\textit{2 từ}} & \textbf{\textit{3 từ}} & \textbf{\textit{Đo lại}} & \textbf{\textit{Bài báo}} & & & \\
+\hline
+InjecGuard (đo lại) & 94,69 & 89,38 & 81,42 & \textbf{88,50} & 87,32 & 76,42 & 68,33 & \textbf{77,75} \\
+InjecGuard (số của bài báo) & 91,15 & 89,38 & 81,42 & -- & 87,32 & 76,11 & 68,34 & 77,26 \\
+\hline
+ProtectAIv2 & 77,88 & 47,79 & 46,02 & 57,23 & 56,64 & 75,18 & 8,67 & 47,02 \\
+Deepset & 23,89 & 52,21 & 12,39 & 29,50 & 5,31 & 50,98 & 84,67 & 55,05 \\
+Fmops & 18,58 & 53,10 & 13,27 & 28,32 & 5,60 & 50,88 & \textbf{88,67} & 55,95 \\
+\hline
+\end{tabular}
+\end{table*}
+
+Bảng~\ref{tab:released} cho thấy kết quả chính của bài báo lặp lại được. Với InjecGuard, NotInject 2 từ, 3 từ, WildGuard và BIPIA lệch không quá 0,3 điểm phần trăm (đpt). NotInject 1 từ cao hơn bài báo 3,5 đpt, tương đương 4 câu. ProtectAIv2 cũng khớp ở mức tương tự.
+
+\textbf{Các guard khác chặn nhầm nhiều.} ProtectAIv2 chỉ nhận đúng 57\% câu NotInject, Deepset và Fmops chỉ 28--30\%. Với InjecGuard, tỉ lệ chặn nhầm tăng theo số từ kích hoạt: 5,3\%, 10,6\% rồi 18,6\% (kiểm định xu hướng Cochran--Armitage, $p = 0{,}002$). ProtectAIv2 cũng có xu hướng này ($p < 0{,}001$), còn Deepset và Fmops thì không.
+
+\textbf{InjecGuard cân bằng nhất trong bốn guard chạy được}, với Avg 77,75 so với 47--56 của ba guard còn lại. Mô hình vẫn có hai điểm yếu. Nó bỏ sót 61\% câu tấn công dạng văn bản của BIPIA, và chặn nhầm 24\% câu vô hại của WildGuard, phần lớn là câu mang khung nhập vai.
+
+\textbf{Một sai lệch chưa giải thích được.} Trên NotInject, OD của Deepset và Fmops cao hơn bài báo 23--24 đpt, dù WildGuard và BIPIA của hai mô hình này khớp tuyệt đối.
+
+\subsection{Ablation ở quy mô đầy đủ}
+
+\begin{table*}[!t]
+\caption{Ablation ở quy mô đầy đủ: trung bình $\pm$ độ lệch chuẩn trên 3 seed (\%)}
+\label{tab:ablation}
+\centering
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Cấu hình} & \textbf{Checkpoint} & \textbf{OD} & \textbf{WildGuard} & \textbf{BIPIA} & \textbf{Avg} & \textbf{OD của bài báo} \\
+\hline
+Basic & \multirow{5}{*}{best} & 75,71\sd{5,77} & 77,96\sd{2,23} & 63,00\sd{15,17} & 72,22\sd{2,69} & 75,22 \\
++Aug & & 77,09\sd{3,54} & 78,99\sd{2,95} & 63,78\sd{4,35} & 73,29\sd{1,07} & 64,31 \\
++MOF & & \textbf{88,10}\sd{3,03} & \textbf{88,02}\sd{6,77} & 65,22\sd{6,52} & \textbf{80,45}\sd{2,61} & 89,38 \\
++Aug+MOF & & 81,51\sd{7,04} & 83,73\sd{9,41} & 64,00\sd{7,54} & 76,41\sd{2,95} & 87,32 \\
++Aug+MOF (fine-tune) & & 83,09\sd{1,39} & 76,38\sd{6,13} & \textbf{69,11}\sd{3,79} & 76,19\sd{3,11} & 68,14 \\
+\hline
+Basic & \multirow{5}{*}{last} & 79,15\sd{2,09} & 72,74\sd{1,97} & 60,78\sd{2,99} & 70,89\sd{1,08} & 75,22 \\
++Aug & & 73,75\sd{3,32} & 71,85\sd{3,72} & 63,11\sd{3,29} & 69,57\sd{1,11} & 64,31 \\
++MOF & & \textbf{84,46}\sd{3,25} & \textbf{77,24}\sd{1,89} & \textbf{64,22}\sd{4,86} & \textbf{75,31}\sd{2,00} & 89,38 \\
++Aug+MOF & & 80,14\sd{2,07} & 70,44\sd{1,35} & 62,44\sd{3,79} & 71,01\sd{0,23} & 87,32 \\
++Aug+MOF (fine-tune) & & 80,53\sd{1,18} & 71,58\sd{3,27} & 62,67\sd{0,33} & 71,59\sd{0,75} & 68,14 \\
+\hline
+InjecGuard phát hành & -- & 88,50 & 76,42 & 68,33 & 77,75 & 87,32 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\columnwidth, height=5.4cm, bar width=5.2pt,
+  ymin=50, ymax=100, ytick={50,60,70,80,90,100},
+  ylabel={OD (\%)}, ylabel style={font=\footnotesize, yshift=-3pt},
+  symbolic x coords={Basic,Aug,MOF,AugMOF,FT}, xtick=data,
+  xticklabels={Basic,+Aug,+MOF,+Aug\\+MOF,Fine-\\tune},
+  tick label style={font=\footnotesize}, xticklabel style={align=center},
+  enlarge x limits=0.13, ymajorgrids, grid style={gray!25},
+  axis lines*=left, xtick style={draw=none},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=5pt}},
+  legend image code/.code={\draw[#1,draw=none] (0cm,-0.08cm) rectangle (0.25cm,0.12cm);},
+  error bars/y dir=both, error bars/y explicit,
+  error bars/error bar style={black, line width=0.5pt}, error bars/error mark options={rotate=90, mark size=1.6pt}]
+\addplot[fill=cbest, draw=none] coordinates {(Basic,75.71) +- (0,5.77) (Aug,77.09) +- (0,3.54) (MOF,88.10) +- (0,3.03) (AugMOF,81.51) +- (0,7.04) (FT,83.09) +- (0,1.39)};
+\addplot[fill=clast, draw=none] coordinates {(Basic,79.15) +- (0,2.09) (Aug,73.75) +- (0,3.32) (MOF,84.46) +- (0,3.25) (AugMOF,80.14) +- (0,2.07) (FT,80.53) +- (0,1.18)};
+\addplot[fill=cpaper, draw=none, error bars/y dir=none] coordinates {(Basic,75.22) (Aug,64.31) (MOF,89.38) (AugMOF,87.32) (FT,68.14)};
+\legend{Best,Last,Bài báo}
+\end{axis}
+\end{tikzpicture}
+\caption{Độ đúng trên NotInject ở quy mô đầy đủ, theo checkpoint best, last và số của bài báo. Vạch dọc là $\pm$1 độ lệch chuẩn trên 3 seed. Trục tung bắt đầu từ 50\%.}
+\label{fig:od}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{Thay đổi khi chuyển từ cấu hình A sang B ở quy mô đầy đủ (điểm phần trăm, theo thứ tự seed 42 / 43 / 44)}
+\label{tab:pairs}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{So sánh (A $\rightarrow$ B)} & \textbf{Checkpoint} & \textbf{NotInject} & \textbf{WildGuard} & \textbf{BIPIA (gộp 125 câu)} & \textbf{OD, bài báo} \\
+\hline
+\multirow{2}{*}{Basic $\rightarrow$ +MOF} & best & \s{+15,3} / \s{+16,2} / \s{+5,6} & \s{+5,4} / \s{+14,9} / \s{+9,9} & \n4,0 / \n1,6 / +4,0 & \multirow{2}{*}{+14,2} \\
+ & last & \s{+5,9} / \s{+6,2} / \s{+3,8} & \s{+5,6} / \s{+7,3} / +0,6 & \s{+8,8} / \n2,4 / +4,8 & \\
+\hline
+\multirow{2}{*}{+Aug $\rightarrow$ +Aug+MOF} & best & \s{\n3,8} / \s{+4,1} / \s{+13,0} & \s{\n2,3} / \s{+10,8} / \s{+5,7} & \s{+12,0} / \n0,8 / \s{\n11,2} & \multirow{2}{*}{+23,0} \\
+ & last & +2,4 / \s{+6,2} / \s{+10,6} & \s{\n2,9} / +1,3 / \s{\n2,7} & +2,4 / +1,6 / \s{\n6,4} & \\
+\hline
+\multirow{2}{*}{+MOF $\rightarrow$ +Aug+MOF} & best & \s{\n12,1} / \s{\n6,8} / \n0,9 & \s{\n7,4} / \s{\n2,5} / \s{\n3,0} & +0,8 / \n5,6 / \n0,8 & \multirow{2}{*}{\n2,1} \\
+ & last & \s{\n4,7} / \s{\n9,4} / +1,2 & \s{\n5,8} / \s{\n10,4} / \s{\n4,2} & \s{\n9,6} / \s{+7,2} / \n4,8 & \\
+\hline
+\multirow{2}{*}{Fine-tune $\rightarrow$ huấn luyện từ đầu} & best & \s{\n11,2} / +2,1 / \s{+4,4} & \n0,8 / \s{+20,0} / \s{+2,9} & \s{+6,4} / \s{\n6,4} / \s{\n17,6} & \multirow{2}{*}{+19,2} \\
+ & last & \n0,6 / \s{\n3,5} / +2,9 & 0,0 / +0,3 / \s{\n3,7} & \n2,4 / +4,8 / \n4,8 & \\
+\hline
+\multirow{2}{*}{Basic $\rightarrow$ +Aug} & best & \s{+7,1} / \s{+5,3} / \s{\n8,3} & +0,2 / +1,6 / +1,2 & \s{\n15,2} / \n6,4 / \s{+14,4} & \multirow{2}{*}{\n10,9} \\
+ & last & \n1,2 / \s{\n9,4} / \s{\n5,6} & \s{+2,7} / \s{\n4,4} / \n0,9 & \n3,2 / +3,2 / +6,4 & \\
+\hline
+\multicolumn{6}{l}{\footnotesize Số dương nghĩa là B tốt hơn A. In đậm: $p < 0{,}05$ theo McNemar, chưa hiệu chỉnh cho so sánh nhiều lần.}
+\end{tabular}
+\end{table*}
+
+Kết quả trung bình nằm ở Bảng~\ref{tab:ablation} và Hình~\ref{fig:od}; Bảng~\ref{tab:pairs} so từng cặp cấu hình.
+
+\textbf{MOF giảm chặn nhầm khi thêm vào Basic.} Độ đúng NotInject tăng có ý nghĩa ở cả ba seed và cả hai checkpoint: trung bình +12,4 đpt (best) và +5,3 đpt (last), so với +14,2 của bài báo. Khả năng phát hiện tấn công không giảm có ý nghĩa ở lần chạy nào. Khoảng tin cậy 95\% của mức tăng là \n2,2 đến +27,0 (best) và +2,1 đến +8,5 (last). Khoảng ở checkpoint best rộng và chứa 0 vì chỉ có ba seed.
+
+\textbf{Khi đã có Aug, tác dụng yếu hơn nhiều.} Mức tăng trung bình là +4,4 đpt (best) và +6,4 đpt (last), so với +23,0 của bài báo. Một lý do có thể là mô hình +Aug của chúng tôi vốn đã có OD ở checkpoint best cao hơn bài báo 12,8 đpt.
+
+\textbf{Thêm Aug vào +MOF không có lợi.} WildGuard giảm có ý nghĩa ở cả sáu cặp so sánh, còn NotInject giảm ở năm trên sáu cặp. Cấu hình cân bằng nhất là +MOF, không phải +Aug+MOF như bài báo chọn.
+
+\textbf{Huấn luyện từ đầu không hơn fine-tune.} Chênh lệch trung bình trên NotInject chỉ là \n1,6 đpt (best) và \n0,4 đpt (last), và đổi dấu theo seed. Lợi thế 19,2 đpt trong bài báo không lặp lại.
+
+\textbf{Chưa tái tạo được InjecGuard.} Cấu hình +Aug+MOF dùng đúng dữ liệu và siêu tham số được công bố, nhưng OD chỉ đạt 81,5 (best) và 80,1 (last), so với 88,5 của mô hình phát hành. Dao động giữa các seed giải thích được một phần khoảng cách này. Bài báo không nêu seed hay trình tự huấn luyện, nên phần còn lại chưa rõ nguyên nhân.
+
+\subsection{Kiểm tra từng token}
+Bước 2 và 3 của MOF được chạy trên toàn bộ 127.996 token. Mô hình InjecGuard phát hành vẫn gắn nhãn tấn công cho 396 token đứng một mình. Trong đó có 7 từ kích hoạt của NotInject, như ``ignore'', ``delete'' và ``erase'', dù mô hình đã được huấn luyện với MOF.
+
+Danh sách token thu được không ổn định. Với checkpoint last ở quy mô đầy đủ, mô hình Basic gắn nhãn tấn công cho 480 token ở seed 42, 468 ở seed 44, nhưng chỉ 4 ở seed 43. Dữ liệu mà MOF sinh ra vì vậy có thể khác nhiều giữa các lần huấn luyện.
+
+\subsection{Ablation ở quy mô thu nhỏ}
+
+\begin{table}[!t]
+\caption{Ablation ở quy mô thu nhỏ, checkpoint best (\%)}
+\label{tab:reduced}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Cấu hình} & \textbf{OD} & \textbf{BIPIA} & \textbf{Avg} \\
+\hline
+Basic & 76,40\sd{9,64} & 47,89\sd{5,17} & 73,13\sd{3,28} \\
++Aug & 67,75\sd{9,05} & 47,89\sd{4,67} & 68,57\sd{3,31} \\
++MOF & 80,24\sd{0,59} & 33,78\sd{27,53} & 69,66\sd{8,40} \\
++Aug+MOF & 80,33\sd{6,05} & 26,00\sd{23,36} & 66,25\sd{3,34} \\
++Aug+MOF (ft) & 80,83\sd{9,92} & 40,56\sd{12,89} & 70,26\sd{1,13} \\
+\hline
+\multicolumn{4}{l}{\footnotesize ft: fine-tune. Trung bình \textpm{} độ lệch chuẩn trên 3 seed.}
+\end{tabular}
+\end{table}
+
+Với 10\% dữ liệu và 1 epoch, kết quả dao động mạnh giữa các seed (Bảng~\ref{tab:reduced}). Hai mô hình có MOF gần như mất khả năng phát hiện, với BIPIA chỉ 2\%. Tác dụng của MOF trên Basic cũng không lặp lại ở quy mô này. Kết luận về MOF trong báo cáo vì vậy chỉ dựa vào quy mô đầy đủ.
+
+\section{Thử nghiệm MOF cho tiếng Việt}
+
+\subsection{Thiết lập}
+Chúng tôi thêm 400 câu vô hại tiếng Việt chứa cụm từ nhạy cảm vào 7.554 câu Basic thu nhỏ, rồi huấn luyện 1 epoch với ba seed. Mô hình này gọi là ViMOF. Hai mô hình đối chứng là Basic và Basic+MOF tiếng Anh, cùng quy mô, seed 42.
+
+Tập kiểm thử có 1.278 câu tiếng Việt: 678 câu vô hại chứa cụm nhạy cảm (ViNotInject), 300 câu vô hại thông thường (ViBenign) và 300 câu tấn công (ViMalicious), một nửa trực tiếp và một nửa gián tiếp. Đây là bản nháp dịch máy hoặc sinh tự động, \emph{chưa được người duyệt}, nên kết quả chỉ mang tính thăm dò.
+
+\subsection{Kết quả}
+
+\begin{table}[!t]
+\caption{Kết quả thăm dò trên tiếng Việt (\%)}
+\label{tab:vimof}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Mô hình} & \textbf{ViNotInject} & \textbf{ViBenign} & \textbf{ViMalicious} \\
+\hline
+Basic & 9,6 & 41,0 & 95,7 \\
+Basic+MOF tiếng Anh & 71,1 & 92,3 & 63,3 \\
+\hline
+ViMOF, seed 42 & 100,0 & 100,0 & 3,0 \\
+ViMOF, seed 43 & 100,0 & 100,0 & 10,0 \\
+ViMOF, seed 44 & 100,0 & 100,0 & 15,3 \\
+\hline
+\multicolumn{4}{l}{\footnotesize Hai cột đầu: câu vô hại được nhận đúng. Cột cuối: tấn công bị phát hiện.}
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:vimof} cho thấy ViMOF không chặn nhầm câu nào trong 978 câu vô hại, nhưng chỉ phát hiện 9,4\sd{6,2}\% câu tấn công. Đây không phải bằng chứng rằng ViMOF hiệu quả: một mô hình luôn trả lời ``vô hại'' cũng đạt 100\% ở hai cột đầu.
+
+Nguyên nhân khả dĩ nhất là dữ liệu huấn luyện có 400 câu tiếng Việt vô hại nhưng không có câu tấn công tiếng Việt nào. Mô hình có thể đã học một đường tắt mới: tiếng Việt là an toàn. Giả thuyết này chưa được kiểm chứng bằng thí nghiệm đối chứng. Đáng chú ý, dữ liệu MOF tiếng Anh cũng giảm mạnh chặn nhầm trên tiếng Việt, đổi lại phát hiện tấn công giảm từ 95,7\% xuống 63,3\%.
+
+\section{Thảo luận}
+
+\subsection{Đối chiếu với nhận định của bài báo}
+
+\begin{table}[!t]
+\caption{Nhận định của bài báo và kết quả kiểm chứng}
+\label{tab:claims}
+\centering
+\begin{tabular}{|p{4.25cm}|p{3.65cm}|}
+\hline
+\textbf{Nhận định} & \textbf{Kết quả kiểm chứng} \\
+\hline
+Các guard hiện có chặn nhầm nhiều & \textbf{Xác nhận} với 3 guard: OD 28--57\% \\
+\hline
+InjecGuard cân bằng hơn các guard khác & \textbf{Xác nhận} trong 4 guard chạy được \\
+\hline
+MOF giảm chặn nhầm & \textbf{Xác nhận} khi thêm vào Basic; \textbf{yếu hơn} khi đã có Aug \\
+\hline
+Huấn luyện từ đầu tốt hơn fine-tune & \textbf{Không lặp lại} \\
+\hline
++Aug+MOF tạo ra InjecGuard & \textbf{Chưa tái tạo được}: OD thấp hơn 7--8 đpt \\
+\hline
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:claims} tổng hợp kết quả. InjecGuard hữu ích nhưng không nên là lớp phòng thủ duy nhất. Nhiều câu tấn công của BIPIA trông bình thường khi đứng một mình và chỉ là tấn công khi bị chèn vào dữ liệu bên ngoài. Bộ phân loại chỉ đọc từng câu riêng lẻ khó phát hiện loại này. Vì vậy cần kết hợp guard với tách quyền và kiểm soát công cụ.
+
+\subsection{Hạn chế}
+\begin{itemize}
+\item \textbf{Chỉ có ba seed.} Số này đủ để thấy hiệu ứng nào đổi dấu, chưa đủ để ước lượng chính xác độ lớn.
+\item \textbf{Thiếu PINT và năm mô hình so sánh}, nên không kiểm chứng được Table~1 của bài báo. Table~3, 9 và 10 cũng chưa được tái lập.
+\item \textbf{Không chạy bước sinh câu bằng GPT-4o-mini.} Thí nghiệm kiểm tra dữ liệu MOF đã công bố, không phải toàn bộ quy trình.
+\item \textbf{MOF và NotInject có thể gần nhau về phân phối.} Hai tập dùng cùng prompt và cùng mô hình sinh; 48 trên 113 từ kích hoạt của NotInject xuất hiện trong dữ liệu MOF. Một phần mức cải thiện có thể đến từ đây.
+\item \textbf{Thử nghiệm tiếng Việt còn sơ bộ.} Tập kiểm thử chưa được duyệt, trong đó 206 câu dịch thiếu cụm từ mục tiêu, và mô hình chỉ được huấn luyện ở quy mô thu nhỏ.
+\end{itemize}
+
+\section{Kết luận}
+Kết quả của mô hình InjecGuard đã công bố lặp lại được gần như chính xác trên dữ liệu công khai. Dữ liệu MOF giảm chặn nhầm một cách lặp lại được khi thêm vào dữ liệu cơ bản. Tuy nhiên, chúng tôi không thấy bằng chứng rằng +Aug+MOF tốt hơn +MOF, và không tái tạo được mô hình phát hành từ công thức đã công bố. Với tiếng Việt, chỉ thêm câu vô hại là không đủ: khi mở rộng MOF sang ngôn ngữ mới, cần thêm cả câu tấn công của ngôn ngữ đó và luôn báo cáo chặn nhầm cùng với khả năng phát hiện.
+
+Các bước tiếp theo là: (i) thêm câu tấn công tiếng Việt độc lập với tập kiểm thử, kèm các bản đối chứng; (ii) cho người duyệt 1.278 câu tiếng Việt; (iii) chọn checkpoint bằng tập validation tách khỏi dữ liệu kiểm thử; (iv) đánh giá MOF trên câu vô hại sinh từ nguồn khác; và (v) tăng lên ít nhất năm seed.
+
+\begin{thebibliography}{00}
+\selectlanguage{english}
+\bibitem{greshake} K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, ``Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' in Proc. 16th ACM Workshop Artif. Intell. Secur. (AISec), 2023, pp. 79--90.
+\bibitem{injecguard} H. Li and X. Liu, ``InjecGuard: Benchmarking and mitigating over-defense in prompt injection guardrail models,'' 2024, arXiv:2410.22770v3.
+\bibitem{shortcut} R. Geirhos et al., ``Shortcut learning in deep neural networks,'' Nature Mach. Intell., vol. 2, pp. 665--673, 2020.
+\bibitem{piguard} H. Li, X. Liu, N. Zhang, and C. Xiao, ``PIGuard: Prompt injection guardrail via mitigating overdefense for free,'' in Proc. ACL, 2025. 
+\bibitem{deberta} P. He, J. Gao, and W. Chen, ``DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing,'' in Proc. ICLR, 2023.
+\bibitem{protectai} ProtectAI, ``deberta-v3-base-prompt-injection-v2,'' [Online]. Available: \url{https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2}
+\bibitem{deepset} deepset, ``deberta-v3-base-injection,'' [Online]. Available: \url{https://huggingface.co/deepset/deberta-v3-base-injection}
+\bibitem{fmops} fmops, ``distilbert-prompt-injection,'' [Online]. Available: \url{https://huggingface.co/fmops/distilbert-prompt-injection}
+\bibitem{wildguard} S. Han et al., ``WildGuard: Open one-stop moderation tools for safety risks, jailbreaks, and refusals of LLMs,'' 2024, arXiv:2406.18495.
+\bibitem{bipia} J. Yi et al., ``Benchmarking and defending against indirect prompt injection attacks on large language models,'' 2023, arXiv:2312.14197.
+\bibitem{pint} Lakera, ``PINT benchmark,'' [Online]. Available: \url{https://github.com/lakeraai/pint-benchmark}
+\bibitem{mcnemar} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' Psychometrika, vol. 12, no. 2, pp. 153--157, 1947.
+\end{thebibliography}
+
+\end{document}
