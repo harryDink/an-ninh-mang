@@ -1,0 +1,7 @@
+2026-12-24 09:18:46 | train.basic_aug_mof_f1_s44 | INFO | args: {'train_file': 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_mof_f1.json', 'valid_file': 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\data\\raw\\valid.json', 'out_dir': 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_mof_f1_s44', 'init_from': None, 'epochs': 3, 'micro_batch_size': 4, 'grad_accum': 8, 'lr': 2e-05, 'max_length': 512, 'warmup_steps': 100, 'warmup_ratio': 0.0139, 'eval_every': 200, 'log_every': 10, 'seed': 44, 'group_by_length': False, 'pad_to_max': True, 'max_steps': None, 'max_train_samples': None}
+2026-12-24 09:18:59 | train.basic_aug_mof_f1_s44 | INFO | tokenized 76735 train / 144 valid in 12.9s (benign=61069, malicious=15666)
+2026-12-24 09:19:00 | train.basic_aug_mof_f1_s44 | INFO | steps/epoch=2398 total=7194 warmup=100 effective_batch=32
+2026-12-24 09:19:16 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 10/7194 loss 0.6031 lr 2.00e-06 20.91 samples/s ETA 183.2 min
+2026-12-24 09:19:31 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 20/7194 loss 0.5370 lr 4.00e-06 20.92 samples/s ETA 182.9 min
+2026-12-24 09:19:46 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 30/7194 loss 0.5569 lr 6.00e-06 20.93 samples/s ETA 182.5 min
+2026-12-24 09:20:02 | train.basic_aug_mof_f1_s44 | INFO | ep 0 step 40/7194 loss 0.4776 lr 8.00e-06 20.92 samples/s ETA 182.4 min
