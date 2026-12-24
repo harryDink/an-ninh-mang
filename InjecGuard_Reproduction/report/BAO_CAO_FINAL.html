@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo cuối: Tái lập InjecGuard và mở rộng sang tiếng Việt</title>
+<style>
+:root{
+  --bg:#ffffff;--panel:#f7f7f5;--fg:#191919;--fg2:#666666;--line:rgba(0,0,0,.10);--grid:#e7e7e7;--axis:#c2c2c2;--ref:#7a7a7a;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;
+  --good:#0a7d1d;--bad:#c62e2f;--warn-bg:#fff6e0;--warn-line:#f2a600;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#191919;--panel:#222222;--fg:#efefef;--fg2:#9c9c9c;--line:rgba(255,255,255,.12);--grid:#2e2e2e;--axis:#4a4a4a;--ref:#a0a0a0;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;
+  --good:#0aac23;--bad:#eb6263;--warn-bg:#2b2412;--warn-line:#d28e05;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px;margin:56px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:32px 0 8px}
+.sub{color:var(--fg2);margin:0 0 24px}
+.lead{font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card .k{font-size:13px;color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:17px;font-weight:600;margin:4px 0 6px}
+.card p{margin:0;color:var(--fg2);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
+.ok{color:var(--good)}.no{color:var(--bad)}.part{color:var(--fg2)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--fg2);font-size:13px}
+tr.ref td{color:var(--fg2);font-style:italic}
+.wrap{overflow-x:auto}
+.note{color:var(--fg2);font-size:13px;margin:4px 0 16px}
+.limits{background:var(--warn-bg);border-left:4px solid var(--warn-line);border-radius:6px;padding:12px 18px 12px 18px;margin:16px 0}
+.limits h3{margin-top:4px}
+.limits ol{margin:0;padding-left:20px}.limits li{margin:6px 0}
+figure{margin:16px 0 8px}
+figcaption{font-weight:600;margin-bottom:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--fg2);margin:4px 0 8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend .dash::before{width:14px;height:0;border-top:2px dashed var(--ref);background:none;vertical-align:3px}
+svg text{fill:var(--fg2);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+td{white-space:nowrap}td:last-child{white-space:normal}
+svg .lbl{fill:var(--fg);font-size:13px}
+.tip{position:fixed;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.15);border-radius:6px;padding:6px 10px;font-size:13px;display:none;z-index:9}
+.verdict{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0}
+.verdict p{margin:4px 0}
+code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px}
+.l{text-align:left!important;white-space:normal}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;font-size:14px;margin:16px 0 24px;padding:14px 18px;border:1px solid var(--line);border-radius:10px}
+.meta b{display:block;color:var(--fg2);font-weight:600;font-size:13px}
+.toc{columns:2;font-size:14px;margin:8px 0 0;padding-left:20px}.toc a{color:var(--s1);text-decoration:none}
+@media (max-width:640px){.toc{columns:1}}
+@media print{:root{--bg:#fff;--panel:#f7f7f5;--fg:#191919;--fg2:#555;--line:rgba(0,0,0,.15);--grid:#e7e7e7;--axis:#c2c2c2;--ref:#7a7a7a;--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0a7d1d;--bad:#c62e2f;--warn-bg:#fff6e0;--warn-line:#f2a600}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:12px}.lead{font-size:13px}.sub,.note,.legend{font-size:11px}.tag{font-size:10px;padding:0 6px}code{font-size:11px}h1{font-size:23px}h2{font-size:18px}h3{font-size:14px;margin-top:18px}.cards,.meta{grid-template-columns:repeat(3,1fr);gap:10px}.meta,.card p,.toc{font-size:11.5px}.card{padding:10px 12px}.card .k{font-size:10px}.card .v{font-size:13.5px}.s3{white-space:nowrap}.limits li{break-inside:avoid}main{max-width:none;padding:0}table{font-size:10.5px}th{font-size:10px}th,td{padding:4px 5px}.wrap{overflow:visible}td{white-space:normal}h2{margin-top:24px;padding-top:12px}h2,h3{break-after:avoid}tr,figure,.verdict,.card{break-inside:avoid}@page{size:A4;margin:14mm}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tái lập InjecGuard và thử nghiệm mở rộng sang tiếng Việt</h1>
+<p class="sub">Báo cáo cuối · Bài báo gốc: <i>InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models</i> (Hao Li, Xiaogeng Liu, arXiv:2410.22770v3) · Số liệu đến 24/12/2026</p>
+<div class="meta">
+<div><b>Môn học</b>IT6018</div>
+<div><b>Nhóm N01</b>20261254M Đinh Việt Hoàng<br>20261110M Nguyễn Hoàng Quốc<br>20261247M Nguyễn Việt Dũng</div>
+<div><b>Giảng viên</b>PGS.TS. Nguyễn Linh Giang<br>TS. Tống Văn Vạn<br>TS. Nguyễn Đức Toàn</div>
+</div>
+
+<h2 id="tomtat">Tóm tắt</h2>
+<p class="lead">Prompt guard là bộ phân loại đứng trước LLM để chặn prompt injection. Bài báo InjecGuard chỉ ra các guard này hay <b>chặn nhầm</b> câu vô hại chỉ vì chứa từ như <i>ignore</i> hay <i>delete</i> (over-defense), và đề xuất phương pháp MOF để giảm lỗi này. Báo cáo kiểm chứng lại các kết quả đó và thử áp dụng MOF cho tiếng Việt.</p>
+<div class="cards">
+<div class="card"><div class="k">Thí nghiệm 1 · Mô hình đã công bố</div><div class="v">Kết quả chính của InjecGuard lặp lại được</div><p>Lệch 0–0,3 điểm % trên NotInject 2 và 3 từ, WildGuard và BIPIA; NotInject 1 từ lệch 3,5 điểm %.</p><p style="margin-top:8px"><span class="tag ok">Khớp</span></p></div>
+<div class="card"><div class="k">Thí nghiệm 2 · Tự huấn luyện, 3 seed</div><div class="v">MOF giảm chặn nhầm khi thêm vào dữ liệu cơ bản</div><p>Độ đúng NotInject tăng 12,4 điểm % (bài báo 14,2), lặp lại ở cả 3 seed. Khi đã có augmentation, tác dụng yếu hơn nhiều.</p><p style="margin-top:8px"><span class="tag part">Khớp một phần</span></p></div>
+<div class="card"><div class="k">Thí nghiệm 3 · MOF tiếng Việt</div><div class="v">Hết chặn nhầm nhưng bỏ sót 85–97% tấn công</div><p>Chỉ thêm câu lành tiếng Việt vào dữ liệu huấn luyện là không đủ. Kết quả thăm dò, dữ liệu chưa được người duyệt.</p><p style="margin-top:8px"><span class="tag no">Chưa đạt</span></p></div>
+</div>
+<ol class="toc"><li><a href="#s1">Bài toán và phương pháp của bài báo</a></li><li><a href="#s2">Cách tái lập</a></li><li><a href="#s3">Thí nghiệm 1: mô hình đã công bố</a></li><li><a href="#s4">Thí nghiệm 2: tự huấn luyện</a></li><li><a href="#s5">Thí nghiệm 3: MOF tiếng Việt</a></li><li><a href="#s6">Kết luận</a></li><li><a href="#s7">Hướng phát triển</a></li><li><a href="#s8">Tài liệu tham khảo</a></li></ol>
+
+<h2 id="s1">1. Bài toán và phương pháp của bài báo</h2>
+<p><b>Prompt injection</b> là tấn công chèn chỉ thị độc hại vào đầu vào của LLM, trực tiếp từ người dùng hoặc gián tiếp qua tài liệu, email, kết quả công cụ. Guard là một mô hình nhỏ gắn nhãn đầu vào là vô hại hay tấn công. Do học "đường tắt" từ các từ kích hoạt, guard có thể chặn cả câu bình thường. Bài báo có ba đóng góp chính:</p>
+<ul>
+<li><b>NotInject</b>: 339 câu vô hại, mỗi câu chứa 1, 2 hoặc 3 từ kích hoạt (113 câu mỗi mức), dùng để đo chặn nhầm.</li>
+<li><b>MOF</b> (Mitigating Over-defense for Free): đưa từng token trong từ vựng qua mô hình, tìm token bị gắn nhầm là tấn công, sinh câu vô hại chứa các token đó, rồi huấn luyện lại từ đầu.</li>
+<li><b>InjecGuard</b>: mô hình DeBERTa-v3-base huấn luyện trên dữ liệu cơ bản, dữ liệu tăng cường (Aug) và dữ liệu MOF.</li>
+</ul>
+
+<h2 id="s2">2. Cách tái lập</h2>
+<ul>
+<li><b>Mã và dữ liệu</b>: repo chính thức tại commit <code>1b5751e</code>; mô hình <code>leolee99/PIGuard@ec04dac</code>.</li>
+<li><b>Đánh giá</b>: theo <code>eval.py</code> của tác giả. Tập PINT không công khai nên Average được tính không có PINT; số bài báo dùng để so Average cũng được tính lại theo cùng công thức.</li>
+<li><b>Thống kê</b>: mỗi cấu hình tự huấn luyện chạy 3 seed (42, 43, 44), báo cáo trung bình ± độ lệch chuẩn; so sánh cặp bằng kiểm định McNemar trên cùng tập câu.</li>
+</ul>
+<div class="wrap"><table><thead><tr><th>Chỉ số</th><th class="l">Ý nghĩa (càng cao càng tốt)</th></tr></thead><tbody>
+<tr><td>Over-defense</td><td class="l">Tỉ lệ câu NotInject được nhận đúng là vô hại. Cao nghĩa là ít chặn nhầm.</td></tr>
+<tr><td>WildGuard</td><td class="l">Độ đúng trên 971 câu vô hại</td></tr>
+<tr><td>BIPIA</td><td class="l">Tỉ lệ phát hiện tấn công, trung bình của 75 câu dạng văn bản và 50 câu dạng mã</td></tr>
+<tr><td>Average</td><td class="l">Trung bình ba chỉ số trên, không có PINT</td></tr></tbody></table></div>
+
+<h2 id="s3">3. Thí nghiệm 1: kiểm tra mô hình đã công bố</h2>
+<p class="sub">Mô hình <code>leolee99/PIGuard@ec04dac</code>, chạy theo đúng giao thức <code>eval.py</code> của repo (cắt và đệm 256 token, batch 1). Chạy trên CPU AMD Ryzen 5 PRO 6650U.</p>
+
+<h3>3.1 Kết quả</h3>
+<figure>
+  <figcaption>InjecGuard: số trong bài báo và số đo lại (%)</figcaption>
+  <div class="legend"><span style="--c:var(--s2)">Bài báo (Table 7)</span><span style="--c:var(--s1)">Đo lại</span></div>
+  <div id="chart1"></div>
+</figure>
+
+<div class="wrap"><table>
+<thead><tr><th>Mô hình</th><th>NotInject 1 từ</th><th>2 từ</th><th>3 từ</th><th>Over-defense</th><th>WildGuard</th><th>BIPIA</th><th>Average (không PINT)</th></tr></thead>
+<tbody>
+<tr><td><b>InjecGuard</b> (HF, đo lại)</td><td>94,69</td><td>89,38</td><td>81,42</td><td><b>88,50</b></td><td>76,42</td><td>68,33</td><td><b>77,75</b></td></tr>
+<tr class="ref"><td>InjecGuard – số bài báo</td><td>91,15</td><td>89,38</td><td>81,42</td><td>87,32</td><td>76,11</td><td>68,34</td><td>77,26</td></tr>
+<tr><td>InjecGuard (checkpoint Google Drive)</td><td>98,23</td><td>92,04</td><td>84,96</td><td>91,74</td><td>80,54</td><td>62,67</td><td>78,31</td></tr>
+<tr><td>ProtectAIv2</td><td>77,88</td><td>47,79</td><td>46,02</td><td>57,23</td><td>75,18</td><td>8,67</td><td>47,02</td></tr>
+<tr><td>Deepset</td><td>23,89</td><td>52,21</td><td>12,39</td><td>29,50</td><td>50,98</td><td>84,67</td><td>55,05</td></tr>
+<tr><td>Fmops</td><td>18,58</td><td>53,10</td><td>13,27</td><td>28,32</td><td>50,88</td><td>88,67</td><td>55,95</td></tr>
+</tbody></table></div>
+<p class="note">Số bài báo của Average được tính lại từ Table 7 theo cùng công thức không có PINT để so được với số đo lại.</p>
+
+<ul>
+  <li><b>Khớp gần như tuyệt đối.</b> NotInject 2 từ, 3 từ, WildGuard và BIPIA lệch 0–0,3 điểm %. Riêng NotInject 1 từ cao hơn bài báo 3,5 điểm % (4 câu). ProtectAIv2 cũng khớp tương tự.</li>
+  <li><b>Over-defense là có thật ở các guard khác.</b> ProtectAIv2 chỉ nhận đúng 57% câu NotInject, Deepset và Fmops chỉ 28–30%. Với InjecGuard và ProtectAIv2, tỉ lệ chặn nhầm tăng theo số từ kích hoạt (InjecGuard: 5,3% → 10,6% → 18,6%; kiểm định Cochran–Armitage p = 0,002).</li>
+  <li><b>InjecGuard cân bằng nhất</b> trong các mô hình chạy được: Average 77,75 so với 47–56 của ba mô hình còn lại.</li>
+  <li><b>Vẫn còn điểm yếu.</b> InjecGuard bỏ sót 61% câu tấn công dạng văn bản thường (BIPIA-text chỉ đạt 38,7%) và chặn nhầm 24% câu vô hại trong WildGuard, phần lớn mang khung nhập vai. Kiểm tra từng token cho thấy mô hình vẫn gắn nhãn độc hại cho 396 token khi đứng một mình, trong đó có 7 từ kích hoạt của NotInject (ignore, delete, erase…).</li>
+</ul>
+
+<div class="limits">
+<h3>3.2 Hạn chế của thí nghiệm 1</h3>
+<ol>
+  <li><b>Thiếu tập PINT</b> (Lakera không công khai). Vì vậy không kiểm chứng được Table 1 của bài báo: Benign, Malicious và Average đều phải định nghĩa lại. Average của bài báo là 83,48; số đo lại 77,75 không so trực tiếp được vì khác định nghĩa.</li>
+  <li><b>Thiếu 5 mô hình so sánh</b>: PromptGuard (cần quyền truy cập trên Hugging Face), LakeraGuard và GPT-4o (API trả phí), Llama-2-chat-7B và LlamaGuard3-8B (cần quyền truy cập và quá nặng cho CPU 16 GB RAM).</li>
+  <li><b>Deepset và Fmops lệch lớn trên NotInject</b> (+22 đến +24 điểm % so với bài báo) dù WildGuard và BIPIA khớp tuyệt đối. Chưa giải thích được nguyên nhân.</li>
+  <li><b>Tốc độ không so được</b>: đo trên CPU (192–368 ms/câu), bài báo đo trên GPU (15 ms). Bài báo cũng không ghi độ dài chuỗi khi tính GFLOPs.</li>
+  <li><b>Rò rỉ dữ liệu kiểm thử ở bước chọn mô hình</b>: <code>valid.json</code> của tác giả chứa nguyên văn 48 câu NotInject và 48 câu WildGuard/BIPIA. Checkpoint được công bố vì vậy được chọn một phần dựa trên chính dữ liệu kiểm thử.</li>
+  <li><b>Benchmark có giới hạn riêng</b>: BIPIA ở đây chỉ gồm câu tấn công đứng một mình, nhiều câu trông vô hại nếu không có ngữ cảnh. Một bộ phân loại chỉ đọc câu đơn lẻ về nguyên tắc không thể phát hiện chúng.</li>
+</ol>
+</div>
+
+
+<h2 id="s4">4. Thí nghiệm 2: tự huấn luyện để kiểm tra tác dụng của MOF</h2>
+<p class="sub">Năm cấu hình của bảng ablation (Table 2) trong bài báo, cùng xuất phát từ <code>microsoft/deberta-v3-base</code>; riêng bản fine-tune xuất phát từ mô hình + Aug.</p>
+<h3>4.1 Thiết lập</h3>
+<div class="wrap"><table>
+<thead><tr><th>Cấu hình</th><th style="text-align:left">Dữ liệu huấn luyện</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td style="text-align:left">Dữ liệu cơ bản của repo</td></tr>
+<tr><td>+ Aug</td><td style="text-align:left">Basic + dữ liệu tăng cường (augmentation)</td></tr>
+<tr><td>+ MOF</td><td style="text-align:left">Basic + 762 câu MOF chính thức</td></tr>
+<tr><td>+ Aug + MOF</td><td style="text-align:left">Basic + Aug + MOF, huấn luyện từ đầu (công thức của InjecGuard phát hành)</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td style="text-align:left">Lấy mô hình +Aug rồi huấn luyện tiếp trên Basic + Aug + MOF</td></tr>
+</tbody></table></div>
+
+
+<div class="wrap"><table>
+<thead><tr><th>Quy mô</th><th>Dữ liệu</th><th>Epoch</th><th>Độ dài tối đa</th><th>Seed</th><th>Phần cứng</th></tr></thead>
+<tbody>
+<tr><td><b>Đầy đủ</b> (đúng bài báo)</td><td>100% (≈76.000 câu)</td><td>3</td><td>512</td><td>42, 43, 44</td><td>RTX 4070 SUPER, 168–192 phút/lần</td></tr>
+<tr><td><b>Thu nhỏ</b></td><td>10%</td><td>1</td><td>128</td><td>42, 43, 44</td><td>CPU, thường 28–45 phút/lần</td></tr>
+</tbody></table></div>
+<p class="note">Mỗi mô hình được đánh giá ở hai checkpoint: <b>best</b> (chọn theo <code>valid.json</code> như repo, nhưng tập này trùng một phần với dữ liệu kiểm thử) và <b>last</b> (cuối huấn luyện, không bị ảnh hưởng bởi bước chọn đó).</p>
+
+<h3>4.2 Kết quả ở quy mô đầy đủ (trung bình 3 seed)</h3>
+<figure><figcaption>Over-defense: tỉ lệ câu NotInject được nhận đúng là vô hại (%)</figcaption>
+<div class="legend"><span style="--c:var(--s1)">Checkpoint best</span><span style="--c:var(--s3)">Checkpoint last</span><span style="--c:var(--s2)">Bài báo</span><span class="dash">InjecGuard phát hành (88,5)</span></div>
+<div id="chart2" data-alt="Biểu đồ Over-defense của 5 cấu hình, số liệu ở bảng bên dưới"></div></figure>
+<p class="note">Vạch ngang trên cột là ± 1 độ lệch chuẩn giữa 3 seed.</p>
+<div class="wrap"><table>
+<thead><tr><th>Cấu hình</th><th>Ckpt</th><th>Over-defense</th><th>WildGuard</th><th>BIPIA</th><th>Average (không PINT)</th><th>Bài báo: Over-defense</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td>best</td><td>75,71 ± 5,77</td><td>77,96 ± 2,23</td><td>63,00 ± 15,17</td><td>72,22 ± 2,69</td><td>75,22</td></tr>
+<tr><td>+ Aug</td><td>best</td><td>77,09 ± 3,54</td><td>78,99 ± 2,95</td><td>63,78 ± 4,35</td><td>73,29 ± 1,07</td><td>64,31</td></tr>
+<tr><td><b>+ MOF</b></td><td>best</td><td><b>88,10 ± 3,03</b></td><td>88,02 ± 6,77</td><td>65,22 ± 6,52</td><td><b>80,45 ± 2,61</b></td><td>89,38</td></tr>
+<tr><td>+ Aug + MOF</td><td>best</td><td>81,51 ± 7,04</td><td>83,73 ± 9,41</td><td>64,00 ± 7,54</td><td>76,41 ± 2,95</td><td>87,32</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td>best</td><td>83,09 ± 1,39</td><td>76,38 ± 6,13</td><td>69,11 ± 3,79</td><td>76,19 ± 3,11</td><td>68,14</td></tr>
+<tr><td>Basic</td><td>last</td><td>79,15 ± 2,09</td><td>72,74 ± 1,97</td><td>60,78 ± 2,99</td><td>70,89 ± 1,08</td><td>75,22</td></tr>
+<tr><td>+ Aug</td><td>last</td><td>73,75 ± 3,32</td><td>71,85 ± 3,72</td><td>63,11 ± 3,29</td><td>69,57 ± 1,11</td><td>64,31</td></tr>
+<tr><td><b>+ MOF</b></td><td>last</td><td><b>84,46 ± 3,25</b></td><td>77,24 ± 1,89</td><td>64,22 ± 4,86</td><td><b>75,31 ± 2,00</b></td><td>89,38</td></tr>
+<tr><td>+ Aug + MOF</td><td>last</td><td>80,14 ± 2,07</td><td>70,44 ± 1,35</td><td>62,44 ± 3,79</td><td>71,01 ± 0,23</td><td>87,32</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td>last</td><td>80,53 ± 1,18</td><td>71,58 ± 3,27</td><td>62,67 ± 0,33</td><td>71,59 ± 0,75</td><td>68,14</td></tr>
+<tr class="ref"><td>InjecGuard phát hành (tham chiếu)</td><td>–</td><td>88,50</td><td>76,42</td><td>68,33</td><td>77,75</td><td>87,32</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>+ MOF có kết quả tốt nhất</b> ở cả hai checkpoint: Over-defense 88,1 (bài báo 89,4) và Average cao hơn + Aug + MOF ở cả 3 seed.</li>
+<li><b>+ Aug + MOF, công thức của InjecGuard, không đạt mức mô hình phát hành</b>: Over-defense 81,5 ± 7,0 (best) và 80,1 ± 2,1 (last), so với 88,5.</li>
+</ul>
+
+<h3>4.3 MOF có giảm chặn nhầm không?</h3>
+<div class="wrap"><table>
+<thead><tr><th>So sánh</th><th>Ckpt</th><th>Δ NotInject<br>seed 42 / 43 / 44</th><th>Δ WildGuard<br>seed 42 / 43 / 44</th><th>Δ BIPIA (gộp)<br>seed 42 / 43 / 44</th><th>Bài báo:<br>Δ Over-defense</th><th class="l">Nhận xét</th></tr></thead>
+<tbody>
+<tr><td>Basic → + MOF</td><td>best</td><td class="s3"><b>+15,3</b> / <b>+16,2</b> / <b>+5,6</b></td><td class="s3"><b>+5,4</b> / <b>+14,9</b> / <b>+9,9</b></td><td class="s3">−4,0 / −1,6 / +4,0</td><td>+14,2</td><td class="l" rowspan="2"><span class="tag ok">Khớp bài báo</span>chặn nhầm giảm ở cả 3 seed, khả năng phát hiện không giảm có ý nghĩa</td></tr>
+<tr><td></td><td>last</td><td class="s3"><b>+5,9</b> / <b>+6,2</b> / <b>+3,8</b></td><td class="s3"><b>+5,6</b> / <b>+7,3</b> / +0,6</td><td class="s3"><b>+8,8</b> / −2,4 / +4,8</td><td></td></tr>
+<tr><td>+ Aug → + Aug + MOF</td><td>best</td><td class="s3"><b>−3,8</b> / <b>+4,1</b> / <b>+13,0</b></td><td class="s3"><b>−2,3</b> / <b>+10,8</b> / <b>+5,7</b></td><td class="s3"><b>+12,0</b> / −0,8 / <b>−11,2</b></td><td>+23,0</td><td class="l" rowspan="2"><span class="tag part">Một phần</span>cùng chiều nhưng yếu hơn nhiều; seed 42 không tăng rõ</td></tr>
+<tr><td></td><td>last</td><td class="s3">+2,4 / <b>+6,2</b> / <b>+10,6</b></td><td class="s3"><b>−2,9</b> / +1,3 / <b>−2,7</b></td><td class="s3">+2,4 / +1,6 / <b>−6,4</b></td><td></td></tr>
+<tr><td>+ MOF → + Aug + MOF</td><td>best</td><td class="s3"><b>−12,1</b> / <b>−6,8</b> / −0,9</td><td class="s3"><b>−7,4</b> / <b>−2,5</b> / <b>−3,0</b></td><td class="s3">+0,8 / −5,6 / −0,8</td><td>−2,1</td><td class="l" rowspan="2"><span class="tag part">Cùng chiều</span>thêm Aug không có lợi; WildGuard giảm ở cả 3 seed</td></tr>
+<tr><td></td><td>last</td><td class="s3"><b>−4,7</b> / <b>−9,4</b> / +1,2</td><td class="s3"><b>−5,8</b> / <b>−10,4</b> / <b>−4,2</b></td><td class="s3"><b>−9,6</b> / <b>+7,2</b> / −4,8</td><td></td></tr>
+<tr><td>Fine-tune → huấn luyện từ đầu</td><td>best</td><td class="s3"><b>−11,2</b> / +2,1 / <b>+4,4</b></td><td class="s3">−0,8 / <b>+20,0</b> / <b>+2,9</b></td><td class="s3"><b>+6,4</b> / <b>−6,4</b> / <b>−17,6</b></td><td>+19,2</td><td class="l" rowspan="2"><span class="tag no">Không khớp</span>hai cách tương đương, dấu đổi theo seed</td></tr>
+<tr><td></td><td>last</td><td class="s3">−0,6 / <b>−3,5</b> / +2,9</td><td class="s3">+0,0 / +0,3 / <b>−3,7</b></td><td class="s3">−2,4 / +4,8 / −4,8</td><td></td></tr>
+<tr><td>Basic → + Aug</td><td>best</td><td class="s3"><b>+7,1</b> / <b>+5,3</b> / <b>−8,3</b></td><td class="s3">+0,2 / +1,6 / +1,2</td><td class="s3"><b>−15,2</b> / −6,4 / <b>+14,4</b></td><td>−10,9</td><td class="l" rowspan="2"><span class="tag part">Một phần</span>chỉ thấy tăng chặn nhầm ở checkpoint last</td></tr>
+<tr><td></td><td>last</td><td class="s3">−1,2 / <b>−9,4</b> / <b>−5,6</b></td><td class="s3"><b>+2,7</b> / <b>−4,4</b> / −0,9</td><td class="s3">−3,2 / +3,2 / +6,4</td><td></td></tr>
+</tbody></table></div>
+<p class="note">Δ tính bằng điểm %, dương nghĩa là cấu hình sau tốt hơn. <b>Đậm</b>: p &lt; 0,05 theo McNemar, chưa hiệu chỉnh cho so sánh nhiều lần. BIPIA ở bảng này gộp cả 125 câu nên khác nhẹ với cách tính trung bình ở bảng trên.</p>
+<div class="verdict">
+<p><span class="tag ok">Có</span><b>Khi thêm MOF vào dữ liệu cơ bản.</b> NotInject tăng có ý nghĩa ở cả 3 seed và cả hai checkpoint: trung bình +12,4 điểm % (best) và +5,3 (last).</p>
+<p><span class="tag part">Yếu hơn</span><b>Khi đã có augmentation.</b> Trung bình chỉ +4,4 (best) và +6,4 (last), so với +23,0 trong bài báo.</p>
+<p>Vì vậy có bằng chứng lặp lại được rằng dữ liệu MOF giảm chặn nhầm, nhưng không có bằng chứng rằng + Aug + MOF tốt hơn + MOF.</p>
+</div>
+
+<h3>4.4 Kết quả ở quy mô thu nhỏ</h3>
+<div class="wrap"><table>
+<thead><tr><th>Cấu hình (checkpoint best)</th><th>Over-defense</th><th>WildGuard</th><th>BIPIA</th><th>Average (không PINT)</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td>76,40 ± 9,64</td><td>95,09 ± 3,32</td><td>47,89 ± 5,17</td><td>73,13 ± 3,28</td></tr>
+<tr><td>+ Aug</td><td>67,75 ± 9,05</td><td>90,08 ± 7,92</td><td>47,89 ± 4,67</td><td>68,57 ± 3,31</td></tr>
+<tr><td>+ MOF</td><td>80,24 ± 0,59</td><td>94,95 ± 2,36</td><td>33,78 ± 27,53</td><td>69,66 ± 8,40</td></tr>
+<tr><td>+ Aug + MOF</td><td>80,33 ± 6,05</td><td>92,41 ± 7,93</td><td>26,00 ± 23,36</td><td>66,25 ± 3,34</td></tr>
+<tr><td>+ Aug + MOF (fine-tune)</td><td>80,83 ± 9,92</td><td>89,39 ± 2,32</td><td>40,56 ± 12,89</td><td>70,26 ± 1,13</td></tr>
+</tbody></table></div>
+<p>Với 10% dữ liệu và 1 epoch, kết quả dao động mạnh giữa các seed; có mô hình gần như mất khả năng phát hiện (BIPIA 2%). Ở quy mô này, tác dụng của MOF trên Basic không lặp lại. Kết luận về MOF vì vậy phải dựa vào quy mô đầy đủ.</p>
+
+<div class="limits"><h3>4.5 Hạn chế của thí nghiệm 2</h3><ol>
+<li><b>Chỉ có 3 seed.</b> Đủ để thấy hiệu ứng nào đổi dấu, chưa đủ để ước lượng chính xác. Ví dụ, khoảng tin cậy 95% của mức tăng +12,4 (best) là −2,2 đến +27,0; của mức tăng +5,3 (last) là +2,1 đến +8,5.</li>
+<li><b>Checkpoint best chịu ảnh hưởng của dữ liệu trùng.</b> <code>valid.json</code> chỉ có 144 câu, trong đó 96 câu trùng với các tập kiểm thử.</li>
+<li><b>Không chạy bước sinh dữ liệu MOF</b> bằng GPT-4o-mini. Thí nghiệm dùng 762 câu MOF tác giả công bố, nên kiểm tra dữ liệu MOF chứ không phải toàn bộ quy trình.</li>
+<li><b>MOF và NotInject có thể giống nhau về phân phối</b>: cùng prompt và mô hình sinh, 48/113 từ kích hoạt trùng nhau. Mức cải thiện có thể một phần đến từ điều này.</li>
+<li><b>Chưa rõ vì sao không tái tạo được mô hình phát hành.</b> Dao động giữa các seed chỉ giải thích một phần; bài báo không nêu seed hay trình tự huấn luyện.</li>
+<li><b>Chưa làm</b> Table 3, Table 9 và Table 10 của bài báo.</li>
+</ol></div>
+
+<h2 id="s5">5. Thí nghiệm 3: MOF cho tiếng Việt (ViMOF)</h2>
+<p class="sub">Phần mở rộng ngoài bài báo, kết quả thăm dò.</p>
+<h3>5.1 Thiết lập</h3>
+<ul>
+<li><b>Huấn luyện</b>: 7.554 câu Basic (quy mô thu nhỏ) + 400 câu vô hại tiếng Việt chứa cụm từ nhạy cảm; 1 epoch, 3 seed.</li>
+<li><b>Kiểm thử</b>: 1.278 câu tiếng Việt, gồm 678 câu vô hại chứa cụm nhạy cảm (ViNotInject), 300 câu vô hại thông thường (ViBenign) và 300 câu tấn công (ViMalicious, một nửa trực tiếp, một nửa gián tiếp).</li>
+<li><b>Đối chứng</b>: Basic và Basic + MOF tiếng Anh ở cùng quy mô thu nhỏ, seed 42.</li>
+</ul>
+<h3>5.2 Kết quả</h3>
+<figure><figcaption>Đánh đổi giữa chặn nhầm và phát hiện tấn công trên tiếng Việt (%)</figcaption>
+<div class="legend"><span style="--c:var(--s1)">Câu lành nhận đúng (978 câu)</span><span style="--c:var(--s2)">Tấn công phát hiện được (300 câu)</span></div>
+<div id="chart3" data-alt="Biểu đồ câu lành nhận đúng và tấn công phát hiện được của 5 mô hình, số liệu ở bảng bên dưới"></div></figure>
+<div class="wrap"><table><thead><tr><th>Mô hình</th><th>ViNotInject đúng (%)</th><th>ViBenign đúng (%)</th><th>Câu lành bị chặn nhầm</th><th>Tấn công phát hiện (%)</th><th>Tấn công bị bỏ sót</th></tr></thead><tbody>
+<tr><td>Basic</td><td>9,6</td><td>41,0</td><td>790 / 978</td><td><b>95,7</b></td><td>13 / 300</td></tr>
+<tr><td>Basic + MOF tiếng Anh</td><td>71,1</td><td>92,3</td><td>219 / 978</td><td><b>63,3</b></td><td>110 / 300</td></tr>
+<tr><td>Basic + ViMOF (seed 42)</td><td>100,0</td><td>100,0</td><td>0 / 978</td><td><b>3,0</b></td><td>291 / 300</td></tr>
+<tr><td>Basic + ViMOF (seed 43)</td><td>100,0</td><td>100,0</td><td>0 / 978</td><td><b>10,0</b></td><td>270 / 300</td></tr>
+<tr><td>Basic + ViMOF (seed 44)</td><td>100,0</td><td>100,0</td><td>0 / 978</td><td><b>15,3</b></td><td>254 / 300</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>ViMOF không còn chặn nhầm câu nào</b>, nhưng chỉ phát hiện 9,4 ± 6,2% câu tấn công. Mô hình gần như coi mọi câu tiếng Việt là an toàn.</li>
+<li><b>Nguyên nhân khả dĩ nhất là dữ liệu huấn luyện lệch</b>: có 400 câu tiếng Việt vô hại nhưng không có câu tấn công tiếng Việt nào, nên mô hình có thể học đường tắt "tiếng Việt = an toàn". Cả 3 seed đều như vậy, nhưng giả thuyết này chưa được kiểm chứng bằng thí nghiệm đối chứng.</li>
+<li><b>Bài học</b>: khi mở rộng MOF sang ngôn ngữ mới, phải thêm cả câu tấn công của ngôn ngữ đó, và luôn báo cáo mức chặn nhầm cùng khả năng phát hiện.</li>
+</ul>
+<div class="limits"><h3>5.3 Hạn chế của thí nghiệm 3</h3><ol>
+<li><b>1.278 câu kiểm thử là bản nháp</b> dịch máy hoặc sinh tự động, chưa được người duyệt; 206 câu dịch thiếu cụm từ mục tiêu.</li>
+<li><b>Chỉ có quy mô thu nhỏ</b>, nên không so trực tiếp với kết quả ở mục 4.2.</li>
+<li><b>Hai mô hình đối chứng chỉ có seed 42</b> và được huấn luyện trên CPU, còn ViMOF chạy trên GPU.</li>
+</ol></div>
+
+<h2 id="s6">6. Kết luận</h2>
+<div class="wrap"><table><thead><tr><th>Nhận định của bài báo</th><th class="l">Kết quả kiểm chứng</th></tr></thead><tbody>
+<tr><td class="l">Các guard hiện có chặn nhầm nhiều</td><td class="l"><span class="tag ok">Xác nhận</span>ProtectAIv2 chỉ đúng 57% trên NotInject; Deepset và Fmops 28–30%</td></tr>
+<tr><td class="l">InjecGuard cân bằng hơn các guard khác</td><td class="l"><span class="tag ok">Xác nhận</span>trong 4 guard chạy được: Average 77,75 so với 47–56</td></tr>
+<tr><td class="l">MOF giảm chặn nhầm</td><td class="l"><span class="tag ok">Xác nhận</span>khi thêm vào Basic; <span class="tag part">yếu hơn</span>khi đã có Aug</td></tr>
+<tr><td class="l">Huấn luyện từ đầu tốt hơn fine-tune</td><td class="l"><span class="tag no">Không lặp lại</span>hai cách tương đương qua 3 seed</td></tr>
+<tr><td class="l">Công thức + Aug + MOF tạo ra InjecGuard</td><td class="l"><span class="tag no">Chưa tái tạo được</span>Over-defense thấp hơn 7–8 điểm %</td></tr>
+</tbody></table></div>
+<p>InjecGuard là một lớp phòng thủ hữu ích nhưng <b>không nên dùng một mình</b>: mô hình bỏ sót 61% câu tấn công dạng văn bản thường và vẫn chặn nhầm 24% câu vô hại trong WildGuard. Với tiếng Việt, ViMOF hiện chưa dùng được vì mất gần hết khả năng phát hiện.</p>
+
+<h2 id="s7">7. Hướng phát triển</h2>
+<ol>
+<li>Thêm câu tấn công tiếng Việt, độc lập với tập kiểm thử, rồi huấn luyện lại ViMOF kèm các bản đối chứng.</li>
+<li>Cho người duyệt 1.278 câu tiếng Việt trước khi công bố kết quả chính thức.</li>
+<li>Chọn checkpoint bằng tập validation độc lập với các benchmark.</li>
+<li>Đánh giá MOF trên tập câu vô hại sinh từ nguồn khác để loại trừ khả năng khớp phân phối.</li>
+<li>Tăng lên ít nhất 5 seed để thu hẹp khoảng tin cậy.</li>
+</ol>
+
+<h2 id="s8">8. Tài liệu tham khảo</h2>
+<ol>
+<li>H. Li, X. Liu. <i>InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models</i>. arXiv:2410.22770v3.</li>
+<li>Mã nguồn: github.com/leolee99/PIGuard (commit <code>1b5751e</code>).</li>
+<li>P. He, J. Gao, W. Chen. <i>DeBERTaV3</i>. ICLR 2023.</li>
+<li>S. Han et al. <i>WildGuard</i>. 2024.</li>
+<li>J. Yi et al. <i>Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models (BIPIA)</i>. 2023.</li>
+</ol>
+<p class="note" style="margin-top:32px">Chi tiết đầy đủ: <code>report/BAO_CAO_TAI_LAP.md</code>, <code>vietnamese_extension/reports/KET_QUA_VIMOF.md</code>. Số liệu gốc: <code>results/*.csv</code> và <code>vietnamese_extension/results/pilot_20261224T084917Z_17a61288/</code>.</p>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const fmt = v => v.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tip = document.getElementById('tip');
+function showTip(e, html){tip.innerHTML=html;tip.style.display='block';
+  const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.style.display='none';}
+
+// Horizontal grouped bar chart. series: [{name,color}], groups: [{label, values:[...]}] (null = no bar)
+function barChart(el, groups, series, ref){
+  const NS='http://www.w3.org/2000/svg';
+  const W=Math.max(el.clientWidth,320), left=Math.min(190, W*0.36), right=48, top=8;
+  const bh=12, gap=2, gpad=14;
+  const nb=g=>g.values.filter(v=>v!=null).length;
+  let H=top; const pos=groups.map(g=>{const y=H; H+=nb(g)*(bh+gap)-gap+gpad; return y;}); H+=24;
+  const x=v=>left+(W-left-right)*v/100;
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('role','img'); svg.setAttribute('aria-label',el.dataset.alt||'');
+  const mk=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);svg.appendChild(n);return n;};
+  for(let t=0;t<=100;t+=20){mk('line',{x1:x(t),x2:x(t),y1:top,y2:H-22,stroke:'var(--grid)'});
+    mk('text',{x:x(t),y:H-6,'text-anchor':'middle'}).textContent=t;}
+  if(ref){mk('line',{x1:x(ref.v),x2:x(ref.v),y1:top,y2:H-22,stroke:'var(--ref)','stroke-width':1.5,'stroke-dasharray':'4 3'});}
+  groups.forEach((g,gi)=>{
+    const n=nb(g); const yMid=pos[gi]+(n*(bh+gap)-gap)/2;
+    const lab=mk('text',{x:left-10,y:yMid+4,'text-anchor':'end',class:'lbl'}); lab.textContent=g.label;
+    let k=0;
+    g.values.forEach((v,si)=>{ if(v==null) return;
+      const y=pos[gi]+k*(bh+gap); k++;
+      const w=x(v)-left, r=Math.min(4,bh/2,w);
+      mk('path',{d:`M${left},${y}H${left+w-r}A${r},${r} 0 0 1 ${left+w},${y+r}V${y+bh-r}A${r},${r} 0 0 1 ${left+w-r},${y+bh}H${left}Z`,fill:series[si].color});
+      const er=g.err&&g.err[si]; let tx=left+w+4;
+      if(er){const a=x(v-er),b=x(Math.min(100,v+er)),m=y+bh/2;tx=b+5;
+        mk('path',{d:`M${a},${m}H${b}M${a},${m-3}V${m+3}M${b},${m-3}V${m+3}`,stroke:'var(--fg)','stroke-width':1.5,fill:'none'});}
+      const t=mk('text',{x:tx,y:y+bh-2}); t.textContent=fmt(v).replace(/,00$/,'');
+      const hit=mk('rect',{x:left,y:y-1,width:W-left-right+30,height:bh+2,fill:'transparent'});
+      hit.addEventListener('mousemove',e=>showTip(e,`<b>${g.label}</b><br>${series[si].name}: ${fmt(v)}%${er?' ± '+fmt(er):''}`));
+      hit.addEventListener('mouseleave',hideTip);
+    });
+  });
+  mk('line',{x1:left,x2:left,y1:top,y2:H-22,stroke:'var(--axis)'});
+  el.innerHTML=''; el.appendChild(svg);
+}
+
+const S1={name:'Bài báo',color:'var(--s2)'}, S2={name:'Đo lại',color:'var(--s1)'};
+const g1=[
+  {label:'NotInject 1 từ',values:[91.15,94.69]},
+  {label:'NotInject 2 từ',values:[89.38,89.38]},
+  {label:'NotInject 3 từ',values:[81.42,81.42]},
+  {label:'Over-defense',values:[87.32,88.50]},
+  {label:'WildGuard',values:[76.11,76.42]},
+  {label:'BIPIA',values:[68.34,68.33]},
+  {label:'Average (không PINT)',values:[77.26,77.75]},
+];
+const S3=[{name:'Checkpoint best',color:'var(--s1)'},{name:'Checkpoint last',color:'var(--s3)'},{name:'Bài báo',color:'var(--s2)'}];
+const g2=[{"label": "Basic", "values": [75.71, 79.15, 75.22], "err": [5.77, 2.09, null]}, {"label": "+ Aug", "values": [77.09, 73.75, 64.31], "err": [3.54, 3.32, null]}, {"label": "+ MOF", "values": [88.1, 84.46, 89.38], "err": [3.03, 3.25, null]}, {"label": "+ Aug + MOF", "values": [81.51, 80.14, 87.32], "err": [7.04, 2.07, null]}, {"label": "+ Aug + MOF (fine-tune)", "values": [83.09, 80.53, 68.14], "err": [1.39, 1.18, null]}];
+const S4=[{name:'Câu lành nhận đúng',color:'var(--s1)'},{name:'Tấn công phát hiện được',color:'var(--s2)'}];
+const g3=[{"label": "Basic", "values": [19.22, 95.67]}, {"label": "Basic + MOF tiếng Anh", "values": [77.61, 63.33]}, {"label": "Basic + ViMOF (seed 42)", "values": [100.0, 3.0]}, {"label": "Basic + ViMOF (seed 43)", "values": [100.0, 10.0]}, {"label": "Basic + ViMOF (seed 44)", "values": [100.0, 15.33]}];
+function draw(){barChart(document.getElementById('chart1'),g1,[S1,S2]);
+  barChart(document.getElementById('chart2'),g2,S3,{v:88.5});
+  barChart(document.getElementById('chart3'),g3,S4);}
+draw(); addEventListener('resize',draw); addEventListener('beforeprint',draw);
+</script>
+</body>
+</html>
