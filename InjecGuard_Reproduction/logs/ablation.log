@@ -201,3 +201,10 @@
 37         basic_mof   42       last         84.66   76.83      69.67    77.05
 38     basic_aug_mof   42       last         79.94   71.06      61.33    70.78
 39  basic_aug_mof_ft   42       last         80.53   71.06      63.00    71.53
+2026-12-24 00:48:15 | ablation | INFO | [basic_f1_s44] train ['--train_file', 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_f1.json', '--out_dir', 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_f1_s44', '--seed', '44', '--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '4', '--grad_accum', '8']
+2026-12-24 03:37:05 | ablation | INFO | [basic_f1_s44-best] evaluated
+2026-12-24 03:37:15 | ablation | INFO | [basic_f1_s44-last] evaluated
+2026-12-24 03:37:15 | ablation | INFO | [basic_aug_f1_s44] train ['--train_file', 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_aug_f1.json', '--out_dir', 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_aug_f1_s44', '--seed', '44', '--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '4', '--grad_accum', '8']
+2026-12-24 06:26:50 | ablation | INFO | [basic_aug_f1_s44-best] evaluated
+2026-12-24 06:27:00 | ablation | INFO | [basic_aug_f1_s44-last] evaluated
+2026-12-24 06:27:01 | ablation | INFO | [basic_mof_f1_s44] train ['--train_file', 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\data\\processed\\ablation_basic_mof_f1.json', '--out_dir', 'C:\\Users\\1_Guest\\Desktop\\an ninh mang\\an-ninh-mang\\InjecGuard_Reproduction\\checkpoints\\ablation\\basic_mof_f1_s44', '--seed', '44', '--epochs', '3', '--max_length', '512', '--warmup_steps', '100', '--eval_every', '200', '--no-group_by_length', '--pad_to_max', '--micro_batch_size', '4', '--grad_accum', '8']
